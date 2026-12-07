@@ -16,6 +16,22 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '3.0.0',
+    date: '8 December 2026',
+    title: 'WorkNex for every organisation',
+    highlights: [
+      { icon: 'sparkles', title: 'Create your own organisation', body: 'Anyone can sign up and get a private WorkNex workspace in a minute, with departments, job titles and leave types ready to go.' },
+      { icon: 'shield', title: 'Your data stays yours', body: 'Every organisation is fully separated: people, attendance, leave, tasks and meetings are only visible inside their own workspace.' },
+      { icon: 'login', title: 'Sign in with just your email', body: 'WorkNex finds your organisation automatically when you sign in.' },
+      { icon: 'compass', title: 'Workspace settings', body: 'Super Admins can rename the organisation and set its time zone in Settings → Organization.' },
+    ],
+    fixes: [
+      'The organisation name now appears in the sidebar and top bar.',
+      'Only the WorkNex platform owner can publish desktop installers.',
+      'Sample data no longer appears when you are connected to the cloud.',
+    ],
+  },
+  {
     version: '2.1.0',
     date: '7 December 2026',
     title: 'A fresh new look, and a guided start for everyone',

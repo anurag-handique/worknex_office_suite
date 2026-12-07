@@ -35,9 +35,21 @@ export interface Designation {
   created_at: string;
 }
 
+export interface Organization {
+  id: string;
+  name: string;
+  slug: string;
+  timezone: string;
+  country?: string | null;
+  logo_url?: string | null;
+  plan: string;
+  status: 'active' | 'suspended';
+}
+
 export interface Profile {
   id: string;
   user_id?: string;
+  org_id?: string;
   email: string;
   full_name: string;
   avatar_url?: string;

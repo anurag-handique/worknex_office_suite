@@ -38,7 +38,7 @@ interface NavItem {
 }
 
 export function Sidebar() {
-  const { currentUser, activeRole } = useAuthStore();
+  const { currentUser, activeRole, organization } = useAuthStore();
   const { leaveRequests, tasks } = useDataStore();
   const { sidebarCollapsed: collapsed, toggleSidebar } = useUIStore();
 
@@ -95,7 +95,9 @@ export function Sidebar() {
             <div className="font-display text-[15px] font-extrabold tracking-tight text-white">
               Work<span className="wnx-gradient-text">Nex</span>
             </div>
-            <div className="truncate text-[10.5px] font-medium text-slate-500">Workforce, simplified</div>
+            <div className="truncate text-[10.5px] font-medium text-slate-500" title={organization?.name}>
+              {organization?.name || 'Workforce, simplified'}
+            </div>
           </div>
         )}
       </div>

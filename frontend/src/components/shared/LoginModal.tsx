@@ -9,6 +9,7 @@ import * as React from 'react';
 import {
   AlertCircle,
   ArrowRight,
+  Building2,
   Download,
   Eye,
   EyeOff,
@@ -16,6 +17,8 @@ import {
   Loader2,
   Lock,
   Mail,
+  MailCheck,
+  UserRound,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
@@ -76,11 +79,19 @@ function useIsWide() {
   return wide;
 }
 
+const INPUT_CLASS =
+  'h-12 w-full select-text rounded-xl border border-line-strong bg-surface pl-10 pr-3.5 text-[14px] text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15';
+
+type Mode = 'signin' | 'signup' | 'check-inbox';
+
 export function LoginModal() {
   const navigate = useNavigate();
-  const { isAuthenticated, login, isLoadingAuth } = useAuthStore();
+  const { isAuthenticated, login, signUpOrganization, isLoadingAuth, authError } = useAuthStore();
   const { fetchSupabaseData } = useDataStore();
 
+  const [mode, setMode] = React.useState<Mode>('signin');
+  const [orgName, setOrgName] = React.useState('');
+  const [fullName, setFullName] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
@@ -90,9 +101,21 @@ export function LoginModal() {
   const [helpOpen, setHelpOpen] = React.useState<'forgot' | null>(null);
   const wide = useIsWide();
 
+  // Show a reason when a background session check signed the user out.
+  React.useEffect(() => {
+    if (authError && !isAuthenticated) setError(authError);
+  }, [authError, isAuthenticated]);
+
   if (isAuthenticated) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const switchMode = (next: Mode) => {
+    setMode(next);
+    setError(null);
+    setHelpOpen(null);
+    setPassword('');
+  };
+
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     const cleanEmail = email.trim();
@@ -105,15 +128,134 @@ export function LoginModal() {
     const result = await login(cleanEmail, cleanPassword);
     setSubmitting(false);
     if (result.success) {
-      toast.success('Signed in. Welcome to WorkNex!');
+      const org = useAuthStore.getState().organization;
+      toast.success(org ? `Signed in to ${org.name}.` : 'Signed in. Welcome to WorkNex!');
       fetchSupabaseData();
     } else {
       setError(result.error || 'That email and password do not match. Please try again.');
     }
   };
 
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSubmitting(true);
+    const result = await signUpOrganization({ orgName, fullName, email, password });
+    setSubmitting(false);
+    if (!result.success) {
+      setError(result.error || 'Could not create your organisation. Please try again.');
+      return;
+    }
+    if (result.needsConfirmation) {
+      setPassword('');
+      setMode('check-inbox');
+      return;
+    }
+    toast.success(`${orgName.trim()} is ready. Welcome to WorkNex!`);
+    fetchSupabaseData();
+  };
+
   const onPasswordKey = (e: React.KeyboardEvent<HTMLInputElement>) => setCapsLock(e.getModifierState?.('CapsLock') ?? false);
-  const busy = submitting || isLoadingAuth;
+  const busy = submitting || (mode === 'signin' && isLoadingAuth);
+  const canSignUp = isSupabaseConfigured;
+
+  const errorBox = error && (
+    <div
+      role="alert"
+      className="mt-5 flex gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-3 text-[12.5px] leading-relaxed text-rose-200 animate-fade-in"
+    >
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+      <span>{error.replace(/^[A-Za-z ]+: /, '')}</span>
+    </div>
+  );
+
+  const passwordField = (
+    <label className="block">
+      <span className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-slate-300">
+        Password
+        {mode === 'signin' && (
+          <button
+            type="button"
+            onClick={() => setHelpOpen(helpOpen === 'forgot' ? null : 'forgot')}
+            className="text-[12.5px] font-medium text-blue-300 hover:text-blue-200"
+          >
+            Forgot password?
+          </button>
+        )}
+      </span>
+      <div className="relative">
+        <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+        <input
+          type={showPassword ? 'text' : 'password'}
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (error) setError(null);
+          }}
+          onKeyDown={onPasswordKey}
+          onKeyUp={onPasswordKey}
+          placeholder={mode === 'signup' ? 'At least 8 characters' : 'Enter your password'}
+          required
+          minLength={mode === 'signup' ? 8 : undefined}
+          autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+          className={`${INPUT_CLASS} pr-11`}
+        />
+        <button
+          type="button"
+          onClick={() => setShowPassword((s) => !s)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-elevated hover:text-white"
+          aria-label={showPassword ? 'Hide password' : 'Show password'}
+        >
+          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+      {capsLock && (
+        <span className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-300">
+          <AlertCircle className="h-3.5 w-3.5" /> Caps Lock is on
+        </span>
+      )}
+    </label>
+  );
+
+  const emailField = (
+    <label className="block">
+      <span className="mb-1.5 block text-[13px] font-medium text-slate-300">Work email</span>
+      <div className="relative">
+        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) setError(null);
+          }}
+          placeholder="you@company.com"
+          autoFocus={mode === 'signin'}
+          required
+          autoComplete={mode === 'signup' ? 'email' : 'username'}
+          className={INPUT_CLASS}
+        />
+      </div>
+    </label>
+  );
+
+  const submitButton = (idle: string, working: string) => (
+    <button
+      type="submit"
+      disabled={busy}
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-[14px] font-semibold text-white shadow-glow transition hover:bg-blue-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {busy ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" /> {working}
+        </>
+      ) : (
+        <>
+          {idle} <ArrowRight className="h-4 w-4" />
+        </>
+      )}
+    </button>
+  );
 
   return (
     <div data-accent="indigo" className="fixed inset-0 z-50 flex select-none overflow-hidden bg-app animate-fade-in">
@@ -175,116 +317,126 @@ export function LoginModal() {
             </span>
           </div>
 
-          <h2 className="text-[28px] font-extrabold text-white">Sign in</h2>
-          <p className="mt-1.5 text-sm text-slate-400">Welcome back. Use the work email your administrator registered for you.</p>
-
-          {!isSupabaseConfigured && (
-            <div className="mt-5 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-[12.5px] text-amber-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              This copy of WorkNex is not connected to a workspace yet. Contact your administrator.
-            </div>
-          )}
-
-          {error && (
-            <div
-              role="alert"
-              className="mt-5 flex gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-3 text-[12.5px] leading-relaxed text-rose-200 animate-fade-in"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
-              <span>{error.replace(/^[A-Za-z ]+: /, '')}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-            <label className="block">
-              <span className="mb-1.5 block text-[13px] font-medium text-slate-300">Work email</span>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="you@company.com"
-                  autoFocus
-                  required
-                  autoComplete="username"
-                  className="h-12 w-full select-text rounded-xl border border-line-strong bg-surface pl-10 pr-3.5 text-[14px] text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
-                />
+          {mode === 'check-inbox' ? (
+            <div className="animate-fade-in">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-300">
+                <MailCheck className="h-6 w-6" />
               </div>
-            </label>
+              <h2 className="text-[28px] font-extrabold text-white">Check your inbox</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                We sent a confirmation link to <span className="font-semibold text-slate-200">{email.trim().toLowerCase()}</span>.
+                Open it, then come back and sign in. Your organisation{' '}
+                <span className="font-semibold text-slate-200">{orgName.trim()}</span> is set up the first time you sign in.
+              </p>
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-[14px] font-semibold text-white shadow-glow transition hover:bg-blue-500"
+              >
+                Go to sign in <ArrowRight className="h-4 w-4" />
+              </button>
+              <p className="mt-4 text-center text-[12.5px] text-slate-500">
+                No email after a few minutes? Check your spam folder.
+              </p>
+            </div>
+          ) : mode === 'signup' ? (
+            <>
+              <h2 className="text-[28px] font-extrabold text-white">Create your organisation</h2>
+              <p className="mt-1.5 text-sm text-slate-400">Free to start. You become its administrator and can add your team.</p>
 
-            <label className="block">
-              <span className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-slate-300">
-                Password
-                <button
-                  type="button"
-                  onClick={() => setHelpOpen(helpOpen === 'forgot' ? null : 'forgot')}
-                  className="text-[12.5px] font-medium text-blue-300 hover:text-blue-200"
-                >
-                  Forgot password?
-                </button>
-              </span>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  onKeyDown={onPasswordKey}
-                  onKeyUp={onPasswordKey}
-                  placeholder="Enter your password"
-                  required
-                  autoComplete="current-password"
-                  className="h-12 w-full select-text rounded-xl border border-line-strong bg-surface pl-10 pr-11 text-[14px] text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-elevated hover:text-white"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-              {capsLock && (
-                <span className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-300">
-                  <AlertCircle className="h-3.5 w-3.5" /> Caps Lock is on
-                </span>
-              )}
-            </label>
+              {errorBox}
 
-            {helpOpen === 'forgot' && (
-              <div className="rounded-xl border border-line-strong bg-surface p-4 text-[12.5px] leading-relaxed text-slate-300 animate-fade-in">
-                <div className="mb-1 flex items-center gap-2 font-semibold text-white">
-                  <KeyRound className="h-4 w-4 text-blue-300" /> Reset your password
+              <form onSubmit={handleSignUp} className="mt-6 space-y-4" noValidate>
+                <label className="block">
+                  <span className="mb-1.5 block text-[13px] font-medium text-slate-300">Organisation name</span>
+                  <div className="relative">
+                    <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <input
+                      value={orgName}
+                      onChange={(e) => {
+                        setOrgName(e.target.value);
+                        if (error) setError(null);
+                      }}
+                      placeholder="Acme Inc."
+                      autoFocus
+                      required
+                      maxLength={80}
+                      autoComplete="organization"
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-[13px] font-medium text-slate-300">Your name</span>
+                  <div className="relative">
+                    <UserRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <input
+                      value={fullName}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        if (error) setError(null);
+                      }}
+                      placeholder="Jane Doe"
+                      required
+                      maxLength={80}
+                      autoComplete="name"
+                      className={INPUT_CLASS}
+                    />
+                  </div>
+                </label>
+                {emailField}
+                {passwordField}
+                {submitButton('Create organisation', 'Creating…')}
+              </form>
+
+              <p className="mt-6 text-center text-[13px] text-slate-400">
+                Already have an account?{' '}
+                <button type="button" onClick={() => switchMode('signin')} className="font-semibold text-blue-300 hover:text-blue-200">
+                  Sign in
+                </button>
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 className="text-[28px] font-extrabold text-white">Sign in</h2>
+              <p className="mt-1.5 text-sm text-slate-400">Welcome back. WorkNex finds your organisation from your email.</p>
+
+              {!isSupabaseConfigured && (
+                <div className="mt-5 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-[12.5px] text-amber-200">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  This copy of WorkNex is not connected to a workspace yet. Contact your administrator.
                 </div>
-                Passwords are managed by your organisation. Ask your WorkNex administrator to set a new temporary password for you. You will
-                choose your own password the next time you sign in.
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-[14px] font-semibold text-white shadow-glow transition hover:bg-blue-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {busy ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Signing in…
-                </>
-              ) : (
-                <>
-                  Sign in <ArrowRight className="h-4 w-4" />
-                </>
               )}
-            </button>
-          </form>
+
+              {errorBox}
+
+              <form onSubmit={handleSignIn} className="mt-6 space-y-4" noValidate>
+                {emailField}
+                {passwordField}
+
+                {helpOpen === 'forgot' && (
+                  <div className="rounded-xl border border-line-strong bg-surface p-4 text-[12.5px] leading-relaxed text-slate-300 animate-fade-in">
+                    <div className="mb-1 flex items-center gap-2 font-semibold text-white">
+                      <KeyRound className="h-4 w-4 text-blue-300" /> Reset your password
+                    </div>
+                    Ask your organisation's WorkNex administrator to set a new temporary password for you. You will choose your own
+                    password the next time you sign in.
+                  </div>
+                )}
+
+                {submitButton('Sign in', 'Signing in…')}
+              </form>
+
+              {canSignUp && (
+                <p className="mt-6 text-center text-[13px] text-slate-400">
+                  New to WorkNex?{' '}
+                  <button type="button" onClick={() => switchMode('signup')} className="font-semibold text-blue-300 hover:text-blue-200">
+                    Create an organisation
+                  </button>
+                </p>
+              )}
+            </>
+          )}
 
           <div className="mt-8 flex items-center justify-center gap-3 text-[12.5px] text-slate-500">
             <button

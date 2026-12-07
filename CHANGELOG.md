@@ -4,6 +4,32 @@ All notable changes to WorkNex. Versions follow [Semantic Versioning](https://se
 
 Copyright © 2026 Anurag Handique. All rights reserved.
 
+## [3.0.0] — 2026-12-08
+
+### Added
+- **Multi-organisation workspaces.** One WorkNex deployment now serves any number of organisations. Each one's people, attendance, leave, tasks, meetings and settings are kept apart by the database (Row-Level Security on an `org_id` on every table).
+- **Self-service sign-up.** "Create an organisation" on the sign-in screen:
+  - asks for the organisation name, your name, work email and password;
+  - after you confirm your email, the first sign-in creates the workspace, fills in default departments, job titles and leave types, and makes you its Super Admin.
+- **Automatic organisation detection** at sign-in, from the account's email.
+- **Workspace settings** (Settings → Organization): the Super Admin can rename the organisation and set its time zone.
+- The organisation's name appears in the sidebar and top bar.
+
+### Changed
+- Department, job title, leave type, project code and holiday names only need to be unique within an organisation.
+- Adding an employee whose email already belongs to another organisation is refused with a clear message.
+- Desktop installers (Settings → Desktop Apps) can only be published by the WorkNex platform owner.
+- The app no longer shows sample data, or another account's cached data, when connected to the cloud.
+- Sign-in screen refresh: an interactive particle field and a curved brand panel.
+
+### Database
+- New `scripts/multitenant_setup.sql` upgrades an existing database in place and can be re-run safely. Existing data moves into an organisation called "My Organization", and the earliest Super Admin becomes the platform owner.
+- `worknex_complete_setup.sql` now includes the multi-organisation layer and creates the platform owner's organisation from the config block (`org_name`).
+
+### Security
+- Fixed: any signed-in user could upload or delete desktop installers. Only the platform owner can now.
+- Organisation admins can edit only their organisation's name, time zone, country and logo, not its plan or status.
+
 ## [2.1.0] — 2026-12-07
 
 ### Added

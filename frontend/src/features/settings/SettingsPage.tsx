@@ -82,6 +82,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { toast } from 'sonner';
+import { isSupabaseConfigured } from '@/lib/supabase';
 
 
 type SettingsTab =
@@ -97,7 +98,7 @@ type SettingsTab =
 
 export function SettingsPage() {
   const navigate = useNavigate();
-  const { currentUser, activeRole } = useAuthStore();
+  const { currentUser, activeRole, organization, isPlatformAdmin, updateOrganization } = useAuthStore();
   const {
     resetToDefaultData,
     attendancePolicy,
@@ -176,6 +177,38 @@ export function SettingsPage() {
     activeRole === 'admin' ||
     currentUser?.role === 'super_admin' ||
     currentUser?.role === 'admin';
+  const isOrgOwner = activeRole === 'super_admin' || currentUser?.role === 'super_admin';
+  // Desktop installers are shared by every organisation, so only the WorkNex
+  // platform owner may publish them. In demo mode any admin can try it out.
+  const canManageReleases = isSupabaseConfigured ? isPlatformAdmin : isSuperAdminOrAdmin;
+
+  // Workspace (organisation) settings
+  const [wsName, setWsName] = React.useState(organization?.name ?? '');
+  const [wsTimezone, setWsTimezone] = React.useState(organization?.timezone ?? 'UTC');
+  const [savingWorkspace, setSavingWorkspace] = React.useState(false);
+  React.useEffect(() => {
+    setWsName(organization?.name ?? '');
+    setWsTimezone(organization?.timezone ?? 'UTC');
+  }, [organization?.name, organization?.timezone]);
+  const timezoneOptions = React.useMemo(() => {
+    let zones: string[] = [];
+    try {
+      zones = (Intl as any).supportedValuesOf?.('timeZone') ?? [];
+    } catch {
+      zones = [];
+    }
+    if (!zones.length) zones = ['UTC', 'Asia/Kolkata', 'Europe/London', 'America/New_York', 'America/Los_Angeles'];
+    const current = organization?.timezone;
+    return current && !zones.includes(current) ? [current, ...zones] : zones;
+  }, [organization?.timezone]);
+  const handleSaveWorkspace = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingWorkspace(true);
+    const result = await updateOrganization({ name: wsName, timezone: wsTimezone });
+    setSavingWorkspace(false);
+    if (result.success) toast.success('Workspace settings saved');
+    else toast.error(result.error || 'Could not save workspace settings');
+  };
 
   // Form State for Attendance Policy
   const [officeStartTime, setOfficeStartTime] = React.useState(attendancePolicy.office_start_time || '09:30');
@@ -1872,7 +1905,7 @@ export function SettingsPage() {
           </div>
 
           {/* Super Admin Cloudflare R2 Configuration Panel */}
-          {isSuperAdminOrAdmin && (
+          {canManageReleases && (
             <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
@@ -2014,7 +2047,7 @@ export function SettingsPage() {
           )}
 
           {/* Super Admin Direct Upload & Publishing Form */}
-          {isSuperAdminOrAdmin && (
+          {canManageReleases && (
             <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-4">
               <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
@@ -2210,7 +2243,7 @@ export function SettingsPage() {
           )}
 
           {/* Cloudflare R2 Object Explorer & URL Viewer */}
-          {isSuperAdminOrAdmin && (
+          {canManageReleases && (
             <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
@@ -2388,7 +2421,7 @@ export function SettingsPage() {
                       <span>Download</span>
                     </Button>
 
-                    {isSuperAdminOrAdmin && (
+                    {canManageReleases && (
                       <Button
                         variant="ghost"
                         size="sm"
@@ -2413,11 +2446,73 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'organization' && (
         <div className="space-y-3">
+          {organization && (
+            <form
+              onSubmit={handleSaveWorkspace}
+              className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3"
+            >
+              <div className="flex items-center justify-between border-b border-line-strong pb-2">
+                <div className="flex items-center gap-2">
+                  <Globe className="h-3.5 w-3.5 text-blue-400" />
+                  <span className="text-xs font-bold font-mono uppercase text-white">Workspace</span>
+                </div>
+                <span className="text-[10px] font-mono px-1.5 rounded-lg border border-line-strong text-slate-400 uppercase">
+                  {organization.plan} plan
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="space-y-1">
+                  <span className="text-[12px] text-slate-400">Organisation name</span>
+                  <Input
+                    value={wsName}
+                    onChange={(e) => setWsName(e.target.value)}
+                    maxLength={80}
+                    disabled={!isOrgOwner}
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-[12px] text-slate-400">Time zone</span>
+                  <select
+                    value={wsTimezone}
+                    onChange={(e) => setWsTimezone(e.target.value)}
+                    disabled={!isOrgOwner}
+                    className="h-9 w-full rounded-md border border-line-strong bg-app px-2.5 text-sm text-white outline-none focus:border-blue-500 disabled:opacity-60"
+                  >
+                    {timezoneOptions.map((tz) => (
+                      <option key={tz} value={tz}>
+                        {tz}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="text-[11px] text-slate-500">
+                  {isOrgOwner
+                    ? 'Shown to everyone in your organisation.'
+                    : 'Only your Super Admin can change these settings.'}
+                </span>
+                {isOrgOwner && (
+                  <Button
+                    type="submit"
+                    disabled={
+                      savingWorkspace ||
+                      (wsName.trim() === organization.name && wsTimezone === organization.timezone)
+                    }
+                    className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 rounded-md"
+                  >
+                    {savingWorkspace ? 'Saving…' : 'Save changes'}
+                  </Button>
+                )}
+              </div>
+            </form>
+          )}
+
           <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
             <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Building2 className="h-3.5 w-3.5 text-blue-400" />
-                <span className="text-xs font-bold font-mono uppercase text-white">WorkNex — Departments & Roles</span>
+                <span className="text-xs font-bold font-mono uppercase text-white">{organization?.name ?? 'WorkNex'} — Departments & Roles</span>
               </div>
 
               <Button

@@ -37,17 +37,19 @@ export function App() {
   const { initAuth } = useAuthStore();
 
   React.useEffect(() => {
-    initAuth();
-    if (isSupabaseConfigured) {
-      fetchSupabaseData();
-    }
+    // Load data once the workspace is known (a first sign-in may create it).
+    const loadAfterAuth = () =>
+      initAuth().then(() => {
+        if (isSupabaseConfigured && useAuthStore.getState().isAuthenticated) fetchSupabaseData();
+      });
+    loadAfterAuth();
 
     // Listen to Supabase auth state changes
     if (supabase && isSupabaseConfigured) {
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
         if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-          initAuth();
-          fetchSupabaseData();
+          // Defer so Supabase finishes its own auth work before we query.
+          setTimeout(loadAfterAuth, 0);
         } else if (event === 'SIGNED_OUT') {
           initAuth();
         }

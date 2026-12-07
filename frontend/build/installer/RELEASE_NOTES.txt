@@ -1,7 +1,23 @@
-WorkNex 2.1.0 — Release Notes
+WorkNex 3.0.0 — Release Notes
 Workforce Management, Simplified.
 Designed and developed by Anurag Handique.
 ==========================================================================
+
+WHAT'S NEW IN 3.0.0
+--------------------------------------------------------------------------
+WorkNex for every organisation
+  • Create your own organisation from the sign-in screen. Confirm your
+    email, sign in, and your workspace is ready, with departments, job
+    titles and leave types already set up.
+  • Every organisation's data is kept completely separate.
+  • Sign in with just your email: WorkNex finds your organisation.
+  • Super Admins can rename the organisation and set its time zone in
+    Settings > Organization.
+  • The organisation name appears in the sidebar and top bar.
+
+Security
+  • Only the WorkNex platform owner can publish desktop installers.
+
 
 WHAT'S NEW IN 2.1.0
 --------------------------------------------------------------------------

@@ -19,34 +19,26 @@ const read = (f) =>
     .replace(/^-- WorkNex — Copyright[^\n]*\n(--[^\n]*\n){2}/, '');
 
 const parts = [
-  ['complete_rbac_rls_setup.sql', 'Core schema: tables, role helpers, Row-Level Security, onboarding RPC, seed data and Super Admin'],
+  ['complete_rbac_rls_setup.sql', 'Core schema: tables, role helpers, Row-Level Security and onboarding RPC'],
   ['add_meeting_decline_reason.sql', 'Meetings: decline reason column'],
   ['fix_attendance_and_notifications_schema.sql', 'Attendance breaks and extra notification types'],
   ['add_location_columns.sql', 'Attendance punch location columns'],
   ['add_standup_columns.sql', 'Standup meeting link, timing and cutoff settings'],
-  ['company_holidays_2026_setup.sql', '2026 company holidays'],
-  ['seed_data.sql', 'Leave types and holiday seed (idempotent)'],
   ['setup_app_releases.sql', 'Desktop releases table and app-releases storage bucket'],
   ['setup_web_push_notifications.sql', 'Web Push device subscriptions'],
   ['enable_realtime_replication.sql', 'Realtime for notifications, attendance and tasks'],
+  ['multitenant_setup.sql', 'Multi-tenant organisations, per-organisation security and self-service sign-up'],
 ];
 
 let core = read(parts[0][0]);
-// Super Admin comes from the config block at the top instead of hardcoded values.
-const seedStart = core.indexOf('-- Seed Super Admin Account');
-if (seedStart < 0) throw new Error('Super Admin seed block not found');
-let seed = core.slice(seedStart);
-seed = seed
-  .replace("  v_cto_desig_id uuid;\nbegin", "  v_cto_desig_id uuid;\n  v_email text;\n  v_password text;\n  v_name text;\nbegin\n  select lower(trim(admin_email)), admin_password, admin_name into v_email, v_password, v_name from worknex_setup_config;\n  if v_email is null or v_email = '' or length(coalesce(v_password, '')) < 8 or v_password = 'ChangeMe@2026!' then\n    raise exception 'Edit the CONFIG block at the top: set your admin_email and a new admin_password (8+ characters)';\n  end if;")
-  .replaceAll("'admin@worknex.app'", 'v_email')
-  .replace("extensions.crypt('WorkNex@2026'", 'extensions.crypt(v_password')
-  .replace(`'{"full_name":"WorkNex Super Admin","role":"super_admin","designation_title":"Chief Technology Officer & Founder"}'::jsonb`,
-           `jsonb_build_object('full_name', v_name, 'role', 'super_admin', 'designation_title', 'Chief Technology Officer & Founder')`)
-  .replace("'WorkNex Super Admin',", 'v_name,')
-  .replace("'/favicon (1).ico'", "'/icon.png'")
-  .replace('-- 2. Insert into auth.users (password: WorkNex@2026)', '-- 2. Insert into auth.users');
-if (/WorkNex@2026|admin@worknex\.app/.test(seed)) throw new Error('hardcoded admin values left in seed block');
-core = core.slice(0, seedStart) + seed;
+// Global seed data (departments, designations, leave types and a fixed Super
+// Admin) is replaced by per-organisation defaults and the platform owner
+// bootstrap at the end of the script.
+const seedStart = core.indexOf('-- STEP 8: SEED');
+const seedEnd = core.indexOf('-- STEP 9:');
+if (seedStart < 0 || seedEnd < 0) throw new Error('core seed step not found');
+core = core.slice(0, core.lastIndexOf('-- ----', seedStart)) + core.slice(core.lastIndexOf('-- ----', seedEnd));
+if (/admin@worknex.app|WorkNex@2026/.test(core)) throw new Error('hardcoded admin values left in core');
 
 const banner = (n, file, title) =>
   `\n\n-- #####################################################################\n-- PART ${n}: ${title}\n-- (from scripts/${file})\n-- #####################################################################\n\n`;
@@ -61,27 +53,33 @@ let out = `-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserve
 --   node scripts/tools/build-complete-setup.mjs
 --
 -- HOW TO RUN
---   1. Edit the CONFIG block just below (your Super Admin login).
+--   1. Edit the CONFIG block just below (your platform owner login).
 --   2. Supabase Dashboard → SQL Editor → New query → paste everything → Run.
 --   3. Then run the push trigger SQL (scripts/setup_automatic_push_trigger.sql
 --      with your project ref and webhook secret filled in).
 --
+-- Multi-tenant: every organisation's data is isolated. Other companies
+-- create their own organisation from the app's sign-up screen; the login
+-- below is the platform owner (you), who can also publish desktop installers.
+--
 -- Safe to re-run: tables use IF NOT EXISTS, and policies and functions are
--- dropped and recreated. Existing data is kept, except that the Super Admin
--- login below is recreated with the email and password you set.
+-- dropped and recreated. Existing data is kept; the platform owner's
+-- password is reset to the one you set below.
 -- =====================================================================
 
 -- ▶ CONFIG — EDIT BEFORE RUNNING ---------------------------------------
 create temp table if not exists worknex_setup_config (
   admin_email text,
   admin_password text,
-  admin_name text
+  admin_name text,
+  org_name text
 );
 truncate worknex_setup_config;
-insert into worknex_setup_config (admin_email, admin_password, admin_name) values (
+insert into worknex_setup_config (admin_email, admin_password, admin_name, org_name) values (
   'admin@worknex.app',   -- Super Admin email you will sign in with
   'ChangeMe@2026!',      -- Super Admin password (8+ characters)
-  'Anurag Handique'      -- Display name
+  'Anurag Handique',     -- Display name
+  'WorkNex'              -- Your own organisation's name
 );
 -- ---------------------------------------------------------------------
 `;
@@ -89,6 +87,12 @@ parts.forEach(([file, title], i) => {
   out += banner(i + 1, file, title) + (i === 0 ? core : read(file)).trim() + '\n';
 });
 out += `\n\n-- #####################################################################
+-- PLATFORM OWNER
+-- #####################################################################
+select public.bootstrap_platform_owner(admin_email, admin_password, admin_name, org_name) as platform_owner_id
+from worknex_setup_config;
+
+-- #####################################################################
 -- DONE
 -- #####################################################################
 drop table if exists worknex_setup_config;
@@ -118,6 +122,9 @@ const patch = `-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights res
 -- WORKNEX — SECURITY PATCH: block privilege escalation
 -- =====================================================================
 -- GENERATED FILE: rebuild with node scripts/tools/build-complete-setup.mjs
+-- SUPERSEDED: databases set up or upgraded with multitenant_setup.sql already
+-- include these fixes. Do NOT run this on a multi-tenant database: it would
+-- replace the organisation-aware onboarding function.
 -- Run once in Supabase → SQL Editor → New query. Safe to re-run.
 -- Fixes:
 --   1. create_employee_account: admins only; Super Admin only for

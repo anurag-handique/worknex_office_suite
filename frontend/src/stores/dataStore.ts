@@ -240,27 +240,34 @@ interface DataState {
 
   // Reset
   resetToDefaultData: () => void;
+  clearWorkspaceData: () => void;
+}
+
+// Sample records are only for demo mode. With Supabase every workspace starts
+// empty and is filled from its own organisation's rows.
+function seedData<T>(rows: T[]): T[] {
+  return isSupabaseConfigured ? [] : rows;
 }
 
 export const useDataStore = create<DataState>()(
   persist(
     (set, get) => ({
-      profiles: INITIAL_PROFILES,
-      departments: INITIAL_DEPARTMENTS,
-      designations: INITIAL_DESIGNATIONS,
-      attendance: INITIAL_ATTENDANCE,
+      profiles: seedData(INITIAL_PROFILES),
+      departments: seedData(INITIAL_DEPARTMENTS),
+      designations: seedData(INITIAL_DESIGNATIONS),
+      attendance: seedData(INITIAL_ATTENDANCE),
       attendanceCorrections: [],
       attendancePolicy: getInitialAttendancePolicy(),
-      leaveTypes: INITIAL_LEAVE_TYPES,
-      leaveRequests: INITIAL_LEAVE_REQUESTS,
-      projects: INITIAL_PROJECTS,
-      tasks: INITIAL_TASKS,
-      standups: INITIAL_STANDUPS,
-      standupResponses: INITIAL_STANDUP_RESPONSES,
-      meetings: INITIAL_MEETINGS,
-      notifications: INITIAL_NOTIFICATIONS,
-      holidays: INITIAL_HOLIDAYS,
-      appReleases: INITIAL_APP_RELEASES,
+      leaveTypes: seedData(INITIAL_LEAVE_TYPES),
+      leaveRequests: seedData(INITIAL_LEAVE_REQUESTS),
+      projects: seedData(INITIAL_PROJECTS),
+      tasks: seedData(INITIAL_TASKS),
+      standups: seedData(INITIAL_STANDUPS),
+      standupResponses: seedData(INITIAL_STANDUP_RESPONSES),
+      meetings: seedData(INITIAL_MEETINGS),
+      notifications: seedData(INITIAL_NOTIFICATIONS),
+      holidays: seedData(INITIAL_HOLIDAYS),
+      appReleases: seedData(INITIAL_APP_RELEASES),
       isLoadingFromSupabase: false,
 
       // Fetch live data directly from Supabase tables without erasing offline/local punch state
@@ -302,27 +309,13 @@ export const useDataStore = create<DataState>()(
             supabase.from('app_releases').select('*').order('uploaded_at', { ascending: false }),
           ]);
 
-          const currentAttendance = get().attendance || [];
-          const remoteAttendance = attendanceData || [];
-          const mergedAttendance =
-            remoteAttendance.length > 0
-              ? [
-                  ...remoteAttendance,
-                  ...currentAttendance.filter(
-                    (ca) =>
-                      !remoteAttendance.some(
-                        (ra) => ra.id === ca.id || (ra.employee_id === ca.employee_id && ra.date === ca.date)
-                      )
-                  ),
-                ]
-              : currentAttendance;
+          // The server is the source of truth: RLS returns only this organisation's
+          // rows, so an empty list really means "nothing yet". A null result means
+          // the request failed, and then the last known state is kept.
+          const activeDesignations = desigData ?? get().designations;
+          const activeDepartments = deptData ?? get().departments;
 
-          const activeDesignations = desigData && desigData.length > 0 ? desigData : get().designations;
-          const activeDepartments = deptData && deptData.length > 0 ? deptData : get().departments;
-
-          const rawProfiles = profilesData || [];
-
-          const enrichedProfiles = rawProfiles.map((p) => {
+          const activeProfilesList: Profile[] = ((profilesData as Profile[] | null) ?? get().profiles).map((p) => {
             const matchedDesig = activeDesignations.find(
               (d) => d.id === p.designation_id || (p.designation && d.id === p.designation.id)
             );
@@ -331,24 +324,27 @@ export const useDataStore = create<DataState>()(
               designation_title: matchedDesig?.title || p.designation_title || 'Software Engineer',
             };
           });
+          const memberIds = new Set(
+            activeProfilesList.flatMap((p) => [p.id, p.user_id].filter(Boolean) as string[])
+          );
 
-          // Merge with current state profiles so freshly added / local profiles are NEVER lost
-          const currentProfiles = get().profiles || [];
-          const profileMap = new Map<string, Profile>();
-          currentProfiles.forEach((p) => {
-            if (p.email) profileMap.set(p.email.toLowerCase(), p);
-            else if (p.id) profileMap.set(p.id, p);
-          });
-          enrichedProfiles.forEach((p) => {
-            const key = p.email ? p.email.toLowerCase() : p.id;
-            const existing = profileMap.get(key);
-            profileMap.set(key, { ...(existing || {}), ...p });
-          });
+          // Keep punches recorded on this device that have not reached the server
+          // yet, but only for people who belong to this organisation.
+          const remoteAttendance = attendanceData ?? [];
+          const mergedAttendance = attendanceData
+            ? [
+                ...remoteAttendance,
+                ...(get().attendance || []).filter(
+                  (ca) =>
+                    memberIds.has(ca.employee_id) &&
+                    !remoteAttendance.some(
+                      (ra) => ra.id === ca.id || (ra.employee_id === ca.employee_id && ra.date === ca.date)
+                    )
+                ),
+              ]
+            : get().attendance;
 
-          const finalProfiles = Array.from(profileMap.values());
-
-          const activeProfilesList = finalProfiles.length > 0 ? finalProfiles : currentProfiles;
-          const enrichedTasks = (tasksData && tasksData.length > 0 ? tasksData : get().tasks).map((t) => {
+          const enrichedTasks = (tasksData ?? get().tasks).map((t) => {
             const matchedAssignee = activeProfilesList.find(
               (p) => p.id === t.assignee_id || p.user_id === t.assignee_id
             );
@@ -373,16 +369,16 @@ export const useDataStore = create<DataState>()(
               departments: activeDepartments,
               designations: activeDesignations,
               attendance: mergedAttendance,
-              leaveTypes: leaveTypesData && leaveTypesData.length > 0 ? leaveTypesData : get().leaveTypes,
-              leaveRequests: leaveReqsData && leaveReqsData.length > 0 ? leaveReqsData : get().leaveRequests,
-              projects: projectsData && projectsData.length > 0 ? projectsData : get().projects,
+              leaveTypes: leaveTypesData ?? get().leaveTypes,
+              leaveRequests: leaveReqsData ?? get().leaveRequests,
+              projects: projectsData ?? get().projects,
               tasks: enrichedTasks,
-              standups: standupsData || [],
-              standupResponses: standupResponsesData || [],
+              standups: standupsData ?? get().standups,
+              standupResponses: standupResponsesData ?? get().standupResponses,
               meetings: enrichedMeetings,
-              notifications: notifsData && notifsData.length > 0 ? notifsData : get().notifications,
-              holidays: holidaysData && holidaysData.length > 0 ? holidaysData : get().holidays,
-              appReleases: releasesData && releasesData.length > 0 ? releasesData : get().appReleases,
+              notifications: notifsData ?? get().notifications,
+              holidays: holidaysData ?? get().holidays,
+              appReleases: releasesData ?? get().appReleases,
               isLoadingFromSupabase: false,
             });
         } catch (err) {
@@ -2459,6 +2455,26 @@ export const useDataStore = create<DataState>()(
         }));
 
         return { success: true };
+      },
+
+      clearWorkspaceData: () => {
+        set({
+          profiles: seedData(INITIAL_PROFILES),
+          departments: seedData(INITIAL_DEPARTMENTS),
+          designations: seedData(INITIAL_DESIGNATIONS),
+          attendance: seedData(INITIAL_ATTENDANCE),
+          attendanceCorrections: [],
+          leaveTypes: seedData(INITIAL_LEAVE_TYPES),
+          leaveRequests: seedData(INITIAL_LEAVE_REQUESTS),
+          projects: seedData(INITIAL_PROJECTS),
+          tasks: seedData(INITIAL_TASKS),
+          standups: seedData(INITIAL_STANDUPS),
+          standupResponses: seedData(INITIAL_STANDUP_RESPONSES),
+          meetings: seedData(INITIAL_MEETINGS),
+          notifications: seedData(INITIAL_NOTIFICATIONS),
+          holidays: seedData(INITIAL_HOLIDAYS),
+          appReleases: seedData(INITIAL_APP_RELEASES),
+        });
       },
 
       resetToDefaultData: () => {

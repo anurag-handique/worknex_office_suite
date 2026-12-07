@@ -5,6 +5,9 @@
 -- WORKNEX — SECURITY PATCH: block privilege escalation
 -- =====================================================================
 -- GENERATED FILE: rebuild with node scripts/tools/build-complete-setup.mjs
+-- SUPERSEDED: databases set up or upgraded with multitenant_setup.sql already
+-- include these fixes. Do NOT run this on a multi-tenant database: it would
+-- replace the organisation-aware onboarding function.
 -- Run once in Supabase → SQL Editor → New query. Safe to re-run.
 -- Fixes:
 --   1. create_employee_account: admins only; Super Admin only for

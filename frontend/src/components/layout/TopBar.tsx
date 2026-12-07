@@ -62,7 +62,7 @@ export function TopBar() {
   const { startTour, setWhatsNewOpen, update: onboardingUpdate, users: onboardingUsers } = useOnboardingStore();
   const location = useLocation();
   const navigate = useNavigate();
-  const { currentUser, logout } = useAuthStore();
+  const { currentUser, logout, organization } = useAuthStore();
   const { setCommandPaletteOpen, setPunchModalOpen, setShortcutsModalOpen } = useUIStore();
   const { isInstallable, installApp } = usePWAInstall();
   const { attendance, notifications, markNotificationAsRead, markAllNotificationsAsRead, profiles, departments, designations, startBreak, endBreak } = useDataStore();
@@ -172,7 +172,7 @@ export function TopBar() {
     <header className="z-20 flex h-14 w-full select-none items-center justify-between border-b border-line bg-app/80 px-5 backdrop-blur">
       {/* Breadcrumb Path */}
       <div className="flex items-center gap-2 text-xs">
-        <span className="text-slate-400 font-medium">Workspace</span>
+        <span className="max-w-[220px] truncate text-slate-400 font-medium">{organization?.name || 'Workspace'}</span>
         <span className="text-slate-600">/</span>
         <span className="font-semibold text-slate-100">{getPageTitle()}</span>
       </div>

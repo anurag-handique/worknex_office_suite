@@ -10,25 +10,25 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-none text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 select-none border border-transparent',
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-0 disabled:pointer-events-none disabled:opacity-50 select-none border border-transparent active:scale-[0.98]',
   {
     variants: {
       variant: {
-        default: 'bg-blue-600 text-white shadow-sm hover:bg-blue-500 active:bg-blue-700 border-blue-500/50',
+        default: 'bg-blue-600 text-white shadow-sm hover:bg-blue-500 active:bg-blue-700 border-white/10',
         destructive: 'bg-rose-600 text-white shadow-sm hover:bg-rose-500 active:bg-rose-700 border-rose-500/50',
-        outline: 'border-slate-700 bg-slate-900/60 hover:bg-slate-800 hover:text-white text-slate-200',
-        secondary: 'bg-slate-800 text-slate-100 hover:bg-slate-700 active:bg-slate-850 border-slate-700',
-        ghost: 'hover:bg-slate-800 hover:text-slate-100 text-slate-300',
+        outline: 'border-line-strong bg-surface hover:bg-elevated hover:text-white text-slate-200',
+        secondary: 'bg-elevated text-slate-100 hover:bg-line-strong border-line-strong',
+        ghost: 'hover:bg-elevated hover:text-slate-100 text-slate-300',
         link: 'text-blue-400 underline-offset-4 hover:underline',
-        glow: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow hover:brightness-110 border-blue-400/40',
+        glow: 'wnx-brand-gradient text-white shadow-glow hover:brightness-110 border-white/10',
         emerald: 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-500 active:bg-emerald-700 border-emerald-500/50',
       },
       size: {
-        default: 'h-7.5 px-3 py-1.5 text-xs',
-        sm: 'h-6.5 px-2.5 text-[11px]',
-        lg: 'h-9 px-4 text-xs font-semibold',
-        icon: 'h-7.5 w-7.5 p-0',
-        'icon-sm': 'h-6 w-6 p-0',
+        default: 'h-8 px-3.5 py-1.5',
+        sm: 'h-7 px-2.5 text-xs',
+        lg: 'h-10 px-5 text-sm font-semibold rounded-xl',
+        icon: 'h-8 w-8 p-0',
+        'icon-sm': 'h-7 w-7 p-0',
       },
     },
     defaultVariants: {

@@ -74,7 +74,7 @@ export function DownloadPage() {
   };
 
   return (
-    <div className="fixed inset-0 h-screen w-screen bg-[#07090E] text-slate-100 overflow-y-auto select-none z-50">
+    <div className="fixed inset-0 h-screen w-screen bg-app text-slate-100 overflow-y-auto select-none z-50">
       <div className="min-h-full w-full flex flex-col items-center justify-between p-6 sm:p-10 lg:p-12">
         
         {/* Background Subtle Ambient Lighting */}
@@ -97,7 +97,7 @@ export function DownloadPage() {
         {/* Minimal Hero Section with Logo */}
         <div className="text-center space-y-4 pt-2">
           <div className="flex justify-center">
-            <div className="relative p-2.5 rounded-2xl bg-gradient-to-b from-[#161c2c] to-[#0d121c] border border-slate-700/60 shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(59,130,246,0.2)]">
+            <div className="relative p-2.5 rounded-2xl bg-gradient-to-b from-line to-surface border border-slate-700/60 shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(59,130,246,0.2)]">
               <img
                 src={appIcon}
                 alt="WorkNex Desktop App Icon"
@@ -118,7 +118,7 @@ export function DownloadPage() {
 
         {/* Platform Selector Switch with Official OS Logos */}
         <div className="flex justify-center">
-          <div className="p-1 rounded-xl bg-[#0e131d] border border-slate-800 flex items-center gap-1 font-mono text-xs">
+          <div className="p-1 rounded-xl bg-elevated border border-slate-800 flex items-center gap-1 font-mono text-xs">
             <button
               onClick={() => setSelectedOS('windows')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
@@ -146,7 +146,7 @@ export function DownloadPage() {
         </div>
 
         {/* Primary Download Card */}
-        <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-[#0e131e] to-[#080b11] p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-elevated to-app p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
           
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             
@@ -161,7 +161,7 @@ export function DownloadPage() {
                 <span className="text-base font-bold text-white font-mono">
                   {selectedOS === 'macos' ? 'WorkNex for macOS' : 'WorkNex for Windows'}
                 </span>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="text-[12px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
                   {activeRelease?.version ? `v${activeRelease.version}` : `v${__APP_VERSION__}`}
                 </span>
               </div>
@@ -243,77 +243,77 @@ export function DownloadPage() {
 
         {/* Minimal 3-Pill Feature Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-[#0a0d15] space-y-1.5">
+          <div className="p-4 rounded-xl border border-slate-800/80 bg-app space-y-1.5">
             <div className="flex items-center gap-2 text-blue-400 font-mono text-xs font-bold">
               <Bell className="h-3.5 w-3.5" />
               <span>Native Notifications</span>
             </div>
-            <p className="text-[11px] font-mono text-slate-400 leading-normal">
+            <p className="text-[12px] font-mono text-slate-400 leading-normal">
               Instant desktop alerts for tasks, standups, and meetings.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-[#0a0d15] space-y-1.5">
+          <div className="p-4 rounded-xl border border-slate-800/80 bg-app space-y-1.5">
             <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold">
               <Zap className="h-3.5 w-3.5" />
               <span>Instant Punch In</span>
             </div>
-            <p className="text-[11px] font-mono text-slate-400 leading-normal">
+            <p className="text-[12px] font-mono text-slate-400 leading-normal">
               Zero-latency attendance check-in right from system tray.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-[#0a0d15] space-y-1.5">
+          <div className="p-4 rounded-xl border border-slate-800/80 bg-app space-y-1.5">
             <div className="flex items-center gap-2 text-indigo-400 font-mono text-xs font-bold">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Offline Resilience</span>
             </div>
-            <p className="text-[11px] font-mono text-slate-400 leading-normal">
+            <p className="text-[12px] font-mono text-slate-400 leading-normal">
               Work uninterrupted with automated offline state cache.
             </p>
           </div>
         </div>
 
         {/* Minimal Setup Steps */}
-        <div className="p-5 rounded-xl border border-slate-800/80 bg-[#0a0d15] space-y-3">
+        <div className="p-5 rounded-xl border border-slate-800/80 bg-app space-y-3">
           <div className="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
             Quick Installation
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-slate-400">
             <div className="flex items-start gap-2.5">
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold shrink-0 mt-0.5">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold shrink-0 mt-0.5">
                 1
               </span>
               <div>
                 <strong className="text-slate-200">Download</strong>
-                <p className="text-[11px] text-slate-400">Get the installer file for your device.</p>
+                <p className="text-[12px] text-slate-400">Get the installer file for your device.</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold shrink-0 mt-0.5">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold shrink-0 mt-0.5">
                 2
               </span>
               <div>
                 <strong className="text-slate-200">Run Installer</strong>
-                <p className="text-[11px] text-slate-400">Follow the standard setup wizard.</p>
+                <p className="text-[12px] text-slate-400">Follow the standard setup wizard.</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[10px] font-bold shrink-0 mt-0.5">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold shrink-0 mt-0.5">
                 3
               </span>
               <div>
                 <strong className="text-slate-200">Sign In</strong>
-                <p className="text-[11px] text-slate-400">Enter your company email to start.</p>
+                <p className="text-[12px] text-slate-400">Enter your company email to start.</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Minimal Footer */}
-        <div className="text-center text-[11px] font-mono text-slate-400 pt-2 pb-6">
+        <div className="text-center text-[12px] font-mono text-slate-400 pt-2 pb-6">
           © {new Date().getFullYear()} WorkNex · Developed by Anurag Handique. All rights reserved.
         </div>
 

@@ -235,7 +235,7 @@ export function OrganizationPage() {
   return (
     <div className="flex-1 space-y-6 p-6 overflow-y-auto max-w-7xl mx-auto w-full">
       {/* Top Banner & Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1f2637] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line-strong pb-6">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400">
@@ -244,7 +244,7 @@ export function OrganizationPage() {
             <div>
               <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
                 WorkNex
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-[#1e2538] text-slate-400 border border-[#2b354e]">
+                <span className="text-[11px] uppercase font-mono px-2 py-0.5 rounded bg-line text-slate-400 border border-line-strong">
                   Corporate Org
                 </span>
               </h1>
@@ -268,7 +268,7 @@ export function OrganizationPage() {
             <Button
               onClick={() => openCreateDesig()}
               variant="outline"
-              className="border-[#2b354e] bg-[#141824] hover:bg-[#1a2030] text-slate-200 font-medium text-xs h-9 px-3.5 gap-1.5"
+              className="border-line-strong bg-elevated hover:bg-line text-slate-200 font-medium text-xs h-9 px-3.5 gap-1.5"
             >
               <Award className="h-3.5 w-3.5 text-amber-400" />
               <span>Add Designation</span>
@@ -279,53 +279,53 @@ export function OrganizationPage() {
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div className="border border-[#1b2230] bg-[#0c1018] p-3 space-y-1 hover:border-[#2a3449] transition-colors">
+        <div className="rounded-lg border border-line-strong bg-surface p-3 space-y-1 hover:border-line-strong transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Departments</span>
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Departments</span>
             <Building2 className="h-3.5 w-3.5 text-blue-400" />
           </div>
           <div className="flex items-baseline gap-1.5 pt-0.5">
             <span className="text-xl font-bold font-mono text-white">{departments.length}</span>
-            <span className="text-[10px] text-slate-500 font-mono">active</span>
+            <span className="text-[11px] text-slate-500 font-mono">active</span>
           </div>
         </div>
 
-        <div className="border border-[#1b2230] bg-[#0c1018] p-3 space-y-1 hover:border-[#2a3449] transition-colors">
+        <div className="rounded-lg border border-line-strong bg-surface p-3 space-y-1 hover:border-line-strong transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Designations</span>
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Designations</span>
             <Award className="h-3.5 w-3.5 text-amber-400" />
           </div>
           <div className="flex items-baseline gap-1.5 pt-0.5">
             <span className="text-xl font-bold font-mono text-white">{designations.length}</span>
-            <span className="text-[10px] text-slate-500 font-mono">roles</span>
+            <span className="text-[11px] text-slate-500 font-mono">roles</span>
           </div>
         </div>
 
-        <div className="border border-[#1b2230] bg-[#0c1018] p-3 space-y-1 hover:border-[#2a3449] transition-colors">
+        <div className="rounded-lg border border-line-strong bg-surface p-3 space-y-1 hover:border-line-strong transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Headcount</span>
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Headcount</span>
             <Users2 className="h-3.5 w-3.5 text-emerald-400" />
           </div>
           <div className="flex items-baseline gap-1.5 pt-0.5">
             <span className="text-xl font-bold font-mono text-white">{profiles.length}</span>
-            <span className="text-[10px] text-slate-500 font-mono">staff</span>
+            <span className="text-[11px] text-slate-500 font-mono">staff</span>
           </div>
         </div>
 
-        <div className="border border-[#1b2230] bg-[#0c1018] p-3 space-y-1 hover:border-[#2a3449] transition-colors">
+        <div className="rounded-lg border border-line-strong bg-surface p-3 space-y-1 hover:border-line-strong transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Seniority</span>
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Seniority</span>
             <Layers className="h-3.5 w-3.5 text-purple-400" />
           </div>
           <div className="flex items-baseline gap-1.5 pt-0.5">
             <span className="text-xl font-bold font-mono text-white">{SENIORITY_LEVELS.length}</span>
-            <span className="text-[10px] text-slate-500 font-mono">tiers</span>
+            <span className="text-[11px] text-slate-500 font-mono">tiers</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-[#0a0d14] border border-[#1b202d] p-1">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-app rounded-lg border border-line-strong p-1">
         <div className="flex items-center gap-1 w-full sm:w-auto overflow-x-auto">
           <button
             onClick={() => setActiveTab('departments')}
@@ -333,12 +333,12 @@ export function OrganizationPage() {
               'flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap border',
               activeTab === 'departments'
                 ? 'bg-blue-600 text-white border-blue-500'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-[#121724]'
+                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-elevated'
             )}
           >
             <Building2 className="h-3.5 w-3.5" />
             <span>Departments</span>
-            <span className="ml-1 text-[9px] font-mono px-1 py-0.2 bg-black/30 border border-white/10">
+            <span className="ml-1 text-[10px] font-mono px-1 py-0.2 bg-black/30 rounded-lg border border-white/10">
               {departments.length}
             </span>
           </button>
@@ -349,12 +349,12 @@ export function OrganizationPage() {
               'flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap border',
               activeTab === 'designations'
                 ? 'bg-blue-600 text-white border-blue-500'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-[#121724]'
+                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-elevated'
             )}
           >
             <Award className="h-3.5 w-3.5" />
             <span>Designations & Roles</span>
-            <span className="ml-1 text-[9px] font-mono px-1 py-0.2 bg-black/30 border border-white/10">
+            <span className="ml-1 text-[10px] font-mono px-1 py-0.2 bg-black/30 rounded-lg border border-white/10">
               {designations.length}
             </span>
           </button>
@@ -365,7 +365,7 @@ export function OrganizationPage() {
               'flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap border',
               activeTab === 'hierarchy'
                 ? 'bg-blue-600 text-white border-blue-500'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-[#121724]'
+                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-elevated'
             )}
           >
             <GitFork className="h-3.5 w-3.5" />
@@ -382,7 +382,7 @@ export function OrganizationPage() {
               placeholder={`Search ${activeTab}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-7 w-full border border-[#232c3f] bg-[#0e121c] pl-7 pr-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none rounded-none font-mono"
+              className="h-7 w-full border border-line-strong bg-surface pl-7 pr-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none rounded-md font-mono"
             />
           </div>
 
@@ -391,7 +391,7 @@ export function OrganizationPage() {
               <select
                 value={levelFilter}
                 onChange={(e) => setLevelFilter(e.target.value)}
-                className="h-7 border border-[#232c3f] bg-[#0e121c] px-2 text-xs text-slate-300 focus:border-blue-500 focus:outline-none rounded-none font-mono"
+                className="h-7 border border-line-strong bg-surface px-2 text-xs text-slate-300 focus:border-blue-500 focus:outline-none rounded-md font-mono"
               >
                 <option value="all">All Levels</option>
                 {SENIORITY_LEVELS.map((lvl) => (
@@ -404,7 +404,7 @@ export function OrganizationPage() {
               <select
                 value={deptFilter}
                 onChange={(e) => setDeptFilter(e.target.value)}
-                className="h-7 border border-[#232c3f] bg-[#0e121c] px-2 text-xs text-slate-300 focus:border-blue-500 focus:outline-none max-w-[130px] rounded-none font-mono"
+                className="h-7 border border-line-strong bg-surface px-2 text-xs text-slate-300 focus:border-blue-500 focus:outline-none max-w-[130px] rounded-md font-mono"
               >
                 <option value="all">All Depts</option>
                 {departments.map((d) => (
@@ -424,10 +424,10 @@ export function OrganizationPage() {
       {activeTab === 'departments' && (
         <div className="space-y-3">
           {filteredDepartments.length === 0 ? (
-            <div className="flex flex-col items-center justify-center border border-dashed border-[#232c40] bg-[#080b11] py-12 px-4 text-center">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line-strong bg-app py-12 px-4 text-center">
               <Building2 className="h-6 w-6 text-slate-500 mb-2" />
               <h3 className="text-xs font-semibold text-white">No departments found</h3>
-              <p className="text-[11px] text-slate-500 max-w-sm mt-0.5">
+              <p className="text-[12px] text-slate-500 max-w-sm mt-0.5">
                 {searchQuery
                   ? `No department matches "${searchQuery}".`
                   : 'Create your organization\'s first corporate department.'}
@@ -435,7 +435,7 @@ export function OrganizationPage() {
               {isSuperAdminOrAdmin && (
                 <Button
                   onClick={openCreateDept}
-                  className="mt-3 bg-blue-600 hover:bg-blue-500 text-white text-xs h-7.5 px-3 gap-1 rounded-none"
+                  className="mt-3 bg-blue-600 hover:bg-blue-500 text-white text-xs h-7.5 px-3 gap-1 rounded-md"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Create Department</span>
@@ -451,13 +451,13 @@ export function OrganizationPage() {
                 return (
                   <div
                     key={dept.id}
-                    className="flex flex-col justify-between border border-[#1b2230] bg-[#0c1018] p-3 hover:border-[#2a3449] transition-all group"
+                    className="flex flex-col justify-between rounded-lg border border-line-strong bg-surface p-3 hover:border-line-strong transition-all group"
                   >
                     <div className="space-y-2">
                       {/* Card Header */}
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="inline-flex items-center justify-center px-1.5 py-0.2 bg-blue-500/10 border border-blue-500/25 text-blue-400 font-mono font-bold text-[10px] shrink-0 whitespace-nowrap">
+                          <span className="inline-flex items-center justify-center px-1.5 py-0.2 bg-blue-500/10 rounded-lg border border-blue-500/25 text-blue-400 font-mono font-bold text-[11px] shrink-0 whitespace-nowrap">
                             {dept.code || dept.name.substring(0, 3).toUpperCase()}
                           </span>
                           <h3 className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors truncate">
@@ -470,7 +470,7 @@ export function OrganizationPage() {
                           <div className="flex items-center gap-0.5 opacity-80 group-hover:opacity-100 transition-opacity">
                             <button
                               onClick={() => openEditDept(dept)}
-                              className="p-1 text-slate-400 hover:text-blue-300 hover:bg-[#151b27] transition-colors"
+                              className="p-1 text-slate-400 hover:text-blue-300 hover:bg-elevated transition-colors"
                               title="Edit Department"
                             >
                               <Edit3 className="h-3 w-3" />
@@ -487,30 +487,30 @@ export function OrganizationPage() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-[11px] text-slate-400 line-clamp-2 min-h-[28px] leading-relaxed">
+                      <p className="text-[12px] text-slate-400 line-clamp-2 min-h-[28px] leading-relaxed">
                         {dept.description || 'No specific description provided for this department.'}
                       </p>
                     </div>
 
                     {/* Stats Footer */}
-                    <div className="mt-3 pt-2 border-t border-[#161d2b] flex items-center justify-between text-[11px]">
+                    <div className="mt-3 pt-2 border-t border-line flex items-center justify-between text-[12px]">
                       <div className="flex items-center gap-3">
                         <div className="flex items-center gap-1 text-slate-400">
                           <Users2 className="h-3 w-3 text-emerald-400" />
-                          <span className="font-mono font-medium text-slate-200 text-[10px]">{memberCount}</span>
-                          <span className="text-[10px] text-slate-500">members</span>
+                          <span className="font-mono font-medium text-slate-200 text-[11px]">{memberCount}</span>
+                          <span className="text-[11px] text-slate-500">members</span>
                         </div>
                         <div className="flex items-center gap-1 text-slate-400">
                           <Award className="h-3 w-3 text-amber-400" />
-                          <span className="font-mono font-medium text-slate-200 text-[10px]">{roleCount}</span>
-                          <span className="text-[10px] text-slate-500">roles</span>
+                          <span className="font-mono font-medium text-slate-200 text-[11px]">{roleCount}</span>
+                          <span className="text-[11px] text-slate-500">roles</span>
                         </div>
                       </div>
 
                       {isSuperAdminOrAdmin && (
                         <button
                           onClick={() => openCreateDesig(dept.id)}
-                          className="text-[10px] font-mono font-medium text-blue-400 hover:text-blue-300 flex items-center gap-0.5 hover:underline"
+                          className="text-[11px] font-mono font-medium text-blue-400 hover:text-blue-300 flex items-center gap-0.5 hover:underline"
                         >
                           <span>Add Role</span>
                           <Plus className="h-2.5 w-2.5" />
@@ -531,10 +531,10 @@ export function OrganizationPage() {
       {activeTab === 'designations' && (
         <div className="space-y-3">
           {filteredDesignations.length === 0 ? (
-            <div className="flex flex-col items-center justify-center border border-dashed border-[#232c40] bg-[#080b11] py-12 px-4 text-center">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line-strong bg-app py-12 px-4 text-center">
               <Award className="h-6 w-6 text-slate-500 mb-2" />
               <h3 className="text-xs font-semibold text-white">No designations found</h3>
-              <p className="text-[11px] text-slate-500 max-w-sm mt-0.5">
+              <p className="text-[12px] text-slate-500 max-w-sm mt-0.5">
                 {searchQuery || levelFilter !== 'all' || deptFilter !== 'all'
                   ? 'No designation matched the applied filters.'
                   : 'Add job titles and seniority levels.'}
@@ -542,7 +542,7 @@ export function OrganizationPage() {
               {isSuperAdminOrAdmin && (
                 <Button
                   onClick={() => openCreateDesig()}
-                  className="mt-3 bg-amber-600 hover:bg-amber-500 text-white text-xs h-7.5 px-3 gap-1 rounded-none"
+                  className="mt-3 bg-amber-600 hover:bg-amber-500 text-white text-xs h-7.5 px-3 gap-1 rounded-md"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Create Designation</span>
@@ -550,10 +550,10 @@ export function OrganizationPage() {
               )}
             </div>
           ) : (
-            <div className="border border-[#1b2230] bg-[#0c1018] overflow-hidden">
+            <div className="border border-line-strong bg-surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#18202d] bg-[#080b11] text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <thead className="border-b border-line-strong bg-app text-[11px] font-mono uppercase tracking-wider text-slate-400">
                     <tr>
                       <th className="px-4 py-2.5">Job Title / Designation</th>
                       <th className="px-3 py-2.5">Tier</th>
@@ -562,7 +562,7 @@ export function OrganizationPage() {
                       {isSuperAdminOrAdmin && <th className="px-4 py-2.5 text-right">Actions</th>}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#151b26]">
+                  <tbody className="divide-y divide-line">
                     {filteredDesignations.map((desig) => {
                       const matchedDept = departments.find((d) => d.id === desig.department_id);
                       const memberCount = profiles.filter(
@@ -570,14 +570,14 @@ export function OrganizationPage() {
                       ).length;
 
                       return (
-                        <tr key={desig.id} className="hover:bg-[#101522] transition-colors">
+                        <tr key={desig.id} className="hover:bg-elevated transition-colors">
                           <td className="px-4 py-2.5">
                             <div className="font-semibold text-slate-100 flex items-center gap-1.5 text-xs">
                               <Briefcase className="h-3 w-3 text-blue-400 shrink-0" />
                               <span>{desig.title}</span>
                             </div>
                             {desig.description && (
-                              <p className="text-[10px] text-slate-500 mt-0.5 max-w-md line-clamp-1">
+                              <p className="text-[11px] text-slate-500 mt-0.5 max-w-md line-clamp-1">
                                 {desig.description}
                               </p>
                             )}
@@ -585,7 +585,7 @@ export function OrganizationPage() {
                           <td className="px-3 py-2.5">
                             <span
                               className={cn(
-                                'inline-flex items-center px-1.5 py-0.2 text-[9px] font-mono font-semibold border',
+                                'inline-flex items-center px-1.5 py-0.2 text-[10px] font-mono font-semibold border',
                                 getLevelBadgeColor(desig.level)
                               )}
                             >
@@ -594,16 +594,16 @@ export function OrganizationPage() {
                           </td>
                           <td className="px-3 py-2.5">
                             {matchedDept ? (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-[#080b11] text-slate-300 text-[10px] border border-[#1b2230] font-mono">
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 bg-app text-slate-300 text-[11px] rounded-lg border border-line-strong font-mono">
                                 <Building2 className="h-2.5 w-2.5 text-blue-400" />
                                 {matchedDept.name}
                               </span>
                             ) : (
-                              <span className="text-[10px] text-slate-500 italic">General</span>
+                              <span className="text-[11px] text-slate-500 italic">General</span>
                             )}
                           </td>
                           <td className="px-3 py-2.5 text-center">
-                            <span className="font-mono text-slate-300 bg-[#080b11] px-1.5 py-0.2 border border-[#1b2230] text-[10px]">
+                            <span className="font-mono text-slate-300 bg-app px-1.5 py-0.2 rounded-lg border border-line-strong text-[11px]">
                               {memberCount}
                             </span>
                           </td>
@@ -612,7 +612,7 @@ export function OrganizationPage() {
                               <div className="flex items-center justify-end gap-1">
                                 <button
                                   onClick={() => openEditDesig(desig)}
-                                  className="p-1 text-slate-400 hover:text-blue-300 hover:bg-[#151b27] transition-colors"
+                                  className="p-1 text-slate-400 hover:text-blue-300 hover:bg-elevated transition-colors"
                                   title="Edit Designation"
                                 >
                                   <Edit3 className="h-3 w-3" />
@@ -644,7 +644,7 @@ export function OrganizationPage() {
       {activeTab === 'hierarchy' && (
         <div className="space-y-3">
           {departments.length === 0 ? (
-            <div className="border border-[#1b2230] bg-[#0c1018] p-8 text-center">
+            <div className="rounded-lg border border-line-strong bg-surface p-8 text-center">
               <GitFork className="h-6 w-6 text-slate-500 mx-auto mb-1.5" />
               <p className="text-xs text-slate-400">Add departments to view hierarchy.</p>
             </div>
@@ -657,27 +657,27 @@ export function OrganizationPage() {
                 return (
                   <div
                     key={dept.id}
-                    className="border border-[#1b2230] bg-[#0c1018] overflow-hidden"
+                    className="border border-line-strong bg-surface overflow-hidden"
                   >
                     {/* Dept Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#080b11] px-4 py-2 border-b border-[#18202d]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-app px-4 py-2 border-b border-line-strong">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex items-center justify-center px-1.5 py-0.2 bg-blue-500/10 border border-blue-500/25 text-blue-400 font-mono font-bold text-[10px] shrink-0 whitespace-nowrap">
+                        <span className="inline-flex items-center justify-center px-1.5 py-0.2 bg-blue-500/10 rounded-lg border border-blue-500/25 text-blue-400 font-mono font-bold text-[11px] shrink-0 whitespace-nowrap">
                           {dept.code || dept.name.substring(0, 3).toUpperCase()}
                         </span>
                         <div className="min-w-0 flex items-baseline gap-1.5">
                           <h3 className="text-xs font-bold text-white truncate">{dept.name}</h3>
                           {dept.description && (
-                            <p className="text-[10px] text-slate-500 truncate hidden md:inline">· {dept.description}</p>
+                            <p className="text-[11px] text-slate-500 truncate hidden md:inline">· {dept.description}</p>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 text-[10px] font-mono">
-                        <span className="px-2 py-0.5 bg-[#0e121c] text-slate-300 border border-[#1b2230]">
+                      <div className="flex items-center gap-2 text-[11px] font-mono">
+                        <span className="px-2 py-0.5 bg-surface text-slate-300 rounded-lg border border-line-strong">
                           {deptRoles.length} Roles
                         </span>
-                        <span className="px-2 py-0.5 bg-[#0e121c] text-emerald-300 border border-[#1b2230]">
+                        <span className="px-2 py-0.5 bg-surface text-emerald-300 rounded-lg border border-line-strong">
                           {deptMembers.length} Staff
                         </span>
                       </div>
@@ -686,7 +686,7 @@ export function OrganizationPage() {
                     {/* Roles Tree Body */}
                     <div className="p-3 space-y-2">
                       {deptRoles.length === 0 ? (
-                        <div className="text-center py-4 text-[11px] text-slate-500 italic">
+                        <div className="text-center py-4 text-[12px] text-slate-500 italic">
                           No designations assigned yet.
                         </div>
                       ) : (
@@ -699,10 +699,10 @@ export function OrganizationPage() {
                             return (
                               <div
                                 key={role.id}
-                                className="border border-[#18202d] bg-[#080b11] p-2.5 hover:border-[#28334a] transition-colors"
+                                className="rounded-lg border border-line-strong bg-app p-2.5 hover:border-line-strong transition-colors"
                               >
                                 <div className="flex items-start justify-between gap-1.5">
-                                  <span className="font-semibold text-[11px] text-slate-100">{role.title}</span>
+                                  <span className="font-semibold text-[12px] text-slate-100">{role.title}</span>
                                   <span
                                     className={cn(
                                       'text-[8px] px-1 py-0.2 font-mono font-semibold border',
@@ -714,18 +714,18 @@ export function OrganizationPage() {
                                 </div>
 
                                 {/* Active members list for this role */}
-                                <div className="mt-2 pt-1.5 border-t border-[#141925]">
-                                  <div className="text-[9px] text-slate-500 uppercase font-mono font-semibold mb-1">
+                                <div className="mt-2 pt-1.5 border-t border-line">
+                                  <div className="text-[10px] text-slate-500 uppercase font-mono font-semibold mb-1">
                                     Assigned ({roleMembers.length})
                                   </div>
                                   {roleMembers.length === 0 ? (
-                                    <span className="text-[10px] text-slate-600 italic">0 assigned</span>
+                                    <span className="text-[11px] text-slate-600 italic">0 assigned</span>
                                   ) : (
                                     <div className="flex flex-wrap gap-1">
                                       {roleMembers.map((m) => (
                                         <span
                                           key={m.id}
-                                          className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.2 bg-[#0c1018] text-slate-300 border border-[#1b2230]"
+                                          className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.2 bg-surface text-slate-300 rounded-lg border border-line-strong"
                                         >
                                           <div className="h-1 w-1 bg-emerald-400" />
                                           {m.full_name}
@@ -752,7 +752,7 @@ export function OrganizationPage() {
       {/* MODAL: ADD / EDIT DEPARTMENT */}
       {/* ========================================================================= */}
       <Dialog open={deptModalOpen} onOpenChange={setDeptModalOpen}>
-        <DialogContent className="max-w-md bg-[#0e121c] border-[#222a3d] text-white">
+        <DialogContent className="max-w-md bg-surface border-line-strong text-white">
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Building2 className="h-4 w-4 text-blue-400" />
@@ -769,7 +769,7 @@ export function OrganizationPage() {
                 placeholder="e.g. Engineering & Technology"
                 value={deptName}
                 onChange={(e) => setDeptName(e.target.value)}
-                className="bg-[#141926] border-[#232d42] text-xs h-9"
+                className="bg-elevated border-line-strong text-xs h-9"
                 required
               />
             </div>
@@ -783,9 +783,9 @@ export function OrganizationPage() {
                 value={deptCode}
                 onChange={(e) => setDeptCode(e.target.value.toUpperCase())}
                 maxLength={6}
-                className="bg-[#141926] border-[#232d42] text-xs h-9 font-mono"
+                className="bg-elevated border-line-strong text-xs h-9 font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-1 block">Short 2-5 letter identifier code.</span>
+              <span className="text-[11px] text-slate-500 mt-1 block">Short 2-5 letter identifier code.</span>
             </div>
 
             <div>
@@ -795,7 +795,7 @@ export function OrganizationPage() {
                 value={deptDesc}
                 onChange={(e) => setDeptDesc(e.target.value)}
                 rows={3}
-                className="w-full rounded-lg border border-[#232d42] bg-[#141926] p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-elevated p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
@@ -804,7 +804,7 @@ export function OrganizationPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setDeptModalOpen(false)}
-                className="border-[#232d42] text-xs h-9"
+                className="border-line-strong text-xs h-9"
               >
                 Cancel
               </Button>
@@ -824,7 +824,7 @@ export function OrganizationPage() {
       {/* MODAL: ADD / EDIT DESIGNATION */}
       {/* ========================================================================= */}
       <Dialog open={desigModalOpen} onOpenChange={setDesigModalOpen}>
-        <DialogContent className="max-w-md bg-[#0e121c] border-[#222a3d] text-white">
+        <DialogContent className="max-w-md bg-surface border-line-strong text-white">
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Award className="h-4 w-4 text-amber-400" />
@@ -841,7 +841,7 @@ export function OrganizationPage() {
                 placeholder="e.g. Senior Full Stack Engineer"
                 value={desigTitle}
                 onChange={(e) => setDesigTitle(e.target.value)}
-                className="bg-[#141926] border-[#232d42] text-xs h-9"
+                className="bg-elevated border-line-strong text-xs h-9"
                 required
               />
             </div>
@@ -852,7 +852,7 @@ export function OrganizationPage() {
                 <select
                   value={desigLevel}
                   onChange={(e) => setDesigLevel(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-[#232d42] bg-[#141926] px-3 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-line-strong bg-elevated px-3 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
                 >
                   {SENIORITY_LEVELS.map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -867,7 +867,7 @@ export function OrganizationPage() {
                 <select
                   value={desigDeptId}
                   onChange={(e) => setDesigDeptId(e.target.value)}
-                  className="w-full h-9 rounded-lg border border-[#232d42] bg-[#141926] px-3 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
+                  className="w-full h-9 rounded-lg border border-line-strong bg-elevated px-3 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
                 >
                   <option value="">General (No Department)</option>
                   {departments.map((d) => (
@@ -886,7 +886,7 @@ export function OrganizationPage() {
                 value={desigDesc}
                 onChange={(e) => setDesigDesc(e.target.value)}
                 rows={3}
-                className="w-full rounded-lg border border-[#232d42] bg-[#141926] p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-elevated p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
@@ -895,7 +895,7 @@ export function OrganizationPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setDesigModalOpen(false)}
-                className="border-[#232d42] text-xs h-9"
+                className="border-line-strong text-xs h-9"
               >
                 Cancel
               </Button>

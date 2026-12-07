@@ -518,7 +518,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-3 max-w-5xl">
       {/* Desktop App Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1b202c] pb-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line-strong pb-2.5">
         <div className="flex items-center gap-2">
           <div className="flex h-6 w-6 items-center justify-center bg-blue-600/20 text-blue-400 border border-blue-500/30">
             <SettingsIcon className="h-3.5 w-3.5" />
@@ -531,13 +531,13 @@ export function SettingsPage() {
         </div>
 
         {/* Access Status Pill */}
-        <div className="flex items-center gap-1.5 text-[11px] font-mono">
+        <div className="flex items-center gap-1.5 text-[12px] font-mono">
           <span
             className={cn(
-              'px-2 py-0.5 text-[10px] font-bold border uppercase flex items-center gap-1',
+              'px-2 py-0.5 text-[11px] font-bold border uppercase flex items-center gap-1',
               isSuperAdminOrAdmin
                 ? 'bg-blue-950/40 text-blue-400 border-blue-900/50'
-                : 'bg-[#121620] text-slate-400 border-[#1f2533]'
+                : 'bg-elevated text-slate-400 border-line-strong'
             )}
           >
             <Shield className="h-3 w-3" />
@@ -547,7 +547,7 @@ export function SettingsPage() {
       </div>
 
       {/* Desktop Application Square Tabs Strip */}
-      <div className="flex items-center gap-1 overflow-x-auto p-1 bg-[#0a0d14] border border-[#1b202d] text-xs font-mono scrollbar-none">
+      <div className="flex items-center gap-1 overflow-x-auto p-1 bg-app rounded-lg border border-line-strong text-xs font-mono scrollbar-none">
         <button
           type="button"
           onClick={() => setActiveTab('attendance')}
@@ -605,7 +605,7 @@ export function SettingsPage() {
           {activeOverridesCount > 0 && (
             <span
               className={cn(
-                'ml-1 text-[9px] font-mono px-1 py-0.2 border',
+                'ml-1 text-[10px] font-mono px-1 py-0.2 border',
                 activeTab === 'saturdays'
                   ? 'bg-white/20 text-white border-white/30'
                   : 'bg-purple-500/20 text-purple-300 border-purple-500/30'
@@ -694,8 +694,8 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'attendance' && (
         <form onSubmit={handleSavePolicy} className="space-y-3">
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Clock className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Daily Shift Rules</span>
@@ -704,17 +704,17 @@ export function SettingsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               {/* Morning Shift */}
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-2.5">
-                <div className="flex items-center justify-between border-b border-[#141925] pb-1.5">
-                  <span className="text-[11px] font-bold font-mono text-slate-200 uppercase flex items-center gap-1.5">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-2.5">
+                <div className="flex items-center justify-between border-b border-line pb-1.5">
+                  <span className="text-[12px] font-bold font-mono text-slate-200 uppercase flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 bg-emerald-400"></span>
                     Morning Punch-In
                   </span>
-                  <span className="text-[9px] font-mono text-slate-500">ENTRY</span>
+                  <span className="text-[10px] font-mono text-slate-500">ENTRY</span>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Shift Start Time
                   </label>
                   <Input
@@ -722,16 +722,16 @@ export function SettingsPage() {
                     value={officeStartTime}
                     onChange={(e) => setOfficeStartTime(e.target.value)}
                     disabled={!isSuperAdminOrAdmin}
-                    className="bg-[#10141e] border-[#1f2637] text-white font-mono text-xs h-7 rounded-none"
+                    className="bg-elevated border-line-strong text-white font-mono text-xs h-7 rounded-md"
                     required
                   />
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
                     Punches after this are flagged as Late.
                   </span>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Grace Cutoff Limit
                   </label>
                   <Input
@@ -739,27 +739,27 @@ export function SettingsPage() {
                     value={maxPunchInTime}
                     onChange={(e) => setMaxPunchInTime(e.target.value)}
                     disabled={!isSuperAdminOrAdmin}
-                    className="bg-[#10141e] border-[#1f2637] text-white font-mono text-xs h-7 rounded-none"
+                    className="bg-elevated border-line-strong text-white font-mono text-xs h-7 rounded-md"
                     required
                   />
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
                     Punches past this cutoff trigger breach penalty.
                   </span>
                 </div>
               </div>
 
               {/* Evening Shift */}
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-2.5">
-                <div className="flex items-center justify-between border-b border-[#141925] pb-1.5">
-                  <span className="text-[11px] font-bold font-mono text-slate-200 uppercase flex items-center gap-1.5">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-2.5">
+                <div className="flex items-center justify-between border-b border-line pb-1.5">
+                  <span className="text-[12px] font-bold font-mono text-slate-200 uppercase flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 bg-blue-400"></span>
                     Evening Punch-Out
                   </span>
-                  <span className="text-[9px] font-mono text-slate-500">EXIT</span>
+                  <span className="text-[10px] font-mono text-slate-500">EXIT</span>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Shift End Time
                   </label>
                   <Input
@@ -767,16 +767,16 @@ export function SettingsPage() {
                     value={officeEndTime}
                     onChange={(e) => setOfficeEndTime(e.target.value)}
                     disabled={!isSuperAdminOrAdmin}
-                    className="bg-[#10141e] border-[#1f2637] text-white font-mono text-xs h-7 rounded-none"
+                    className="bg-elevated border-line-strong text-white font-mono text-xs h-7 rounded-md"
                     required
                   />
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
                     Standard closure for departure logs.
                   </span>
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Target Hours / Day
                   </label>
                   <Input
@@ -787,10 +787,10 @@ export function SettingsPage() {
                     value={standardHours}
                     onChange={(e) => setStandardHours(e.target.value)}
                     disabled={!isSuperAdminOrAdmin}
-                    className="bg-[#10141e] border-[#1f2637] text-white font-mono text-xs h-7 rounded-none"
+                    className="bg-elevated border-line-strong text-white font-mono text-xs h-7 rounded-md"
                     required
                   />
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-[11px] text-slate-500 mt-0.5 block">
                     Hours required before overtime starts.
                   </span>
                 </div>
@@ -799,38 +799,38 @@ export function SettingsPage() {
 
             {/* Overtime and Strict Enforcement Rules */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-              <div className="flex items-center justify-between p-2.5 bg-[#080b11] border border-[#171e2c]">
+              <div className="flex items-center justify-between p-2.5 bg-app rounded-lg border border-line">
                 <div>
                   <span className="text-xs font-semibold text-slate-200 block">Overtime Calculation</span>
-                  <span className="text-[10px] text-slate-500">Auto calculate hours past target.</span>
+                  <span className="text-[11px] text-slate-500">Auto calculate hours past target.</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => isSuperAdminOrAdmin && setAllowOvertime(!allowOvertime)}
                   className={cn(
-                    'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                    'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                     allowOvertime
                       ? 'bg-emerald-600 text-white border-emerald-500'
-                      : 'bg-[#121620] text-slate-400 border-[#222837]'
+                      : 'bg-elevated text-slate-400 border-line-strong'
                   )}
                 >
                   {allowOvertime ? 'ENABLED' : 'DISABLED'}
                 </button>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 bg-[#080b11] border border-[#171e2c]">
+              <div className="flex items-center justify-between p-2.5 bg-app rounded-lg border border-line">
                 <div>
                   <span className="text-xs font-semibold text-slate-200 block">Cutoff Breach Rule</span>
-                  <span className="text-[10px] text-slate-500">Action when punched after grace limit.</span>
+                  <span className="text-[11px] text-slate-500">Action when punched after grace limit.</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => isSuperAdminOrAdmin && setStrictEnforcement(!strictEnforcement)}
                   className={cn(
-                    'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                    'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                     strictEnforcement
                       ? 'bg-rose-600 text-white border-rose-500'
-                      : 'bg-[#121620] text-slate-400 border-[#222837]'
+                      : 'bg-elevated text-slate-400 border-line-strong'
                   )}
                 >
                   {strictEnforcement ? 'STRICT (ABSENT)' : 'HALF-DAY'}
@@ -839,34 +839,34 @@ export function SettingsPage() {
             </div>
 
             {/* Location & Geolocation Tracking Rules */}
-            <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-3">
-              <div className="flex items-center justify-between border-b border-[#141925] pb-2">
+            <div className="p-3 bg-app rounded-lg border border-line space-y-3">
+              <div className="flex items-center justify-between border-b border-line pb-2">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-                  <span className="text-[11px] font-bold font-mono text-slate-200 uppercase">
+                  <span className="text-[12px] font-bold font-mono text-slate-200 uppercase">
                     Location & Geolocation Tracking Rules
                   </span>
                 </div>
-                <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
                   GPS TELEMETRY
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {/* 1. Master Geolocation Service */}
-                <div className="flex items-center justify-between p-2.5 bg-[#0b0f17] border border-[#18202e]">
+                <div className="flex items-center justify-between p-2.5 bg-surface rounded-lg border border-line-strong">
                   <div>
                     <span className="text-xs font-semibold text-slate-200 block">Geolocation Service</span>
-                    <span className="text-[10px] text-slate-500">Auto-detect GPS coords and reverse geocode.</span>
+                    <span className="text-[11px] text-slate-500">Auto-detect GPS coords and reverse geocode.</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => isSuperAdminOrAdmin && setEnableLocationTracking(!enableLocationTracking)}
                     className={cn(
-                      'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                      'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                       enableLocationTracking
                         ? 'bg-emerald-600 text-white border-emerald-500'
-                        : 'bg-[#121620] text-slate-400 border-[#222837]'
+                        : 'bg-elevated text-slate-400 border-line-strong'
                     )}
                   >
                     {enableLocationTracking ? 'ENABLED' : 'DISABLED'}
@@ -874,22 +874,22 @@ export function SettingsPage() {
                 </div>
 
                 {/* 2. Require Location on Clock In / Login */}
-                <div className="flex items-center justify-between p-2.5 bg-[#0b0f17] border border-[#18202e]">
+                <div className="flex items-center justify-between p-2.5 bg-surface rounded-lg border border-line-strong">
                   <div>
                     <span className="text-xs font-semibold text-slate-200 block">Require on Clock In (Login)</span>
-                    <span className="text-[10px] text-slate-500">Show GPS capture & mandate location on punch in.</span>
+                    <span className="text-[11px] text-slate-500">Show GPS capture & mandate location on punch in.</span>
                   </div>
                   <button
                     type="button"
                     disabled={!enableLocationTracking}
                     onClick={() => isSuperAdminOrAdmin && setRequirePunchInLocation(!requirePunchInLocation)}
                     className={cn(
-                      'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                      'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                       !enableLocationTracking
-                        ? 'opacity-40 cursor-not-allowed bg-[#121620] text-slate-500 border-[#222837]'
+                        ? 'opacity-40 cursor-not-allowed bg-elevated text-slate-500 border-line-strong'
                         : requirePunchInLocation
                         ? 'bg-amber-600 text-white border-amber-500'
-                        : 'bg-[#121620] text-slate-400 border-[#222837]'
+                        : 'bg-elevated text-slate-400 border-line-strong'
                     )}
                   >
                     {requirePunchInLocation ? 'REQUIRED' : 'OPTIONAL (OFF)'}
@@ -897,22 +897,22 @@ export function SettingsPage() {
                 </div>
 
                 {/* 3. Require Location on Clock Out / Logout */}
-                <div className="flex items-center justify-between p-2.5 bg-[#0b0f17] border border-[#18202e]">
+                <div className="flex items-center justify-between p-2.5 bg-surface rounded-lg border border-line-strong">
                   <div>
                     <span className="text-xs font-semibold text-slate-200 block">Require on Clock Out (Logout)</span>
-                    <span className="text-[10px] text-slate-500">Show GPS capture & mandate location on punch out.</span>
+                    <span className="text-[11px] text-slate-500">Show GPS capture & mandate location on punch out.</span>
                   </div>
                   <button
                     type="button"
                     disabled={!enableLocationTracking}
                     onClick={() => isSuperAdminOrAdmin && setRequirePunchOutLocation(!requirePunchOutLocation)}
                     className={cn(
-                      'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                      'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                       !enableLocationTracking
-                        ? 'opacity-40 cursor-not-allowed bg-[#121620] text-slate-500 border-[#222837]'
+                        ? 'opacity-40 cursor-not-allowed bg-elevated text-slate-500 border-line-strong'
                         : requirePunchOutLocation
                         ? 'bg-amber-600 text-white border-amber-500'
-                        : 'bg-[#121620] text-slate-400 border-[#222837]'
+                        : 'bg-elevated text-slate-400 border-line-strong'
                     )}
                   >
                     {requirePunchOutLocation ? 'REQUIRED' : 'OPTIONAL (OFF)'}
@@ -920,16 +920,16 @@ export function SettingsPage() {
                 </div>
 
                 {/* 4. Allow Manual / Desktop Fallback */}
-                <div className="flex items-center justify-between p-2.5 bg-[#0b0f17] border border-[#18202e]">
+                <div className="flex items-center justify-between p-2.5 bg-surface rounded-lg border border-line-strong">
                   <div>
                     <span className="text-xs font-semibold text-slate-200 block">Desktop / Fallback Override</span>
-                    <span className="text-[10px] text-slate-500">Allow fallback if GPS is denied or unavailable.</span>
+                    <span className="text-[11px] text-slate-500">Allow fallback if GPS is denied or unavailable.</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => isSuperAdminOrAdmin && setAllowManualLocationOverride(!allowManualLocationOverride)}
                     className={cn(
-                      'px-2.5 py-1 text-[10px] font-mono font-bold border transition-all',
+                      'px-2.5 py-1 text-[11px] font-mono font-bold border transition-all',
                       allowManualLocationOverride
                         ? 'bg-blue-600 text-white border-blue-500'
                         : 'bg-rose-600 text-white border-rose-500'
@@ -942,11 +942,11 @@ export function SettingsPage() {
             </div>
 
             {isSuperAdminOrAdmin && (
-              <div className="pt-2 border-t border-[#18202d] flex justify-end">
+              <div className="pt-2 border-t border-line-strong flex justify-end">
                 <Button
                   type="submit"
                   size="sm"
-                  className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs gap-1.5 h-7.5 px-4 rounded-none"
+                  className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs gap-1.5 h-7.5 px-4 rounded-md"
                 >
                   <Save className="h-3 w-3" />
                   <span>Save Rules</span>
@@ -963,26 +963,26 @@ export function SettingsPage() {
       {activeTab === 'notifications' && (
         <div className="space-y-4">
           {/* 1. Native Desktop OS Notifications Station */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2.5">
+          <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2.5">
               <div className="flex items-center gap-2">
                 <Monitor className="h-4 w-4 text-blue-400" />
                 <div>
                   <span className="text-xs font-bold font-mono uppercase text-white block">
                     Windows & macOS Desktop System Alerts
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono">
                     Native OS banner notifications with sound cues for attendance, tickets, and sprints
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono px-2 py-0.5 border bg-[#121622] text-slate-300 border-[#222837] uppercase">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-lg border bg-elevated text-slate-300 border-line-strong uppercase">
                   OS: {detectedPlatform.toUpperCase()}
                 </span>
                 <span
                   className={cn(
-                    'text-[10px] font-mono px-2 py-0.5 border font-semibold',
+                    'text-[11px] font-mono px-2 py-0.5 border font-semibold',
                     getDesktopNotificationPermission() === 'granted'
                       ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
                       : getDesktopNotificationPermission() === 'denied'
@@ -996,12 +996,12 @@ export function SettingsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-2">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-white">Browser Permission</span>
                   <Volume2 className="h-3.5 w-3.5 text-blue-400" />
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-[12px] text-slate-400 leading-relaxed">
                   Allows WorkNex to send real-time alerts to the Windows Action Center or macOS Notification Center even when your browser tab is minimized.
                 </p>
                 <div className="pt-1 flex items-center gap-2">
@@ -1013,7 +1013,7 @@ export function SettingsPage() {
                       if (res === 'granted') toast.success('OS Desktop notifications granted!');
                       else toast.error(`Permission: ${res}`);
                     }}
-                    className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 rounded-none"
+                    className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 rounded-md"
                   >
                     Request / Check Permission
                   </Button>
@@ -1034,7 +1034,7 @@ export function SettingsPage() {
                         toast.error('Notification blocked. Please allow notifications in browser/OS settings.');
                       }
                     }}
-                    className="h-7 text-xs border-[#222837] bg-[#121622] hover:bg-[#181d28] text-slate-300 font-mono"
+                    className="h-7 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300 font-mono"
                   >
                     Send Test Notification
                   </Button>
@@ -1042,16 +1042,16 @@ export function SettingsPage() {
               </div>
 
 
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-2">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-white">Audio Chime Synthesis</span>
                   <Zap className="h-3.5 w-3.5 text-yellow-400" />
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-[12px] text-slate-400 leading-relaxed">
                   Integrated dual-tone harmonic chime synthesised via Web Audio API. Provides audio feedback on punches and task assignments.
                 </p>
                 <div className="pt-1">
-                  <span className="text-[10px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20">
+                  <span className="text-[11px] text-emerald-400 font-mono bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">
                     Active • Web Audio Enabled
                   </span>
                 </div>
@@ -1060,22 +1060,22 @@ export function SettingsPage() {
           </div>
 
           {/* 2. W3C Web Push & Service Worker Background Delivery */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2.5">
+          <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2.5">
               <div className="flex items-center gap-2">
                 <Zap className="h-4 w-4 text-emerald-400" />
                 <div>
                   <span className="text-xs font-bold font-mono uppercase text-white block">
                     W3C Web Push & Service Worker Subscription
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono">
                     Direct background push delivery via VAPID keys to FCM (Windows) & APNs (macOS Safari 16+)
                   </span>
                 </div>
               </div>
               <span
                 className={cn(
-                  'text-[10px] font-mono px-2 py-0.5 border font-semibold',
+                  'text-[11px] font-mono px-2 py-0.5 border font-semibold',
                   isPushSubscribed
                     ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
                     : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -1085,13 +1085,13 @@ export function SettingsPage() {
               </span>
             </div>
 
-            <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-3">
+            <div className="p-3 bg-app rounded-lg border border-line space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="text-xs font-semibold text-slate-200 block">
                     Background Push Subscription Token
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[12px] text-slate-400">
                     Registers this {detectedPlatform.toUpperCase()} device into the Supabase <code className="text-blue-400 font-mono">push_subscriptions</code> table for instant background delivery.
                   </span>
                 </div>
@@ -1102,7 +1102,7 @@ export function SettingsPage() {
                   disabled={isSubscribing || !pushSupported}
                   onClick={handleToggleWebPush}
                   className={cn(
-                    'h-7 text-xs font-mono font-medium px-4 rounded-none transition-all',
+                    'h-7 text-xs font-mono font-medium px-4 rounded-md transition-all',
                     isPushSubscribed
                       ? 'bg-rose-900/60 hover:bg-rose-900 text-rose-200 border border-rose-700/50'
                       : 'bg-emerald-600 hover:bg-emerald-500 text-white'
@@ -1116,7 +1116,7 @@ export function SettingsPage() {
                 </Button>
               </div>
 
-              <div className="pt-2 border-t border-[#141925] flex flex-wrap items-center gap-3 text-[10px] font-mono text-slate-400">
+              <div className="pt-2 border-t border-line flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
                 <span className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 bg-emerald-400 rounded-full"></span>
                   Service Worker: <strong className="text-slate-200">/sw.js (Ready)</strong>
@@ -1134,23 +1134,23 @@ export function SettingsPage() {
           </div>
 
           {/* 3. Progressive Web App (PWA) Desktop Client Station */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
+          <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
 
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2.5">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2.5">
               <div className="flex items-center gap-2">
                 <Download className="h-4 w-4 text-blue-400" />
                 <div>
                   <span className="text-xs font-bold font-mono uppercase text-white block">
                     Progressive Web App (PWA) Desktop Client
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono">
                     Install WorkNex as a native standalone desktop app on Windows 10/11 or macOS Dock
                   </span>
                 </div>
               </div>
               <span
                 className={cn(
-                  'text-[10px] font-mono px-2 py-0.5 border font-semibold',
+                  'text-[11px] font-mono px-2 py-0.5 border font-semibold',
                   isInstalled
                     ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
                     : isInstallable
@@ -1162,13 +1162,13 @@ export function SettingsPage() {
               </span>
             </div>
 
-            <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-2.5">
+            <div className="p-3 bg-app rounded-lg border border-line space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="text-xs font-semibold text-slate-200 block">
                     Native Desktop Experience & Offline Caching
                   </span>
-                  <p className="text-[11px] text-slate-400 leading-normal">
+                  <p className="text-[12px] text-slate-400 leading-normal">
                     Running as an installed PWA provides native window controls, dedicated dock/taskbar icons, instant offline cache fallback, and system startup integration.
                   </p>
                 </div>
@@ -1178,14 +1178,14 @@ export function SettingsPage() {
                     type="button"
                     size="sm"
                     onClick={installApp}
-                    className="h-7 text-xs font-mono font-medium px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-none whitespace-nowrap"
+                    className="h-7 text-xs font-mono font-medium px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-md whitespace-nowrap"
                   >
                     Install WorkNex App
                   </Button>
                 )}
               </div>
 
-              <div className="pt-2 border-t border-[#141925] flex flex-wrap items-center gap-3 text-[10px] font-mono text-slate-400">
+              <div className="pt-2 border-t border-line flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
                 <span className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 bg-emerald-400 rounded-full"></span>
                   Manifest: <strong className="text-slate-200">/manifest.json</strong>
@@ -1213,13 +1213,13 @@ export function SettingsPage() {
       {activeTab === 'saturdays' && (
         <div className="space-y-3">
           {/* Saturday Rule Selector */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-2">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-2">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <CalendarCheck className="h-3.5 w-3.5 text-purple-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Default Saturday Rule</span>
               </div>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-purple-500/20 bg-purple-500/10 text-purple-300">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg border border-purple-500/20 bg-purple-500/10 text-purple-300">
                 RECURRING
               </span>
             </div>
@@ -1235,7 +1235,7 @@ export function SettingsPage() {
                   toast.success('Updated Saturday policy');
                 }}
                 disabled={!isSuperAdminOrAdmin}
-                className="h-7 border border-[#222837] bg-[#121622] px-2 text-xs font-mono text-white focus:border-purple-500 focus:outline-none rounded-none"
+                className="h-7 border border-line-strong bg-elevated px-2 text-xs font-mono text-white focus:border-purple-500 focus:outline-none rounded-md"
               >
                 <option value="3rd_4th">3rd & 4th Saturdays OFF (Default)</option>
                 <option value="2nd_4th">2nd & 4th Saturdays OFF</option>
@@ -1246,18 +1246,18 @@ export function SettingsPage() {
           </div>
 
           {/* Urgent Overrides Calendar Station */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Zap className="h-3.5 w-3.5 text-yellow-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Urgent Work Overrides</span>
               </div>
-              <span className="text-[9px] font-mono px-2 py-0.2 border border-purple-500/25 bg-purple-500/15 text-purple-300 font-bold">
+              <span className="text-[10px] font-mono px-2 py-0.2 rounded-lg border border-purple-500/25 bg-purple-500/15 text-purple-300 font-bold">
                 {activeOverridesCount} ACTIVE
               </span>
             </div>
 
-            <div className="divide-y divide-[#151b26] border border-[#18202d] bg-[#080b11]">
+            <div className="divide-y divide-line border border-line-strong bg-app">
               {upcomingSaturdays.map((sat) => {
                 const statusInfo = isSaturdayOffDay(sat.dateObj, attendancePolicy);
                 const isOverride = statusInfo.isOverrideWorking;
@@ -1267,22 +1267,22 @@ export function SettingsPage() {
                     key={sat.dateStr}
                     className={cn(
                       'flex items-center justify-between p-2.5 text-xs transition-colors',
-                      isOverride ? 'bg-purple-950/25' : 'hover:bg-[#101522]'
+                      isOverride ? 'bg-purple-950/25' : 'hover:bg-elevated'
                     )}
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold font-mono text-white text-[11px]">
+                        <span className="font-bold font-mono text-white text-[12px]">
                           {formatDate(sat.dateObj, 'dd MMM yyyy')}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-mono">
+                        <span className="text-[11px] text-slate-500 font-mono">
                           ({statusInfo.label.split('(')[0].trim()})
                         </span>
                       </div>
                       <div>
                         <span
                           className={cn(
-                            'text-[9px] font-mono px-1 py-0.2 border uppercase inline-block',
+                            'text-[10px] font-mono px-1 py-0.2 border uppercase inline-block',
                             isOverride
                               ? 'bg-purple-500/20 text-purple-300 border-purple-500/40 font-bold'
                               : statusInfo.isOff
@@ -1304,12 +1304,12 @@ export function SettingsPage() {
                         type="button"
                         onClick={() => handleToggleSaturday(sat.dateStr)}
                         className={cn(
-                          'h-6.5 px-2.5 text-[10px] font-mono font-medium border transition-all flex items-center gap-1',
+                          'h-6.5 px-2.5 text-[11px] font-mono font-medium border transition-all flex items-center gap-1',
                           isOverride
                             ? 'bg-purple-600 hover:bg-purple-500 text-white border-purple-500'
                             : statusInfo.isOff
-                            ? 'bg-[#121622] hover:bg-purple-950/50 hover:text-purple-300 text-slate-300 border-[#222a3c]'
-                            : 'bg-[#121622] text-slate-600 border-[#1c2230] opacity-50 cursor-not-allowed'
+                            ? 'bg-elevated hover:bg-purple-950/50 hover:text-purple-300 text-slate-300 border-line-strong'
+                            : 'bg-elevated text-slate-600 border-line-strong opacity-50 cursor-not-allowed'
                         )}
                         disabled={!statusInfo.isOff && !isOverride}
                       >
@@ -1339,13 +1339,13 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'density' && (
         <div className="space-y-3">
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Layers className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Display Layout Density</span>
               </div>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-blue-500/20 bg-blue-500/10 text-blue-400">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
                 ACTIVE: {densityMode.toUpperCase()}
               </span>
             </div>
@@ -1365,18 +1365,18 @@ export function SettingsPage() {
                   'p-3 border cursor-pointer transition-all space-y-2',
                   densityMode === 'comfortable'
                     ? 'accent-border bg-white/5 shadow-md'
-                    : 'border-[#1b2230] bg-[#080b11] hover:border-[#2a3449]'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">Comfortable</span>
                   {densityMode === 'comfortable' && <CheckCircle2 className="h-3.5 w-3.5 accent-text" />}
                 </div>
-                <p className="text-[10px] text-slate-400 leading-normal">
+                <p className="text-[11px] text-slate-400 leading-normal">
                   Spacious desktop margins, standard row heights, and generous card padding.
                 </p>
-                <div className="pt-2 border-t border-[#18202d] space-y-1.5 font-mono text-[9px]">
-                  <div className="flex items-center justify-between p-1.5 bg-[#121622] border border-[#202838]">
+                <div className="pt-2 border-t border-line-strong space-y-1.5 font-mono text-[10px]">
+                  <div className="flex items-center justify-between p-1.5 bg-elevated rounded-lg border border-line-strong">
                     <span className="text-slate-300">Standard Row</span>
                     <span className="text-emerald-400 font-bold">38px</span>
                   </div>
@@ -1394,18 +1394,18 @@ export function SettingsPage() {
                   'p-3 border cursor-pointer transition-all space-y-2',
                   densityMode === 'compact'
                     ? 'accent-border bg-white/5 shadow-md'
-                    : 'border-[#1b2230] bg-[#080b11] hover:border-[#2a3449]'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">Compact High-Density</span>
                   {densityMode === 'compact' && <CheckCircle2 className="h-3.5 w-3.5 accent-text" />}
                 </div>
-                <p className="text-[10px] text-slate-400 leading-normal">
+                <p className="text-[11px] text-slate-400 leading-normal">
                   Condensed table row heights, tight grid gaps, and maximum data per viewport.
                 </p>
-                <div className="pt-2 border-t border-[#18202d] space-y-1 font-mono text-[9px]">
-                  <div className="flex items-center justify-between p-1 bg-[#121622] border border-[#202838]">
+                <div className="pt-2 border-t border-line-strong space-y-1 font-mono text-[10px]">
+                  <div className="flex items-center justify-between p-1 bg-elevated rounded-lg border border-line-strong">
                     <span className="text-slate-300">Compact Row</span>
                     <span className="text-blue-400 font-bold">28px</span>
                   </div>
@@ -1423,18 +1423,18 @@ export function SettingsPage() {
                   'p-3 border cursor-pointer transition-all space-y-2',
                   densityMode === 'ultra'
                     ? 'accent-border bg-white/5 shadow-md'
-                    : 'border-[#1b2230] bg-[#080b11] hover:border-[#2a3449]'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">Ultra-Compact CLI</span>
                   {densityMode === 'ultra' && <CheckCircle2 className="h-3.5 w-3.5 accent-text" />}
                 </div>
-                <p className="text-[10px] text-slate-400 leading-normal">
+                <p className="text-[11px] text-slate-400 leading-normal">
                   Maximum screen efficiency with micro padding and developer monospace styling.
                 </p>
-                <div className="pt-2 border-t border-[#18202d] space-y-0.5 font-mono text-[9px]">
-                  <div className="flex items-center justify-between px-1 py-0.5 bg-[#121622] border border-[#202838]">
+                <div className="pt-2 border-t border-line-strong space-y-0.5 font-mono text-[10px]">
+                  <div className="flex items-center justify-between px-1 py-0.5 bg-elevated rounded-lg border border-line-strong">
                     <span className="text-slate-300">Ultra Row</span>
                     <span className="text-purple-400 font-bold">22px</span>
                   </div>
@@ -1452,13 +1452,13 @@ export function SettingsPage() {
       {activeTab === 'appearance' && (
         <div className="space-y-3">
           {/* 1. Theme Presets */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Palette className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Desktop Theme Presets</span>
               </div>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-blue-500/20 bg-blue-500/10 text-blue-400">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
                 ACTIVE: {themePreset.toUpperCase()}
               </span>
             </div>
@@ -1473,19 +1473,19 @@ export function SettingsPage() {
                 className={cn(
                   'p-3 border cursor-pointer transition-all space-y-2 relative overflow-hidden',
                   themePreset === 'obsidian'
-                    ? 'accent-border bg-[#0e121a] ring-1 ring-white/10'
-                    : 'border-[#1b2230] bg-[#0b0d13] hover:border-[#2a3449]'
+                    ? 'accent-border bg-surface ring-1 ring-white/10'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white">Obsidian Dark</span>
                   {themePreset === 'obsidian' && <CheckCircle2 className="h-3 w-3 text-blue-400" />}
                 </div>
-                <div className="h-6 w-full bg-[#0b0d13] border border-[#1b202c] flex items-center px-1.5 gap-1">
+                <div className="h-6 w-full bg-app rounded-lg border border-line-strong flex items-center px-1.5 gap-1">
                   <div className="h-2 w-2 rounded-full bg-blue-500"></div>
                   <div className="h-1.5 w-8 bg-slate-700"></div>
                 </div>
-                <p className="text-[9px] text-slate-400 font-mono">Default Charcoal</p>
+                <p className="text-[10px] text-slate-400 font-mono">Default Charcoal</p>
               </div>
 
               {/* Midnight Navy Theme */}
@@ -1497,19 +1497,19 @@ export function SettingsPage() {
                 className={cn(
                   'p-3 border cursor-pointer transition-all space-y-2 relative overflow-hidden',
                   themePreset === 'midnight'
-                    ? 'border-cyan-500 bg-[#080d1a] ring-1 ring-cyan-500/50'
-                    : 'border-[#152238] bg-[#060913] hover:border-[#203658]'
+                    ? 'border-cyan-500 bg-app ring-1 ring-cyan-500/50'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-cyan-300">Midnight Navy</span>
                   {themePreset === 'midnight' && <CheckCircle2 className="h-3 w-3 text-cyan-400" />}
                 </div>
-                <div className="h-6 w-full bg-[#060913] border border-[#152238] flex items-center px-1.5 gap-1">
+                <div className="h-6 w-full bg-app rounded-lg border border-line-strong flex items-center px-1.5 gap-1">
                   <div className="h-2 w-2 rounded-full bg-cyan-400"></div>
                   <div className="h-1.5 w-8 bg-cyan-950"></div>
                 </div>
-                <p className="text-[9px] text-slate-400 font-mono">Deep Ocean Blue</p>
+                <p className="text-[10px] text-slate-400 font-mono">Deep Ocean Blue</p>
               </div>
 
               {/* Matrix Zinc Theme */}
@@ -1521,19 +1521,19 @@ export function SettingsPage() {
                 className={cn(
                   'p-3 border cursor-pointer transition-all space-y-2 relative overflow-hidden',
                   themePreset === 'matrix'
-                    ? 'border-emerald-500 bg-[#060a08] ring-1 ring-emerald-500/50'
-                    : 'border-[#122419] bg-[#040705] hover:border-[#1d3d2a]'
+                    ? 'border-emerald-500 bg-app ring-1 ring-emerald-500/50'
+                    : 'border-line-strong bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-emerald-300">Matrix Zinc</span>
                   {themePreset === 'matrix' && <CheckCircle2 className="h-3 w-3 text-emerald-400" />}
                 </div>
-                <div className="h-6 w-full bg-[#040705] border border-[#122419] flex items-center px-1.5 gap-1">
+                <div className="h-6 w-full bg-app rounded-lg border border-line-strong flex items-center px-1.5 gap-1">
                   <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
                   <div className="h-1.5 w-8 bg-emerald-950"></div>
                 </div>
-                <p className="text-[9px] text-slate-400 font-mono">High Contrast Green</p>
+                <p className="text-[10px] text-slate-400 font-mono">High Contrast Green</p>
               </div>
 
               {/* Deep Amethyst Theme */}
@@ -1545,43 +1545,44 @@ export function SettingsPage() {
                 className={cn(
                   'p-3 border cursor-pointer transition-all space-y-2 relative overflow-hidden',
                   themePreset === 'amethyst'
-                    ? 'border-purple-500 bg-[#0f0a1b] ring-1 ring-purple-500/50'
-                    : 'border-[#241638] bg-[#0a0612] hover:border-[#382258]'
+                    ? 'border-purple-500 bg-app ring-1 ring-purple-500/50'
+                    : 'border-line bg-app hover:border-line-strong'
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-purple-300">Deep Amethyst</span>
                   {themePreset === 'amethyst' && <CheckCircle2 className="h-3 w-3 text-purple-400" />}
                 </div>
-                <div className="h-6 w-full bg-[#0a0612] border border-[#241638] flex items-center px-1.5 gap-1">
+                <div className="h-6 w-full bg-app rounded-lg border border-line flex items-center px-1.5 gap-1">
                   <div className="h-2 w-2 rounded-full bg-purple-500"></div>
                   <div className="h-1.5 w-8 bg-purple-950"></div>
                 </div>
-                <p className="text-[9px] text-slate-400 font-mono">Royal Violet</p>
+                <p className="text-[10px] text-slate-400 font-mono">Royal Violet</p>
               </div>
             </div>
           </div>
 
           {/* 2. Accent Color Palette */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Accent Color Palette</span>
               </div>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-blue-500/20 bg-blue-500/10 text-blue-400">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
                 ACTIVE: {accentColor.toUpperCase()}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2 pt-1">
               {[
-                { id: 'blue', label: 'Electric Blue', color: 'bg-blue-600', border: 'border-blue-500' },
-                { id: 'emerald', label: 'Emerald Green', color: 'bg-emerald-600', border: 'border-emerald-500' },
-                { id: 'violet', label: 'Royal Violet', color: 'bg-violet-600', border: 'border-violet-500' },
-                { id: 'amber', label: 'Amber Gold', color: 'bg-amber-600', border: 'border-amber-500' },
-                { id: 'rose', label: 'Crimson Rose', color: 'bg-rose-600', border: 'border-rose-500' },
-                { id: 'cyan', label: 'Cyber Cyan', color: 'bg-cyan-600', border: 'border-cyan-500' },
+                { id: 'indigo', label: 'WorkNex Indigo', swatch: '#5b54f0' },
+                { id: 'blue', label: 'Electric Blue', swatch: '#2f7cf6' },
+                { id: 'emerald', label: 'Emerald Green', swatch: '#14b37d' },
+                { id: 'violet', label: 'Royal Violet', swatch: '#8b5cf6' },
+                { id: 'amber', label: 'Amber Gold', swatch: '#f59e0b' },
+                { id: 'rose', label: 'Crimson Rose', swatch: '#f0466e' },
+                { id: 'cyan', label: 'Cyber Cyan', swatch: '#0bb4d6' },
               ].map((accent) => (
                 <button
                   key={accent.id}
@@ -1593,12 +1594,12 @@ export function SettingsPage() {
                   className={cn(
                     'p-2.5 border flex flex-col items-center gap-1.5 transition-all cursor-pointer',
                     accentColor === accent.id
-                      ? `${accent.border} bg-[#121622] ring-1 ring-white/20`
-                      : 'border-[#1b202d] bg-[#080b11] hover:border-[#252f44]'
+                      ? 'border-white/40 bg-elevated ring-1 ring-white/20'
+                      : 'border-line-strong bg-app hover:border-line-strong'
                   )}
                 >
-                  <div className={cn('h-5 w-5 rounded-full border border-white/20', accent.color)} />
-                  <span className="text-[10px] font-mono text-slate-300 truncate w-full text-center">
+                  <div className="h-5 w-5 rounded-full border border-white/20" style={{ backgroundColor: accent.swatch }} />
+                  <span className="text-[11px] font-mono text-slate-300 truncate w-full text-center">
                     {accent.label}
                   </span>
                 </button>
@@ -1609,8 +1610,8 @@ export function SettingsPage() {
           {/* 3. Typography & Motion Preferences */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Font Family */}
-            <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 border-b border-[#18202d] pb-2">
+            <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-2.5">
+              <div className="flex items-center gap-2 border-b border-line-strong pb-2">
                 <Type className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Interface Typography</span>
               </div>
@@ -1631,12 +1632,12 @@ export function SettingsPage() {
                       'w-full p-2 border flex items-center justify-between text-left transition-all',
                       fontFamily === f.id
                         ? 'border-blue-500 bg-blue-950/20'
-                        : 'border-[#18202d] bg-[#080b11] hover:border-[#28344c]'
+                        : 'border-line-strong bg-app hover:border-line-strong'
                     )}
                   >
                     <div>
                       <div className="text-xs font-semibold text-white">{f.label}</div>
-                      <div className="text-[9px] text-slate-500 font-mono">{f.desc}</div>
+                      <div className="text-[10px] text-slate-500 font-mono">{f.desc}</div>
                     </div>
                     {fontFamily === f.id && <CheckCircle2 className="h-3.5 w-3.5 text-blue-400" />}
                   </button>
@@ -1645,8 +1646,8 @@ export function SettingsPage() {
             </div>
 
             {/* Performance & Animation */}
-            <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 border-b border-[#18202d] pb-2">
+            <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-2.5">
+              <div className="flex items-center gap-2 border-b border-line-strong pb-2">
                 <Gauge className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Rendering & Performance</span>
               </div>
@@ -1662,21 +1663,21 @@ export function SettingsPage() {
                     'p-3 border cursor-pointer flex items-center justify-between transition-all',
                     reducedMotion
                       ? 'border-emerald-500 bg-emerald-950/20'
-                      : 'border-[#18202d] bg-[#080b11] hover:border-[#28344c]'
+                      : 'border-line-strong bg-app hover:border-line-strong'
                   )}
                 >
                   <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-white">Instant Rendering (Reduced Motion)</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[11px] text-slate-400">
                       Disables animation delays for instant snappy clicks
                     </div>
                   </div>
                   <div
                     className={cn(
-                      'px-2 py-0.5 text-[9px] font-mono font-bold border uppercase',
+                      'px-2 py-0.5 text-[10px] font-mono font-bold border uppercase',
                       reducedMotion
                         ? 'bg-emerald-500 text-black border-emerald-400'
-                        : 'bg-[#141926] text-slate-400 border-[#222a3c]'
+                        : 'bg-elevated text-slate-400 border-line-strong'
                     )}
                   >
                     {reducedMotion ? 'ENABLED' : 'DISABLED'}
@@ -1693,8 +1694,8 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'shortcuts' && (
         <div className="space-y-3">
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Keyboard className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Keyboard Shortcuts Directory</span>
@@ -1702,7 +1703,7 @@ export function SettingsPage() {
               <Button
                 size="sm"
                 onClick={() => setShortcutsModalOpen(true)}
-                className="h-6.5 text-[10px] bg-blue-600 hover:bg-blue-500 text-white font-mono px-2.5 gap-1 rounded-none"
+                className="h-6.5 text-[11px] bg-blue-600 hover:bg-blue-500 text-white font-mono px-2.5 gap-1 rounded-md"
               >
                 <span>Launch Quick Overlay</span>
                 <kbd className="px-1 bg-white/20 text-white font-bold">?</kbd>
@@ -1715,8 +1716,8 @@ export function SettingsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
               {/* Quick Actions */}
-              <div className="p-3 bg-[#080b11] border border-[#18202d] space-y-2">
-                <div className="text-[10px] font-bold font-mono uppercase text-blue-400 border-b border-[#141925] pb-1">
+              <div className="p-3 bg-app rounded-lg border border-line-strong space-y-2">
+                <div className="text-[11px] font-bold font-mono uppercase text-blue-400 border-b border-line pb-1">
                   Global Action Hotkeys
                 </div>
                 <div className="space-y-1.5 text-xs font-mono">
@@ -1730,14 +1731,14 @@ export function SettingsPage() {
                   ].map((s) => (
                     <div
                       key={s.label}
-                      className="flex items-center justify-between p-1.5 bg-[#0e121a] border border-[#1b2230] hover:border-[#28344a] transition-colors"
+                      className="flex items-center justify-between p-1.5 bg-surface rounded-lg border border-line-strong hover:border-line-strong transition-colors"
                     >
-                      <span className="text-[11px] text-slate-300">{s.label}</span>
+                      <span className="text-[12px] text-slate-300">{s.label}</span>
                       <div className="flex items-center gap-1">
                         {s.keys.map((k, i) => (
                           <kbd
                             key={i}
-                            className="px-1.5 py-0.5 bg-[#141926] text-blue-300 border border-[#252f44] text-[10px] font-bold font-mono"
+                            className="px-1.5 py-0.5 bg-elevated text-blue-300 rounded-lg border border-line-strong text-[11px] font-bold font-mono"
                           >
                             {k}
                           </kbd>
@@ -1749,8 +1750,8 @@ export function SettingsPage() {
               </div>
 
               {/* Navigation Chords */}
-              <div className="p-3 bg-[#080b11] border border-[#18202d] space-y-2">
-                <div className="text-[10px] font-bold font-mono uppercase text-emerald-400 border-b border-[#141925] pb-1">
+              <div className="p-3 bg-app rounded-lg border border-line-strong space-y-2">
+                <div className="text-[11px] font-bold font-mono uppercase text-emerald-400 border-b border-line pb-1">
                   Two-Key Chords (Press G, then Key)
                 </div>
                 <div className="space-y-1.5 text-xs font-mono">
@@ -1767,14 +1768,14 @@ export function SettingsPage() {
                     <div
                       key={c.label}
                       onClick={() => navigate(c.path)}
-                      className="flex items-center justify-between p-1.5 bg-[#0e121a] border border-[#1b2230] hover:border-[#28344a] cursor-pointer transition-colors"
+                      className="flex items-center justify-between p-1.5 bg-surface rounded-lg border border-line-strong hover:border-line-strong cursor-pointer transition-colors"
                     >
-                      <span className="text-[11px] text-slate-300">{c.label}</span>
+                      <span className="text-[12px] text-slate-300">{c.label}</span>
                       <div className="flex items-center gap-1">
                         {c.chord.map((k, i) => (
                           <kbd
                             key={i}
-                            className="px-1.5 py-0.5 bg-[#141926] text-emerald-300 border border-[#252f44] text-[10px] font-bold font-mono"
+                            className="px-1.5 py-0.5 bg-elevated text-emerald-300 rounded-lg border border-line-strong text-[11px] font-bold font-mono"
                           >
                             {k}
                           </kbd>
@@ -1794,40 +1795,40 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'database' && isSuperAdminOrAdmin && (
         <div className="space-y-3">
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Database className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">Cloud Storage & Services</span>
               </div>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
                 ACTIVE
               </span>
             </div>
 
             <div className="space-y-2 text-xs font-mono pt-1">
-              <div className="flex items-center justify-between p-2 bg-[#080b11] border border-[#171e2c]">
-                <span className="text-slate-400 text-[11px]">Storage Status</span>
-                <span className="text-emerald-400 text-[11px] flex items-center gap-1">
+              <div className="flex items-center justify-between p-2 bg-app rounded-lg border border-line">
+                <span className="text-slate-400 text-[12px]">Storage Status</span>
+                <span className="text-emerald-400 text-[12px] flex items-center gap-1">
                   <Shield className="h-3 w-3" />
                   <span>Cloud Database Connected</span>
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-2 bg-[#080b11] border border-[#171e2c]">
-                <span className="text-slate-400 text-[11px]">Access Architecture</span>
-                <span className="text-slate-200 text-[11px]">
+              <div className="flex items-center justify-between p-2 bg-app rounded-lg border border-line">
+                <span className="text-slate-400 text-[12px]">Access Architecture</span>
+                <span className="text-slate-200 text-[12px]">
                   Enterprise Secure Multi-Role
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#18202d]">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-line-strong">
               <Button
                 variant="destructive"
                 size="sm"
                 disabled
-                className="h-7 text-xs font-mono rounded-none opacity-40 cursor-not-allowed"
+                className="h-7 text-xs font-mono rounded-md opacity-40 cursor-not-allowed"
                 title="Reset seed state is permanently disabled for all users in production"
               >
                 <RefreshCw className="h-3 w-3 mr-1" />
@@ -1845,15 +1846,15 @@ export function SettingsPage() {
         <div className="space-y-4">
           
           {/* Header Card */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#18202d] pb-3">
+          <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
               <div className="flex items-center gap-2">
                 <Laptop className="h-4 w-4 text-sky-400" />
                 <div>
                   <span className="text-xs font-bold font-mono uppercase text-white block">
                     Desktop Application Packages & Cloud Releases
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono">
                     Manage and distribute official Windows (.exe) and macOS (.dmg / .zip) desktop installers.
                   </span>
                 </div>
@@ -1862,7 +1863,7 @@ export function SettingsPage() {
               <Button
                 type="button"
                 onClick={() => navigate('/download')}
-                className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-mono px-3 gap-1.5 rounded-none shrink-0"
+                className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-mono px-3 gap-1.5 rounded-md shrink-0"
               >
                 <span>View Download Portal</span>
                 <ExternalLink className="h-3 w-3" />
@@ -1872,8 +1873,8 @@ export function SettingsPage() {
 
           {/* Super Admin Cloudflare R2 Configuration Panel */}
           {isSuperAdminOrAdmin && (
-            <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+            <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
                   <Server className="h-3.5 w-3.5 text-amber-400" />
                   <span className="text-xs font-bold font-mono uppercase text-white">
@@ -1883,7 +1884,7 @@ export function SettingsPage() {
                 <div className="flex items-center gap-2">
                   <span
                     className={cn(
-                      'text-[9px] font-mono px-2 py-0.5 border flex items-center gap-1',
+                      'text-[10px] font-mono px-2 py-0.5 border flex items-center gap-1',
                       r2Connected || r2Config.accountId
                         ? 'bg-emerald-950/40 text-emerald-400 border-emerald-900/50'
                         : 'bg-amber-950/40 text-amber-400 border-amber-900/50'
@@ -1896,7 +1897,7 @@ export function SettingsPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => setShowR2Config(!showR2Config)}
-                    className="h-6 text-[10px] font-mono border-slate-700 px-2"
+                    className="h-6 text-[11px] font-mono border-slate-700 px-2"
                   >
                     {showR2Config ? 'Hide Settings' : 'Configure R2'}
                   </Button>
@@ -1907,7 +1908,7 @@ export function SettingsPage() {
                 <form onSubmit={handleTestAndSaveR2} className="space-y-3 pt-1">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                      <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                         Cloudflare Account ID
                       </label>
                       <Input
@@ -1915,13 +1916,13 @@ export function SettingsPage() {
                         value={r2Config.accountId}
                         onChange={(e) => setR2Config({ ...r2Config, accountId: e.target.value.trim() })}
                         placeholder="e.g. 7c9a6f1e5d3..."
-                        className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
+                        className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                      <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                         R2 Bucket Name
                       </label>
                       <Input
@@ -1929,13 +1930,13 @@ export function SettingsPage() {
                         value={r2Config.bucketName}
                         onChange={(e) => setR2Config({ ...r2Config, bucketName: e.target.value.trim() })}
                         placeholder="e.g. worknex-releases"
-                        className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
+                        className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                      <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                         Access Key ID
                       </label>
                       <Input
@@ -1943,13 +1944,13 @@ export function SettingsPage() {
                         value={r2Config.accessKeyId}
                         onChange={(e) => setR2Config({ ...r2Config, accessKeyId: e.target.value.trim() })}
                         placeholder="e.g. 9b7c8e3..."
-                        className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
+                        className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                      <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                         Secret Access Key
                       </label>
                       <div className="relative">
@@ -1958,7 +1959,7 @@ export function SettingsPage() {
                           value={r2Config.secretAccessKey}
                           onChange={(e) => setR2Config({ ...r2Config, secretAccessKey: e.target.value.trim() })}
                           placeholder="••••••••••••••••••••"
-                          className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white pr-8"
+                          className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white pr-8"
                           required
                         />
                         <button
@@ -1972,7 +1973,7 @@ export function SettingsPage() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                      <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                         Public Domain / CDN Base URL (Custom Domain or r2.dev)
                       </label>
                       <Input
@@ -1980,19 +1981,19 @@ export function SettingsPage() {
                         value={r2Config.publicDomain}
                         onChange={(e) => setR2Config({ ...r2Config, publicDomain: e.target.value.trim() })}
                         placeholder="https://pub-xxxx.r2.dev or https://downloads.example.com"
-                        className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
+                        className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white"
                       />
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-slate-400">
                         Base URL used to construct direct download links for clients.
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#18202d]">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-line-strong">
                     <Button
                       type="submit"
                       disabled={isTestingR2}
-                      className="h-7 bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs px-3 rounded-none"
+                      className="h-7 bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs px-3 rounded-md"
                     >
                       {isTestingR2 ? (
                         <>
@@ -2014,21 +2015,21 @@ export function SettingsPage() {
 
           {/* Super Admin Direct Upload & Publishing Form */}
           {isSuperAdminOrAdmin && (
-            <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+            <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-4">
+              <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
                   <UploadCloud className="h-3.5 w-3.5 text-blue-400" />
                   <span className="text-xs font-bold font-mono uppercase text-white">
                     Publish New Desktop Release
                   </span>
                 </div>
-                <span className="text-[9px] font-mono uppercase px-2 py-0.5 bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded-lg border border-blue-500/20">
                   Super Admin Exclusive
                 </span>
               </div>
 
               {/* Mode Switcher */}
-              <div className="flex items-center gap-2 border-b border-[#18202d] pb-2 text-xs font-mono">
+              <div className="flex items-center gap-2 border-b border-line-strong pb-2 text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setUploadMode('r2_direct')}
@@ -2036,7 +2037,7 @@ export function SettingsPage() {
                     'px-3 py-1 text-xs font-mono transition-all',
                     uploadMode === 'r2_direct'
                       ? 'bg-blue-600 text-white font-bold'
-                      : 'bg-[#121620] text-slate-400 hover:text-white'
+                      : 'bg-elevated text-slate-400 hover:text-white'
                   )}
                 >
                   ⚡ Direct Cloudflare R2 Upload
@@ -2048,7 +2049,7 @@ export function SettingsPage() {
                     'px-3 py-1 text-xs font-mono transition-all',
                     uploadMode === 'url'
                       ? 'bg-blue-600 text-white font-bold'
-                      : 'bg-[#121620] text-slate-400 hover:text-white'
+                      : 'bg-elevated text-slate-400 hover:text-white'
                   )}
                 >
                   🔗 Public Download URL
@@ -2060,7 +2061,7 @@ export function SettingsPage() {
                     'px-3 py-1 text-xs font-mono transition-all',
                     uploadMode === 'file'
                       ? 'bg-blue-600 text-white font-bold'
-                      : 'bg-[#121620] text-slate-400 hover:text-white'
+                      : 'bg-elevated text-slate-400 hover:text-white'
                   )}
                 >
                   📂 Supabase Storage (&lt; 50 MB)
@@ -2072,13 +2073,13 @@ export function SettingsPage() {
                   
                   {/* Platform Picker */}
                   <div>
-                    <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                    <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                       Target Operating System
                     </label>
                     <select
                       value={uploadPlatform}
                       onChange={(e) => setUploadPlatform(e.target.value as DesktopPlatform)}
-                      className="h-8 w-full rounded-none border border-[#1b202c] bg-[#080b11] px-2.5 text-xs text-white font-mono"
+                      className="h-8 w-full rounded-md border border-line-strong bg-app px-2.5 text-xs text-white font-mono"
                     >
                       <option value="windows">Windows (.exe Setup & Portable)</option>
                       <option value="macos">macOS (.dmg & .zip Universal)</option>
@@ -2088,7 +2089,7 @@ export function SettingsPage() {
 
                   {/* Version Number */}
                   <div>
-                    <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                    <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                       Release Version Tag
                     </label>
                     <Input
@@ -2096,7 +2097,7 @@ export function SettingsPage() {
                       value={uploadVersion}
                       onChange={(e) => setUploadVersion(e.target.value)}
                       placeholder="e.g. 2.0.0"
-                      className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none"
+                      className="h-8 bg-app border-line-strong text-xs font-mono rounded-md"
                       required
                     />
                   </div>
@@ -2106,7 +2107,7 @@ export function SettingsPage() {
                 {/* Input depending on mode */}
                 {uploadMode === 'url' ? (
                   <div>
-                    <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                    <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                       Cloudflare / CDN Public Download URL
                     </label>
                     <Input
@@ -2114,16 +2115,16 @@ export function SettingsPage() {
                       value={uploadDirectUrl}
                       onChange={(e) => setUploadDirectUrl(e.target.value)}
                       placeholder="https://pub-xxxx.r2.dev/WorkNex_Setup_2.0.0.exe or https://downloads.example.com/WorkNex_Setup_2.0.0.exe"
-                      className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
+                      className="h-8 bg-app border-line-strong text-xs font-mono rounded-md text-white"
                       required={uploadMode === 'url'}
                     />
-                    <p className="text-[10px] font-mono text-emerald-400 mt-1">
+                    <p className="text-[11px] font-mono text-emerald-400 mt-1">
                       High-speed Cloudflare distribution with zero bandwidth fees.
                     </p>
                   </div>
                 ) : (
                   <div>
-                    <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                    <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                       Installer Binary File (.exe / .dmg / .zip)
                     </label>
                     <input
@@ -2135,11 +2136,11 @@ export function SettingsPage() {
                           setUploadFile(e.target.files[0]);
                         }
                       }}
-                      className="block w-full text-xs font-mono text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:border-0 file:text-xs file:font-mono file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:cursor-pointer cursor-pointer bg-[#080b11] border border-[#1b202c] p-1.5"
+                      className="block w-full text-xs font-mono text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:border-0 file:text-xs file:font-mono file:bg-blue-600 file:text-white hover:file:bg-blue-500 file:cursor-pointer cursor-pointer bg-app rounded-lg border border-line-strong p-1.5"
                       required
                     />
                     {uploadFile && (
-                      <p className="text-[10px] font-mono text-emerald-400 mt-1">
+                      <p className="text-[11px] font-mono text-emerald-400 mt-1">
                         Selected: {uploadFile.name} ({(uploadFile.size / (1024 * 1024)).toFixed(1)} MB)
                       </p>
                     )}
@@ -2148,7 +2149,7 @@ export function SettingsPage() {
 
                 {/* Upload Progress Bar */}
                 {isUploadingRelease && uploadProgress && (
-                  <div className="space-y-1.5 p-3 bg-blue-950/20 border border-blue-900/40">
+                  <div className="space-y-1.5 p-3 bg-blue-950/20 rounded-lg border border-blue-900/40">
                     <div className="flex items-center justify-between text-xs font-mono text-blue-300">
                       <span>Streaming to Cloudflare R2...</span>
                       <span>
@@ -2166,7 +2167,7 @@ export function SettingsPage() {
 
                 {/* Release Notes */}
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Changelog / Release Notes
                   </label>
                   <textarea
@@ -2174,20 +2175,20 @@ export function SettingsPage() {
                     onChange={(e) => setUploadNotes(e.target.value)}
                     rows={2}
                     placeholder="e.g. Added background push notification support, faster boot times, and fixed attendance regularization."
-                    className="w-full bg-[#080b11] border border-[#1b202c] text-xs font-mono p-2 text-white rounded-none focus:outline-none focus:border-blue-500"
+                    className="w-full bg-app border border-line-strong text-xs font-mono p-2 text-white rounded-md focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 {/* Submit Action */}
-                <div className="flex items-center justify-between pt-2 border-t border-[#18202d]">
-                  <span className="text-[10px] font-mono text-slate-500">
+                <div className="flex items-center justify-between pt-2 border-t border-line-strong">
+                  <span className="text-[11px] font-mono text-slate-500">
                     {uploadMode === 'r2_direct' ? 'Direct S3 chunked upload to Cloudflare R2' : 'Direct download registration'}
                   </span>
 
                   <Button
                     type="submit"
                     disabled={isUploadingRelease || (uploadMode !== 'url' && !uploadFile)}
-                    className="h-8 bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs gap-1.5 px-4 rounded-none disabled:opacity-50"
+                    className="h-8 bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs gap-1.5 px-4 rounded-md disabled:opacity-50"
                   >
                     {isUploadingRelease ? (
                       <>
@@ -2210,8 +2211,8 @@ export function SettingsPage() {
 
           {/* Cloudflare R2 Object Explorer & URL Viewer */}
           {isSuperAdminOrAdmin && (
-            <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+            <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-line-strong pb-2">
                 <div className="flex items-center gap-2">
                   <Globe className="h-3.5 w-3.5 text-sky-400" />
                   <span className="text-xs font-bold font-mono uppercase text-white">
@@ -2223,7 +2224,7 @@ export function SettingsPage() {
                   size="sm"
                   onClick={() => fetchR2ObjectsList()}
                   disabled={isLoadingR2Objects || !r2Config.accountId}
-                  className="h-6 text-[10px] font-mono border-slate-700 px-2 text-slate-300"
+                  className="h-6 text-[11px] font-mono border-slate-700 px-2 text-slate-300"
                 >
                   <RefreshCw className={cn('h-2.5 w-2.5 mr-1', isLoadingR2Objects && 'animate-spin')} />
                   <span>Refresh Bucket</span>
@@ -2239,14 +2240,14 @@ export function SettingsPage() {
                   {r2Objects.map((item) => (
                     <div
                       key={item.key}
-                      className="p-3 bg-[#080b11] border border-[#171e2c] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs"
+                      className="p-3 bg-app rounded-lg border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs"
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="text-white font-medium truncate flex items-center gap-1.5">
                           <FileCode className="h-3.5 w-3.5 text-blue-400 shrink-0" />
                           <span className="truncate">{item.key}</span>
                         </div>
-                        <div className="flex items-center gap-3 text-[10px] text-slate-400">
+                        <div className="flex items-center gap-3 text-[11px] text-slate-400">
                           <span>Size: {(item.size / (1024 * 1024)).toFixed(1)} MB</span>
                           {item.lastModified && <span>{formatDate(item.lastModified)}</span>}
                           <a
@@ -2266,7 +2267,7 @@ export function SettingsPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => handleCopyR2Url(item.url, item.key)}
-                          className="h-7 text-[11px] font-mono border-slate-700 hover:bg-blue-600 hover:text-white"
+                          className="h-7 text-[12px] font-mono border-slate-700 hover:bg-blue-600 hover:text-white"
                         >
                           {copiedKey === item.key ? (
                             <>
@@ -2288,7 +2289,7 @@ export function SettingsPage() {
                             const platform: DesktopPlatform = item.key.toLowerCase().includes('mac') || item.key.endsWith('.dmg') ? 'macos' : 'windows';
                             handleSetR2ObjectAsActiveRelease(item, platform);
                           }}
-                          className="h-7 text-[11px] font-mono border-emerald-900/60 bg-emerald-950/20 text-emerald-300 hover:bg-emerald-600 hover:text-white"
+                          className="h-7 text-[12px] font-mono border-emerald-900/60 bg-emerald-950/20 text-emerald-300 hover:bg-emerald-600 hover:text-white"
                         >
                           <span>Set Active Release</span>
                         </Button>
@@ -2310,8 +2311,8 @@ export function SettingsPage() {
           )}
 
           {/* Active Cloud Releases List */}
-          <div className="border border-[#1b2230] bg-[#0c1018] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <HardDrive className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">
@@ -2322,7 +2323,7 @@ export function SettingsPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => fetchAppReleases()}
-                className="h-6 text-[10px] font-mono border-slate-700 px-2 text-slate-300"
+                className="h-6 text-[11px] font-mono border-slate-700 px-2 text-slate-300"
               >
                 <RefreshCw className="h-2.5 w-2.5 mr-1" />
                 <span>Sync</span>
@@ -2333,9 +2334,9 @@ export function SettingsPage() {
               {appReleases.map((release) => (
                 <div
                   key={release.id || release.platform}
-                  className="p-3.5 bg-[#080b11] border border-[#171e2c] space-y-3 relative group"
+                  className="p-3.5 bg-app rounded-lg border border-line space-y-3 relative group"
                 >
-                  <div className="flex items-center justify-between border-b border-[#141925] pb-2">
+                  <div className="flex items-center justify-between border-b border-line pb-2">
                     <div className="flex items-center gap-2">
                       {release.platform === 'macos' ? (
                         <AppleLogo className="h-4 w-4 text-slate-100 fill-current" />
@@ -2348,7 +2349,7 @@ export function SettingsPage() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[11px] font-mono font-bold">
                         v{release.version}
                       </span>
                     </div>
@@ -2359,18 +2360,18 @@ export function SettingsPage() {
                       <FileCode className="h-3 w-3 text-slate-500 shrink-0" />
                       <span className="truncate">{release.file_name}</span>
                     </div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-500">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>Size: {(release.file_size / (1024 * 1024)).toFixed(1)} MB</span>
                       <span>{formatDate(release.uploaded_at)}</span>
                     </div>
                     {release.release_notes && (
-                      <p className="text-[10px] text-slate-400 pt-1 line-clamp-2">
+                      <p className="text-[11px] text-slate-400 pt-1 line-clamp-2">
                         {release.release_notes}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-[#141925] flex items-center justify-between">
+                  <div className="pt-2 border-t border-line flex items-center justify-between">
                     <Button
                       variant="outline"
                       size="sm"
@@ -2381,7 +2382,7 @@ export function SettingsPage() {
                           toast.info(`Installer v${release.version} can be compiled locally via build scripts.`);
                         }
                       }}
-                      className="h-6 text-[10px] font-mono border-slate-700 hover:bg-blue-600 hover:text-white px-2.5"
+                      className="h-6 text-[11px] font-mono border-slate-700 hover:bg-blue-600 hover:text-white px-2.5"
                     >
                       <Download className="h-3 w-3 mr-1" />
                       <span>Download</span>
@@ -2392,7 +2393,7 @@ export function SettingsPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDeleteRelease(release.platform)}
-                        className="h-6 text-[10px] font-mono text-rose-400 hover:text-rose-200 hover:bg-rose-950/40 px-2"
+                        className="h-6 text-[11px] font-mono text-rose-400 hover:text-rose-200 hover:bg-rose-950/40 px-2"
                       >
                         <Trash2 className="h-3 w-3 mr-1" />
                         <span>Delete</span>
@@ -2412,8 +2413,8 @@ export function SettingsPage() {
       {/* ===================================================================== */}
       {activeTab === 'organization' && (
         <div className="space-y-3">
-          <div className="border border-[#1b2230] bg-[#0c1018] p-3.5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
+          <div className="rounded-lg border border-line-strong bg-surface p-3.5 space-y-3">
+            <div className="flex items-center justify-between border-b border-line-strong pb-2">
               <div className="flex items-center gap-2">
                 <Building2 className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold font-mono uppercase text-white">WorkNex — Departments & Roles</span>
@@ -2421,7 +2422,7 @@ export function SettingsPage() {
 
               <Button
                 onClick={() => navigate('/organization')}
-                className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 gap-1 rounded-none"
+                className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3 gap-1 rounded-md"
               >
                 <span>Open Organization</span>
                 <ArrowRight className="h-3 w-3" />
@@ -2430,31 +2431,31 @@ export function SettingsPage() {
 
             {/* Quick Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-1">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-1">
                 <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span className="text-[11px]">Departments</span>
+                  <span className="text-[12px]">Departments</span>
                   <Building2 className="h-3.5 w-3.5 text-blue-400" />
                 </div>
                 <div className="text-xl font-bold font-mono text-white">{departments.length}</div>
-                <span className="text-[9px] text-slate-500 font-mono">Active units</span>
+                <span className="text-[10px] text-slate-500 font-mono">Active units</span>
               </div>
 
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-1">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-1">
                 <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span className="text-[11px]">Designations</span>
+                  <span className="text-[12px]">Designations</span>
                   <Award className="h-3.5 w-3.5 text-amber-400" />
                 </div>
                 <div className="text-xl font-bold font-mono text-white">{designations.length}</div>
-                <span className="text-[9px] text-slate-500 font-mono">Job titles</span>
+                <span className="text-[10px] text-slate-500 font-mono">Job titles</span>
               </div>
 
-              <div className="p-3 bg-[#080b11] border border-[#171e2c] space-y-1">
+              <div className="p-3 bg-app rounded-lg border border-line space-y-1">
                 <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span className="text-[11px]">Employees</span>
+                  <span className="text-[12px]">Employees</span>
                   <Users2 className="h-3.5 w-3.5 text-emerald-400" />
                 </div>
                 <div className="text-xl font-bold font-mono text-white">{profiles.length}</div>
-                <span className="text-[9px] text-slate-500 font-mono">Staff headcount</span>
+                <span className="text-[10px] text-slate-500 font-mono">Staff headcount</span>
               </div>
             </div>
           </div>

@@ -228,9 +228,9 @@ export function ScheduleMeetingModal() {
 
   return (
     <Dialog open={activeMeetingModalOpen} onOpenChange={setMeetingModalOpen}>
-      <DialogContent className="max-w-4xl w-[94vw] bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl">
+      <DialogContent className="max-w-4xl w-[94vw] bg-surface border border-line-strong p-5 shadow-2xl rounded-xl">
         {/* Minimal Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#21262d] pr-8">
+        <div className="flex items-center justify-between pb-3 border-b border-line-strong pr-8">
           <div className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
               <Video className="h-4 w-4 text-blue-400" />
@@ -239,7 +239,7 @@ export function ScheduleMeetingModal() {
               <DialogTitle className="text-sm font-semibold text-white">
                 {isEditMode ? 'Edit Internal Meeting' : 'Schedule Internal Meeting'}
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 Organizer: <span className="text-slate-200">{currentUser.full_name}</span>
               </p>
             </div>
@@ -259,10 +259,10 @@ export function ScheduleMeetingModal() {
                 <Input
                   placeholder="e.g. Sprint Backlog Planning & Sync"
                   {...register('title')}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                 />
                 {errors.title && (
-                  <p className="text-[11px] text-rose-400 mt-1">{errors.title.message}</p>
+                  <p className="text-[12px] text-rose-400 mt-1">{errors.title.message}</p>
                 )}
               </div>
 
@@ -274,7 +274,7 @@ export function ScheduleMeetingModal() {
                   </label>
                   <select
                     {...register('project_id')}
-                    className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+                    className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
                   >
                     <option value="">None (General Team Sync)</option>
                     {projects.map((p) => (
@@ -292,7 +292,7 @@ export function ScheduleMeetingModal() {
                   <Input
                     placeholder="Virtual / Main Room"
                     {...register('room_location')}
-                    className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                    className="h-8 bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -306,10 +306,10 @@ export function ScheduleMeetingModal() {
                   <Input
                     type="datetime-local"
                     {...register('start_time')}
-                    className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg focus:border-blue-500"
+                    className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg focus:border-blue-500"
                   />
                   {errors.start_time && (
-                    <p className="text-[11px] text-rose-400 mt-1">{errors.start_time.message}</p>
+                    <p className="text-[12px] text-rose-400 mt-1">{errors.start_time.message}</p>
                   )}
                 </div>
 
@@ -324,7 +324,7 @@ export function ScheduleMeetingModal() {
                           key={m}
                           type="button"
                           onClick={() => handleSetDuration(m)}
-                          className="px-1.5 py-0.2 rounded text-[10px] bg-[#21262d] text-slate-300 hover:text-white hover:bg-blue-600/30"
+                          className="px-1.5 py-0.2 rounded text-[11px] bg-line text-slate-300 hover:text-white hover:bg-blue-600/30"
                         >
                           {m}m
                         </button>
@@ -334,10 +334,10 @@ export function ScheduleMeetingModal() {
                   <Input
                     type="datetime-local"
                     {...register('end_time')}
-                    className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg focus:border-blue-500"
+                    className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg focus:border-blue-500"
                   />
                   {errors.end_time && (
-                    <p className="text-[11px] text-rose-400 mt-1">{errors.end_time.message}</p>
+                    <p className="text-[12px] text-rose-400 mt-1">{errors.end_time.message}</p>
                   )}
                 </div>
               </div>
@@ -350,7 +350,7 @@ export function ScheduleMeetingModal() {
                 <Input
                   placeholder="https://meet.google.com/abc-defg-hij"
                   {...register('meeting_url')}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-blue-300 font-mono placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                  className="h-8 bg-elevated border-line-strong text-xs text-blue-300 font-mono placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                 />
               </div>
 
@@ -363,7 +363,7 @@ export function ScheduleMeetingModal() {
                   placeholder="Outline discussion points, deliverables, or notes..."
                   rows={2}
                   {...register('agenda')}
-                  className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                  className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                 />
               </div>
             </div>
@@ -375,7 +375,7 @@ export function ScheduleMeetingModal() {
                   <Users className="h-3.5 w-3.5 text-blue-400" />
                   <span>Invite Teammates ({selectedEmployeeIds.length})</span>
                 </label>
-                <div className="flex items-center gap-2 text-[11px]">
+                <div className="flex items-center gap-2 text-[12px]">
                   <button
                     type="button"
                     onClick={selectAllEmployees}
@@ -401,11 +401,11 @@ export function ScheduleMeetingModal() {
                   placeholder="Search teammates..."
                   value={employeeSearch}
                   onChange={(e) => setEmployeeSearch(e.target.value)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-full pl-9 pr-3 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-full pl-9 pr-3 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
                 />
               </div>
 
-              <div className="h-[285px] overflow-y-auto rounded-lg border border-[#30363d] bg-[#161b22] divide-y divide-[#21262d]">
+              <div className="h-[285px] overflow-y-auto rounded-lg border border-line-strong bg-elevated divide-y divide-line-strong">
                 {filteredEmployees.length === 0 ? (
                   <div className="p-4 text-center text-xs text-slate-500">
                     No teammates found.
@@ -423,7 +423,7 @@ export function ScheduleMeetingModal() {
                         className={`flex items-center justify-between px-3 py-1.5 cursor-pointer transition-colors ${
                           isSelected
                             ? 'bg-blue-600/10 text-white'
-                            : 'hover:bg-[#21262d] text-slate-300'
+                            : 'hover:bg-line text-slate-300'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
@@ -440,21 +440,21 @@ export function ScheduleMeetingModal() {
                             name={emp.full_name}
                             avatarUrl={emp.avatar_url}
                             size="sm"
-                            className="h-5 w-5 text-[9px]"
+                            className="h-5 w-5 text-[10px]"
                           />
                           <div className="truncate">
                             <span className="text-xs font-medium text-slate-200 truncate">
                               {emp.full_name}
                             </span>
                             {isHost && (
-                              <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                              <span className="ml-1 text-[10px] px-1 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
                                 Host
                               </span>
                             )}
                           </div>
                         </div>
 
-                        <span className="text-[10px] text-slate-400 truncate max-w-[100px]">
+                        <span className="text-[11px] text-slate-400 truncate max-w-[100px]">
                           {emp.designation_title || emp.role?.replace('_', ' ')}
                         </span>
                       </div>
@@ -466,13 +466,13 @@ export function ScheduleMeetingModal() {
           </div>
 
           {/* Footer Actions */}
-          <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+          <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setMeetingModalOpen(false)}
-              className="h-8 text-xs border-[#30363d] bg-[#161b22] hover:bg-[#21262d] text-slate-300"
+              className="h-8 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300"
             >
               Cancel
             </Button>

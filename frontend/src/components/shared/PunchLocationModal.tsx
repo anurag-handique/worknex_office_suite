@@ -246,7 +246,7 @@ export function PunchLocationModal() {
 
   return (
     <Dialog open={activePunchModalOpen} onOpenChange={(open) => setPunchModalOpen(open)}>
-      <DialogContent className="max-w-[430px] p-0 overflow-hidden border border-white/[0.08] bg-[#0c0e14]/95 backdrop-blur-2xl rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] text-slate-200">
+      <DialogContent className="max-w-[430px] p-0 overflow-hidden border border-white/[0.08] bg-surface/95 backdrop-blur-2xl rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] text-slate-200">
         {/* Ambient Top Glow */}
         <div
           className={`absolute top-0 inset-x-0 h-36 pointer-events-none transition-all duration-500 ${
@@ -265,7 +265,7 @@ export function PunchLocationModal() {
         <div className="relative p-6 space-y-5">
           {/* Header & Hero Time Block */}
           <div className="text-center space-y-1.5 pt-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium tracking-wide uppercase border border-white/[0.08] bg-white/[0.03] text-slate-400">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide uppercase border border-white/[0.08] bg-white/[0.03] text-slate-400">
               <ShieldCheck className="h-3 w-3 text-blue-400" />
               <span>Attendance Station</span>
             </div>
@@ -282,23 +282,23 @@ export function PunchLocationModal() {
             {/* Live Timing Status Badge */}
             <div className="flex justify-center">
               {isShiftCompleted ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
                   <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400" />
                   Shift Completed Today ({todayAtt ? formatWorkingDuration(todayAtt.clock_in, todayAtt.clock_out) : ''})
                 </span>
               ) : isPunchIn ? (
                 isPastMax ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-rose-500/10 text-rose-300 border border-rose-500/20">
                     <AlertCircle className="h-3.5 w-3.5 text-rose-400" />
                     Past Cutoff Threshold ({attendancePolicy?.max_punch_in_time})
                   </span>
                 ) : isLate ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
                     <Clock className="h-3.5 w-3.5 text-amber-400" />
                     Late Punch (Grace limit {attendancePolicy?.max_punch_in_time})
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -307,7 +307,7 @@ export function PunchLocationModal() {
                   </span>
                 )
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-blue-500/10 text-blue-300 border border-blue-500/20">
                   <Clock className="h-3.5 w-3.5 text-blue-400" />
                   Active Shift: {todayAtt?.clock_in ? formatWorkingDuration(todayAtt.clock_in, null) : 'Logged In'}
                 </span>
@@ -321,7 +321,7 @@ export function PunchLocationModal() {
               <p className="text-xs text-slate-300 leading-relaxed">
                 Your shift for today has already been concluded. Daily timesheet records are locked once punched out.
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 To correct timings or request adjustments, use the <span className="text-blue-400 font-medium">Regularization</span> request tool in the Attendance page.
               </p>
             </div>
@@ -330,7 +330,7 @@ export function PunchLocationModal() {
               {/* Work Mode Segmented Switch (Punch In only) */}
               {isPunchIn && (
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-[12px]">
                     <span className="text-slate-400 font-medium">Working From</span>
                     <span className="text-slate-400 capitalize">{workMode}</span>
                   </div>
@@ -378,9 +378,9 @@ export function PunchLocationModal() {
                           }`}
                         />
                       </span>
-                      <span className="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
+                      <span className="text-[12px] font-medium text-slate-300 flex items-center gap-1.5">
                         <span>Device Geolocation</span>
-                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
                           Required
                         </span>
                       </span>
@@ -390,7 +390,7 @@ export function PunchLocationModal() {
                       type="button"
                       onClick={detectLocation}
                       title="Refresh GPS capture"
-                      className="flex items-center gap-1 text-[10px] text-slate-400 hover:text-white transition-colors"
+                      className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-white transition-colors"
                     >
                       <RefreshCw className={`h-3 w-3 ${gpsStatus === 'detecting' ? 'animate-spin' : ''}`} />
                       <span>Sync</span>
@@ -406,14 +406,14 @@ export function PunchLocationModal() {
                         : addressText || coords || 'Desktop System Location'}
                     </span>
                     {gpsAccuracy && (
-                      <span className="text-[10px] font-mono text-emerald-400/90 shrink-0 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                      <span className="text-[11px] font-mono text-emerald-400/90 shrink-0 bg-emerald-500/10 px-1.5 py-0.5 rounded">
                         {gpsAccuracy}
                       </span>
                     )}
                   </div>
 
                   {isStrictLocationBlock && (
-                    <p className="text-[10px] text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2 rounded-lg mt-1">
+                    <p className="text-[11px] text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2 rounded-lg mt-1">
                       Location tracking is required for this action by company policy. Please allow location permissions in your browser.
                     </p>
                   )}

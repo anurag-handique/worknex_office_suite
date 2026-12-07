@@ -18,6 +18,9 @@ import { ScheduleMeetingModal } from '@/components/shared/ScheduleMeetingModal';
 import { LoginModal } from '@/components/shared/LoginModal';
 import { PunchLocationModal } from '@/components/shared/PunchLocationModal';
 import { KeyboardShortcutsModal } from '@/components/shared/KeyboardShortcutsModal';
+import { WelcomeFlow } from '@/components/onboarding/WelcomeFlow';
+import { ProductTour } from '@/components/onboarding/ProductTour';
+import { WhatsNewDialog } from '@/components/onboarding/WhatsNewDialog';
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
@@ -72,7 +75,7 @@ export function AppLayout() {
       data-accent={accentColor}
       data-font={fontFamily}
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
-      className="flex h-screen w-screen flex-col overflow-hidden theme-app-bg text-slate-200 font-sans select-none antialiased"
+      className="flex h-screen w-screen select-none flex-col overflow-hidden bg-app font-sans text-slate-200 antialiased"
     >
       {/* Main Workspace Body */}
       <div className="flex flex-1 overflow-hidden">
@@ -80,56 +83,52 @@ export function AppLayout() {
         <Sidebar />
 
         {/* Center Workspace Viewport */}
-        <div className="flex flex-1 flex-col overflow-hidden theme-surface-bg">
+        <div className="flex flex-1 flex-col overflow-hidden bg-app">
           {/* Desktop TopBar / Viewport Toolbar */}
           <TopBar />
 
           {/* Viewport Canvas */}
-          <main className="flex-1 overflow-y-auto theme-app-bg p-5">
-            <div className="mx-auto max-w-[1400px]">
+          <main className="flex-1 overflow-y-auto bg-app px-6 py-6">
+            <div className="mx-auto max-w-[1440px] animate-fade-in" key={location.pathname}>
               <Outlet />
             </div>
           </main>
         </div>
       </div>
 
-      {/* 3. Desktop Native Bottom Status Bar */}
-      <div className="flex h-6 w-full items-center justify-between border-t theme-border theme-titlebar-bg px-3 text-[11px] text-slate-400 z-40">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
-            <Clock className={`h-3 w-3 ${isClockedIn ? 'text-emerald-400' : isShiftCompleted ? 'text-emerald-500' : 'text-blue-400'}`} />
-            <span>
-              {isShiftCompleted
-                ? `SHIFT COMPLETED (${formatWorkingDuration(todayAtt?.clock_in, todayAtt?.clock_out)})`
-                : isClockedIn
-                ? `PUNCHED IN: ${formatWorkingDuration(todayAtt?.clock_in, null)}`
-                : 'OFF-DUTY'}
-            </span>
-          </div>
-
-          <span className="text-[#262c3b]">|</span>
-
-          <span className="text-[10px] text-slate-400 font-mono">
-            {pendingTasksCount} TASKS PENDING
+      {/* Status bar */}
+      <div className="z-40 flex h-7 w-full items-center justify-between border-t border-line bg-app px-4 text-[11.5px] text-slate-500">
+        <div className="flex items-center gap-4">
+          <span className="flex items-center gap-1.5">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${isClockedIn ? 'bg-emerald-400 shadow-[0_0_8px_rgb(52_211_153/0.8)]' : isShiftCompleted ? 'bg-emerald-600' : 'bg-slate-600'}`}
+            />
+            <Clock className="h-3 w-3" />
+            {isShiftCompleted
+              ? `Shift completed · ${formatWorkingDuration(todayAtt?.clock_in, todayAtt?.clock_out)}`
+              : isClockedIn
+              ? `On shift · ${formatWorkingDuration(todayAtt?.clock_in, null)}`
+              : 'Off duty'}
+          </span>
+          <span>
+            {pendingTasksCount} {pendingTasksCount === 1 ? 'task' : 'tasks'} pending
           </span>
         </div>
 
-        <div className="flex items-center gap-3 text-[10px] font-mono text-slate-400">
+        <div className="flex items-center gap-4">
           <button
             onClick={() => setShortcutsModalOpen(true)}
-            className="flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
-            title="Keyboard Shortcuts Hub (?)"
+            className="flex items-center gap-1.5 transition-colors hover:text-slate-200"
+            title="Keyboard shortcuts (?)"
           >
-            <kbd className="rounded bg-[#161a24] px-1 py-0.2 border border-[#232a38] text-slate-300">?</kbd>
-            <span>Shortcuts</span>
+            <kbd className="rounded border border-line-strong bg-elevated px-1.5 text-[10.5px] text-slate-300">?</kbd>
+            Shortcuts
           </button>
-          <span className="text-[#262c3b]">|</span>
-          <span className="flex items-center gap-1">
-            <kbd className="rounded bg-[#161a24] px-1 py-0.2 border border-[#232a38] text-slate-300">Ctrl+K</kbd>
-            <span>Command</span>
+          <span className="flex items-center gap-1.5">
+            <kbd className="rounded border border-line-strong bg-elevated px-1.5 text-[10.5px] text-slate-300">Ctrl K</kbd>
+            Search
           </span>
-          <span className="text-[#262c3b]">|</span>
-          <span className="text-slate-300 capitalize">{currentUser.role.replace('_', ' ')}</span>
+          <span className="text-slate-600">v{__APP_VERSION__}</span>
         </div>
       </div>
 
@@ -143,12 +142,17 @@ export function AppLayout() {
       <SubmitStandupModal />
       <ScheduleMeetingModal />
 
+      {/* First-run onboarding */}
+      <WelcomeFlow />
+      <ProductTour />
+      <WhatsNewDialog />
+
       {/* Non-blocking Notifications */}
       <Toaster
         theme="dark"
         position="bottom-right"
         toastOptions={{
-          className: 'border border-[#222837] bg-[#12151e] text-slate-100 text-xs shadow-2xl rounded-md',
+          className: 'border border-line-strong bg-surface text-slate-100 text-[13px] shadow-pop rounded-xl',
         }}
       />
     </div>

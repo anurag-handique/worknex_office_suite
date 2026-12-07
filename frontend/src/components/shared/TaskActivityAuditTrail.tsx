@@ -125,39 +125,39 @@ export function TaskActivityAuditTrail({ task, className = '' }: TaskActivityAud
 
   const getActionBadge = (action: string, type: string) => {
     if (type === 'comment') {
-      return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-semibold">Comment</span>;
+      return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-semibold">Comment</span>;
     }
     switch (action) {
       case 'created':
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-semibold">Created</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-semibold">Created</span>;
       case 'status_changed':
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-semibold">Status Change</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-semibold">Status Change</span>;
       case 'reassigned':
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold">Reassigned</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold">Reassigned</span>;
       case 'priority_changed':
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-semibold">Priority</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-semibold">Priority</span>;
       case 'subtask_updated':
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-semibold">Subtasks</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-semibold">Subtasks</span>;
       default:
-        return <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">Activity</span>;
+        return <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">Activity</span>;
     }
   };
 
   return (
     <div className={`space-y-3 ${className}`}>
       {/* Filter Tabs */}
-      <div className="flex items-center justify-between border-b border-[#1b2230] pb-2">
-        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+      <div className="flex items-center justify-between border-b border-line-strong pb-2">
+        <div className="flex items-center gap-1.5 font-mono text-[12px]">
           <History className="h-3.5 w-3.5 text-blue-400" />
           <span className="font-bold text-slate-300 uppercase tracking-wide">Audit Trail & History</span>
-          <span className="text-[10px] text-slate-500">({sortedLogs.length})</span>
+          <span className="text-[11px] text-slate-500">({sortedLogs.length})</span>
         </div>
 
-        <div className="flex items-center gap-1 font-mono text-[10px]">
+        <div className="flex items-center gap-1 font-mono text-[11px]">
           <button
             onClick={() => setFilter('all')}
             className={`px-2 py-0.5 rounded transition-all ${
-              filter === 'all' ? 'bg-[#1b2230] text-white font-bold' : 'text-slate-400 hover:text-white'
+              filter === 'all' ? 'bg-line text-white font-bold' : 'text-slate-400 hover:text-white'
             }`}
           >
             All ({sortedLogs.length})
@@ -166,7 +166,7 @@ export function TaskActivityAuditTrail({ task, className = '' }: TaskActivityAud
           <button
             onClick={() => setFilter('audits')}
             className={`px-2 py-0.5 rounded transition-all ${
-              filter === 'audits' ? 'bg-[#1b2230] text-white font-bold' : 'text-slate-400 hover:text-white'
+              filter === 'audits' ? 'bg-line text-white font-bold' : 'text-slate-400 hover:text-white'
             }`}
           >
             Audit Logs
@@ -175,7 +175,7 @@ export function TaskActivityAuditTrail({ task, className = '' }: TaskActivityAud
           <button
             onClick={() => setFilter('comments')}
             className={`px-2 py-0.5 rounded transition-all ${
-              filter === 'comments' ? 'bg-[#1b2230] text-white font-bold' : 'text-slate-400 hover:text-white'
+              filter === 'comments' ? 'bg-line text-white font-bold' : 'text-slate-400 hover:text-white'
             }`}
           >
             Comments ({task.comments?.length || 0})
@@ -191,11 +191,11 @@ export function TaskActivityAuditTrail({ task, className = '' }: TaskActivityAud
           filteredLogs.map((item) => (
             <div
               key={item.id}
-              className="bg-[#0e121c] p-3 rounded-xl border border-[#1b2230] hover:border-[#273248] transition-colors text-xs space-y-1.5 shadow-sm"
+              className="bg-surface p-3 rounded-xl border border-line-strong hover:border-line-strong transition-colors text-xs space-y-1.5 shadow-sm"
             >
-              <div className="flex items-center justify-between text-slate-400 text-[10px] font-mono">
+              <div className="flex items-center justify-between text-slate-400 text-[11px] font-mono">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[#141a27] border border-[#232c3f] shrink-0 text-slate-300">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-md bg-elevated border border-line-strong shrink-0 text-slate-300">
                     {getActionIcon(item.action, item.type)}
                   </div>
                   <UserAvatar name={item.actorName} size="sm" className="h-5 w-5 text-[8px]" />

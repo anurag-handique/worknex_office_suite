@@ -76,7 +76,7 @@ export function ReportsPage() {
   return (
     <div className="space-y-6">
       {/* Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <h1 className="text-base font-bold text-white tracking-tight font-mono">
             REPORTS & COMPLIANCE METRICS
@@ -91,7 +91,7 @@ export function ReportsPage() {
             size="sm"
             variant="outline"
             onClick={handlePrintTimesheet}
-            className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] text-slate-300 gap-1.5"
+            className="h-7 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300 gap-1.5"
           >
             <Printer className="h-3.5 w-3.5 text-blue-400" />
             <span>Print Report</span>
@@ -117,7 +117,7 @@ export function ReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Chart 1 */}
         <div className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-[#1b202c] pb-2 mb-2 font-mono text-[11px] text-slate-400">
+          <div className="flex items-center justify-between border-b border-line-strong pb-2 mb-2 font-mono text-[12px] text-slate-400">
             <span>HOURS LOGGED PER EMPLOYEE</span>
             <span className="text-blue-400">HOURS</span>
           </div>
@@ -138,7 +138,7 @@ export function ReportsPage() {
 
         {/* Chart 2 */}
         <div className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-[#1b202c] pb-2 mb-2 font-mono text-[11px] text-slate-400">
+          <div className="flex items-center justify-between border-b border-line-strong pb-2 mb-2 font-mono text-[12px] text-slate-400">
             <span>TASK STATUS DISTRIBUTION</span>
             <span className="text-slate-400">{tasks.length} TOTAL</span>
           </div>
@@ -163,7 +163,7 @@ export function ReportsPage() {
                 />
               </PieChart>
             </ResponsiveContainer>
-            <div className="space-y-1.5 pr-2 text-[10px] font-mono">
+            <div className="space-y-1.5 pr-2 text-[11px] font-mono">
               {taskStatusData.map((item) => (
                 <div key={item.name} className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded" style={{ backgroundColor: item.color }} />
@@ -177,7 +177,7 @@ export function ReportsPage() {
 
         {/* Chart 3 */}
         <div className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-[#1b202c] pb-2 mb-2 font-mono text-[11px] text-slate-400">
+          <div className="flex items-center justify-between border-b border-line-strong pb-2 mb-2 font-mono text-[12px] text-slate-400">
             <span>PROJECT VELOCITY (%)</span>
             <span className="text-emerald-400">COMPLETION</span>
           </div>
@@ -198,25 +198,25 @@ export function ReportsPage() {
 
         {/* Executive Highlights */}
         <div className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between">
-          <div className="border-b border-[#1b202c] pb-2 mb-2 font-mono text-[11px] text-slate-400">
+          <div className="border-b border-line-strong pb-2 mb-2 font-mono text-[12px] text-slate-400">
             <span>EXECUTIVE AUDIT SUMMARY</span>
           </div>
           <div className="space-y-2 text-xs font-mono">
-            <div className="flex justify-between p-2 rounded bg-[#0b0e14] border border-[#1b202c]">
+            <div className="flex justify-between p-2 rounded bg-surface border border-line-strong">
               <span className="text-slate-400">Squad Punctuality Rate</span>
               <span className="text-emerald-400 font-bold">98.5%</span>
             </div>
-            <div className="flex justify-between p-2 rounded bg-[#0b0e14] border border-[#1b202c]">
+            <div className="flex justify-between p-2 rounded bg-surface border border-line-strong">
               <span className="text-slate-400">Standup Submission Compliance</span>
               <span className="text-blue-400 font-bold">100.0%</span>
             </div>
-            <div className="flex justify-between p-2 rounded bg-[#0b0e14] border border-[#1b202c]">
+            <div className="flex justify-between p-2 rounded bg-surface border border-line-strong">
               <span className="text-slate-400">Approved Leave Total</span>
               <span className="text-amber-400 font-bold">
                 {leaveRequests.filter((l) => l.status === 'approved').reduce((acc, c) => acc + c.total_days, 0)} Days
               </span>
             </div>
-            <div className="flex justify-between p-2 rounded bg-[#0b0e14] border border-[#1b202c]">
+            <div className="flex justify-between p-2 rounded bg-surface border border-line-strong">
               <span className="text-slate-400">Active Workspaces</span>
               <span className="text-purple-400 font-bold">{projects.length} Active</span>
             </div>

@@ -2,81 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ======================================================================
+   WorkNex design tokens (v2.1)
+   Surfaces are RGB channels so Tailwind opacity modifiers work:
+   bg-surface/80, border-line-strong/50, ...
+   ====================================================================== */
 @layer base {
   :root {
-    --background: 224 25% 6%;
-    --foreground: 210 20% 98%;
-    --card: 224 22% 8%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 22% 8%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 217 90% 55%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 224 16% 14%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 224 16% 12%;
-    --muted-foreground: 215 15% 60%;
-    --accent: 224 16% 14%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 224 15% 15%;
-    --input: 224 15% 15%;
-    --ring: 217 90% 55%;
-    --radius: 0px;
-    --color-app:       #0b0d13;
-    --color-panel:     #0f1219;
-    --color-surface:   #0e1118;
-    --color-card:      #11141c;
-    --color-titlebar:  #0c0e15;
-    --color-border:    #1b202c;
-    --color-border-2:  #1e2430;
-    --color-border-3:  #232a38;
-    --accent-h: 217;
-    --accent-s: 90%;
-    --accent-l: 55%;
+    /* Surfaces: deep navy tinted towards the brand indigo */
+    --c-app: 9 11 20;           /* page background            */
+    --c-surface: 15 18 32;      /* cards, panels              */
+    --c-elevated: 22 26 44;     /* inputs, hover, raised rows */
+    --c-line: 27 32 52;         /* hairline dividers          */
+    --c-line-strong: 36 42 66;  /* standard borders           */
+
+    /* Brand accent (indigo, between the logo's blue and violet) */
+    --accent-h: 243;
+    --accent-s: 82%;
+    --accent-l: 63%;
+
+    /* shadcn-style tokens */
+    --background: 230 38% 6%;
+    --foreground: 220 30% 96%;
+    --card: 230 36% 9%;
+    --card-foreground: 220 30% 96%;
+    --popover: 230 34% 11%;
+    --popover-foreground: 220 30% 96%;
+    --primary: var(--accent-h) var(--accent-s) var(--accent-l);
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 30% 14%;
+    --secondary-foreground: 220 30% 96%;
+    --muted: 230 30% 13%;
+    --muted-foreground: 222 16% 64%;
+    --accent: 230 30% 15%;
+    --accent-foreground: 220 30% 96%;
+    --destructive: 350 80% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 229 29% 20%;
+    --input: 229 29% 20%;
+    --ring: var(--accent-h) var(--accent-s) var(--accent-l);
+    --radius: 10px;
+
+    /* Legacy names used by older utility classes */
+    --color-app: rgb(var(--c-app));
+    --color-panel: rgb(var(--c-surface));
+    --color-surface: rgb(var(--c-surface));
+    --color-card: rgb(var(--c-surface));
+    --color-titlebar: rgb(var(--c-app));
+    --color-border: rgb(var(--c-line));
+    --color-border-2: rgb(var(--c-line-strong));
+    --color-border-3: rgb(var(--c-line-strong));
   }
 }
 
 @layer base {
-  * { @apply border-border; }
+  * { @apply border-line-strong; }
+  html { color-scheme: dark; }
   body {
-    background-color: var(--color-app);
-    @apply text-slate-100 font-sans antialiased overflow-hidden select-none;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+    background-color: rgb(var(--c-app));
+    @apply text-slate-200 font-sans antialiased overflow-hidden select-none;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01", "tnum";
     font-variant-numeric: tabular-nums;
+    text-rendering: optimizeLegibility;
   }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  kbd { @apply font-code; }
+  :focus-visible { outline: 2px solid hsl(var(--accent-h) var(--accent-s) 65% / 0.8); outline-offset: 2px; }
+  ::selection { background: hsl(var(--accent-h) var(--accent-s) 60% / 0.35); }
 }
 
-/* THEME PRESETS */
+/* THEME PRESETS (Settings > Appearance) */
 [data-theme="obsidian"] {
-  --color-app: #0b0d13; --color-panel: #0f1219; --color-surface: #0e1118;
-  --color-card: #11141c; --color-titlebar: #0c0e15;
-  --color-border: #1b202c; --color-border-2: #1e2430; --color-border-3: #232a38;
+  --c-app: 9 11 20; --c-surface: 15 18 32; --c-elevated: 22 26 44; --c-line: 27 32 52; --c-line-strong: 36 42 66;
 }
 [data-theme="midnight"] {
-  --color-app: #060913; --color-panel: #080d1a; --color-surface: #0a0e1c;
-  --color-card: #0c1220; --color-titlebar: #050811;
-  --color-border: #152238; --color-border-2: #1a2d4a; --color-border-3: #1f3557;
+  --c-app: 5 9 20; --c-surface: 9 15 32; --c-elevated: 14 23 46; --c-line: 20 33 60; --c-line-strong: 28 45 78;
 }
 [data-theme="matrix"] {
-  --color-app: #040705; --color-panel: #070e0a; --color-surface: #060c08;
-  --color-card: #08100b; --color-titlebar: #030604;
-  --color-border: #122419; --color-border-2: #183021; --color-border-3: #1e3d29;
+  --c-app: 6 11 9; --c-surface: 10 18 14; --c-elevated: 15 27 21; --c-line: 22 40 30; --c-line-strong: 30 54 41;
 }
 [data-theme="amethyst"] {
-  --color-app: #0a0612; --color-panel: #0e0a18; --color-surface: #100a1c;
-  --color-card: #120c20; --color-titlebar: #090510;
-  --color-border: #241638; --color-border-2: #2d1c47; --color-border-3: #382256;
+  --c-app: 12 8 20; --c-surface: 19 13 32; --c-elevated: 28 19 46; --c-line: 40 27 62; --c-line-strong: 53 36 80;
 }
 
 /* ACCENT PALETTES */
-[data-accent="blue"]    { --primary: 217 90% 55%; --ring: 217 90% 55%; --accent-h: 217; --accent-s: 90%; --accent-l: 55%; }
-[data-accent="emerald"] { --primary: 158 80% 40%; --ring: 158 80% 40%; --accent-h: 158; --accent-s: 80%; --accent-l: 40%; }
-[data-accent="violet"]  { --primary: 262 83% 58%; --ring: 262 83% 58%; --accent-h: 262; --accent-s: 83%; --accent-l: 58%; }
-[data-accent="amber"]   { --primary:  38 92% 50%; --ring:  38 92% 50%; --accent-h:  38; --accent-s: 92%; --accent-l: 50%; }
-[data-accent="rose"]    { --primary: 346 84% 53%; --ring: 346 84% 53%; --accent-h: 346; --accent-s: 84%; --accent-l: 53%; }
-[data-accent="cyan"]    { --primary: 188 86% 45%; --ring: 188 86% 45%; --accent-h: 188; --accent-s: 86%; --accent-l: 45%; }
+[data-accent="indigo"]  { --accent-h: 243; --accent-s: 82%; --accent-l: 63%; }
+[data-accent="blue"]    { --accent-h: 217; --accent-s: 90%; --accent-l: 56%; }
+[data-accent="emerald"] { --accent-h: 158; --accent-s: 72%; --accent-l: 42%; }
+[data-accent="violet"]  { --accent-h: 262; --accent-s: 83%; --accent-l: 62%; }
+[data-accent="amber"]   { --accent-h:  38; --accent-s: 92%; --accent-l: 50%; }
+[data-accent="rose"]    { --accent-h: 346; --accent-s: 84%; --accent-l: 58%; }
+[data-accent="cyan"]    { --accent-h: 188; --accent-s: 86%; --accent-l: 45%; }
+
+/* REUSABLE COMPONENT CLASSES */
+@layer components {
+  .wnx-card {
+    @apply rounded-xl border border-line-strong/70 bg-surface shadow-card;
+  }
+  .wnx-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400;
+  }
+  .wnx-gradient-text {
+    background-image: linear-gradient(100deg, #8ab4ff 0%, hsl(var(--accent-h) 90% 72%) 45%, #c4a5ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .wnx-brand-gradient {
+    background-image: linear-gradient(135deg, #0a6cff 0%, hsl(var(--accent-h) var(--accent-s) 58%) 50%, #7b3cf0 100%);
+  }
+  .wnx-mesh {
+    background:
+      radial-gradient(60% 50% at 15% 10%, hsl(var(--accent-h) 90% 60% / 0.22) 0%, transparent 60%),
+      radial-gradient(50% 40% at 85% 0%, rgb(123 60 240 / 0.18) 0%, transparent 60%),
+      radial-gradient(60% 60% at 50% 100%, rgb(10 108 255 / 0.12) 0%, transparent 60%);
+  }
+}
 
 /* UTILITY CLASSES */
 .theme-app-bg      { background-color: var(--color-app) !important; }
@@ -120,22 +159,22 @@
 .animate-text-shimmer { background-size: 200% auto; animation: textShimmer 4s ease-in-out infinite; }
 
 /* SCROLLBAR */
-::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.15); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.16); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.35); }
 
 /* DESKTOP APP SURFACE TOKENS */
 .desktop-titlebar { -webkit-app-region: drag; }
 .desktop-no-drag  { -webkit-app-region: no-drag; }
-.desktop-panel    { background: var(--color-panel); border: 1px solid var(--color-border-2); }
+.desktop-panel    { background: var(--color-panel); border: 1px solid var(--color-border-2); border-radius: 14px; }
 .desktop-surface  { background: var(--color-surface); border: 1px solid var(--color-border-3); }
 .desktop-surface-hover:hover { background: color-mix(in srgb, var(--color-surface) 85%, white 15%); border-color: var(--color-border-3); }
-.desktop-card     { background: var(--color-card); border: 1px solid var(--color-border); }
+.desktop-card     { background: var(--color-card); border: 1px solid var(--color-border-2); border-radius: 14px; box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -14px rgb(0 0 0 / 0.5); }
 .desktop-table-header { background: var(--color-app); border-bottom: 1px solid var(--color-border-2); }
 .desktop-table-row { border-bottom: 1px solid var(--color-border); }
-.desktop-table-row:hover { background: rgba(30,41,59,0.35); }
-.num-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.desktop-table-row:hover { background: rgb(var(--c-elevated) / 0.6); }
+.num-mono { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
 /* DATE & TIME PICKER INDICATORS: PURE WHITE & COMPLETE RIGHT SIDE */
 input[type="date"],

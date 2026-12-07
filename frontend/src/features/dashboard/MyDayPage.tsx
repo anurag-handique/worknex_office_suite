@@ -34,6 +34,7 @@ import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
 import { formatTime, formatDate, formatWorkingDuration, getPriorityColor, getStatusColor, toDateKey } from '@/lib/utils';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Progress } from '@/components/ui/Progress';
@@ -127,55 +128,56 @@ export function MyDayPage() {
     toast.success('Blocker converted to assigned task');
   };
 
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
   return (
-    <div className="space-y-4">
-      {/* 1. Header Toolbar Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+    <div className="space-y-5">
+      {/* 1. Greeting header */}
+      <div data-tour="greeting" className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold text-white tracking-tight">
-              My Day Cockpit
-            </h1>
-            <span className="font-mono text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-1.5 py-0.2 rounded">
-              {formatDate(new Date(), 'EEEE, dd MMM yyyy')}
-            </span>
-          </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Active daily workspace for {currentUser.full_name} ({currentUser.role.replace('_', ' ')})
+          <p className="text-[13px] font-medium text-slate-400">{formatDate(new Date(), 'EEEE, d MMMM yyyy')}</p>
+          <h1 className="mt-1 text-[28px] font-extrabold leading-tight text-white">
+            {greeting}, <span className="wnx-gradient-text">{currentUser.full_name.split(' ')[0]}</span>
+          </h1>
+          <p className="mt-1 text-sm text-slate-400">
+            {isClockedIn
+              ? "You're on shift. Here's everything for today."
+              : 'Punch in when you start, and everything for today is right here.'}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <Button
-            size="sm"
             variant="outline"
             onClick={() => setStandupModalOpen(true)}
-            className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] gap-1.5"
+            className="h-9 gap-2 rounded-xl border-line-strong bg-surface px-3.5 text-[13px] hover:bg-elevated"
           >
-            <MessageSquareShare className="h-3.5 w-3.5 text-blue-400" />
-            <span>{myStandupResponse ? 'Edit Standup' : 'Submit Standup'}</span>
+            <MessageSquareShare className="h-4 w-4 text-blue-300" />
+            <span>{myStandupResponse ? 'Edit standup' : 'Post standup'}</span>
           </Button>
 
           <Button
-            size="sm"
             onClick={() => setTaskModalOpen(true)}
-            className="h-7 text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium gap-1"
+            className="h-9 gap-1.5 rounded-xl bg-blue-600 px-4 text-[13px] font-semibold text-white shadow-glow hover:bg-blue-500"
           >
-            <Plus className="h-3.5 w-3.5" />
-            <span>New Task</span>
+            <Plus className="h-4 w-4" />
+            <span>New task</span>
           </Button>
         </div>
       </div>
 
+      <GettingStartedChecklist />
+
       {/* 2. Top Metric Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {/* Card 1: Attendance */}
-        <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <div className="desktop-panel rounded-xl p-4 flex flex-col justify-between space-y-1">
+          <div className="flex items-center justify-between text-[12px] text-slate-400 font-mono">
             <span>ATTENDANCE</span>
             <div className="flex items-center gap-1">
               {todayAttendance && todayAttendance.overtime_hours && todayAttendance.overtime_hours > 0 ? (
-                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
                   +{todayAttendance.overtime_hours}h OT
                 </span>
               ) : null}
@@ -193,14 +195,14 @@ export function MyDayPage() {
                 isOnBreak ? (
                   <button
                     onClick={handleEndBreak}
-                    className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-amber-500/40 bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black transition-all animate-pulse"
+                    className="text-[11px] font-mono font-bold px-2 py-0.5 rounded border border-amber-500/40 bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black transition-all animate-pulse"
                   >
                     Resume
                   </button>
                 ) : (
                   <button
                     onClick={handleStartBreak}
-                    className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border border-amber-500/30 bg-amber-500/10 text-amber-300/90 hover:bg-amber-500/20 transition-all"
+                    className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded border border-amber-500/30 bg-amber-500/10 text-amber-300/90 hover:bg-amber-500/20 transition-all"
                   >
                     Break
                   </button>
@@ -211,7 +213,7 @@ export function MyDayPage() {
                 <button
                   disabled
                   title="Shift completed for today."
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-slate-700 bg-slate-800/80 text-slate-400 cursor-not-allowed flex items-center gap-1"
+                  className="text-[11px] font-mono font-bold px-2 py-0.5 rounded border border-slate-700 bg-slate-800/80 text-slate-400 cursor-not-allowed flex items-center gap-1"
                 >
                   <CheckCircle2 className="h-2.5 w-2.5 text-emerald-400" />
                   <span>Done</span>
@@ -219,7 +221,7 @@ export function MyDayPage() {
               ) : (
                 <button
                   onClick={handlePunchToggle}
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border transition-colors ${
+                  className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded border transition-colors ${
                     isClockedIn
                       ? 'bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white border-rose-600/30'
                       : 'bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white border-emerald-600/30'
@@ -230,15 +232,15 @@ export function MyDayPage() {
               )}
             </div>
           </div>
-          <div className="text-[10px] text-slate-400 flex justify-between pt-1 border-t border-[#1a1f2b] font-mono">
+          <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-line-strong font-mono">
             <span>Shift: {attendancePolicy.office_start_time} - {attendancePolicy.office_end_time}</span>
             <span>{todayAttendance?.break_minutes ? `${todayAttendance.break_minutes}m break` : `In: ${todayAttendance?.clock_in ? formatTime(todayAttendance.clock_in) : '--:--'}`}</span>
           </div>
         </div>
 
         {/* Card 2: Tasks */}
-        <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <div className="desktop-panel rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[12px] text-slate-400 font-mono">
             <span>MY WORKLOAD</span>
             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
           </div>
@@ -250,14 +252,14 @@ export function MyDayPage() {
               {myPendingTasks.length} pending
             </span>
           </div>
-          <div className="space-y-1 pt-1 border-t border-[#1a1f2b]">
+          <div className="space-y-1 pt-1 border-t border-line-strong">
             <Progress value={taskProgressPercent} indicatorColor="bg-emerald-500" className="h-1.5" />
           </div>
         </div>
 
         {/* Card 3: Meetings */}
-        <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <div className="desktop-panel rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[12px] text-slate-400 font-mono">
             <span>SYNCS TODAY</span>
             <Video className="h-3.5 w-3.5 text-purple-400" />
           </div>
@@ -265,18 +267,18 @@ export function MyDayPage() {
             <span className="text-2xl font-bold font-mono text-white">
               {todayMeetings.length}
             </span>
-            <span className="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.2 rounded border border-purple-500/20">
+            <span className="text-[11px] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.2 rounded border border-purple-500/20">
               {todayMeetings.length > 0 ? 'SCHEDULED' : 'CLEAR'}
             </span>
           </div>
-          <div className="text-[10px] text-slate-400 truncate pt-1 border-t border-[#1a1f2b]">
+          <div className="text-[11px] text-slate-400 truncate pt-1 border-t border-line-strong">
             {todayMeetings[0] ? `${todayMeetings[0].title} (${formatTime(todayMeetings[0].start_time)})` : 'No syncs today'}
           </div>
         </div>
 
         {/* Card 4: Leave Quota */}
-        <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <div className="desktop-panel rounded-xl p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[12px] text-slate-400 font-mono">
             <span>LEAVE BALANCE</span>
             <Calendar className="h-3.5 w-3.5 text-amber-400" />
           </div>
@@ -284,12 +286,12 @@ export function MyDayPage() {
             <span className="text-2xl font-bold font-mono text-white">12 Days</span>
             <button
               onClick={() => setLeaveModalOpen(true)}
-              className="text-[10px] font-mono text-amber-400 hover:underline"
+              className="text-[11px] font-mono text-amber-400 hover:underline"
             >
               + Apply
             </button>
           </div>
-          <div className="text-[10px] text-slate-400 flex justify-between pt-1 border-t border-[#1a1f2b]">
+          <div className="text-[11px] text-slate-400 flex justify-between pt-1 border-t border-line-strong">
             <span>{holidays[0] ? `Next: ${holidays[0].name} (${formatDate(holidays[0].holiday_date, 'MMM dd')})` : 'Official 2026 Calendar'}</span>
             <span className="text-emerald-400 font-mono font-medium">{holidays.length > 0 ? 'Holiday' : 'Standard'}</span>
           </div>
@@ -303,12 +305,12 @@ export function MyDayPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Task Queue */}
         <div className="lg:col-span-7 desktop-panel rounded-lg flex flex-col overflow-hidden">
-          <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#1b202c] bg-[#0c0e15]">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-line-strong bg-surface">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
                 Assigned Work Queue
               </span>
-              <span className="text-[10px] font-mono bg-[#1b202c] px-1.5 py-0.2 rounded text-slate-300">
+              <span className="text-[11px] font-mono bg-line px-1.5 py-0.2 rounded text-slate-300">
                 {myTasks.length}
               </span>
             </div>
@@ -317,14 +319,14 @@ export function MyDayPage() {
               variant="outline"
               size="sm"
               onClick={() => setTaskModalOpen(true)}
-              className="h-6 text-[11px] px-2 border-[#262c3b] bg-[#12151e]"
+              className="h-6 text-[12px] px-2 border-line-strong bg-elevated"
             >
               <Plus className="h-3 w-3 mr-1" />
               Create Task
             </Button>
           </div>
 
-          <div className="divide-y divide-[#171b26] p-2 space-y-1">
+          <div className="divide-y divide-line p-2 space-y-1">
             {myTasks.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-400">
                 No active tasks assigned.
@@ -338,7 +340,7 @@ export function MyDayPage() {
                 return (
                   <div
                     key={task.id}
-                    className={`flex items-center gap-3 p-2 rounded hover:bg-[#141822] transition-colors ${
+                    className={`flex items-center gap-3 p-2 rounded hover:bg-elevated transition-colors ${
                       isDone ? 'opacity-50' : ''
                     }`}
                   >
@@ -347,7 +349,7 @@ export function MyDayPage() {
                       className={`h-4 w-4 shrink-0 rounded border flex items-center justify-center transition-colors ${
                         isDone
                           ? 'border-emerald-500 bg-emerald-600 text-slate-950'
-                          : 'border-[#2d3648] hover:border-blue-500'
+                          : 'border-line-strong hover:border-blue-500'
                       }`}
                     >
                       {isDone && <Check className="h-3 w-3 stroke-[3]" />}
@@ -358,11 +360,11 @@ export function MyDayPage() {
                         <span className={`text-xs font-medium truncate ${isDone ? 'line-through text-slate-400' : 'text-slate-200'}`}>
                           {task.title}
                         </span>
-                        <span className={`text-[9px] font-mono px-1 py-0.2 rounded border uppercase ${prio.bg}`}>
+                        <span className={`text-[10px] font-mono px-1 py-0.2 rounded border uppercase ${prio.bg}`}>
                           {task.priority}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono mt-0.5">
+                      <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono mt-0.5">
                         <span>Due {formatDate(task.due_date, 'dd MMM')}</span>
                         <span>•</span>
                         <span>{task.estimated_hours}h est</span>
@@ -372,7 +374,7 @@ export function MyDayPage() {
                     <select
                       value={task.status}
                       onChange={(e) => updateTaskStatus(task.id, e.target.value as any)}
-                      className={`h-6 text-[10px] rounded border bg-[#0e1118] px-1.5 font-mono ${stat.text} ${stat.border}`}
+                      className={`h-6 text-[11px] rounded border bg-surface px-1.5 font-mono ${stat.text} ${stat.border}`}
                     >
                       <option value="todo">TODO</option>
                       <option value="in_progress">IN PROGRESS</option>
@@ -390,7 +392,7 @@ export function MyDayPage() {
         <div className="lg:col-span-5 space-y-4">
           {/* Standup Checkpoint */}
           <div className="desktop-panel rounded-lg overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-[#1b202c] bg-[#0c0e15]">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-line-strong bg-surface">
               <div className="flex items-center gap-1.5">
                 <MessageSquareShare className="h-3.5 w-3.5 text-blue-400" />
                 <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
@@ -399,7 +401,7 @@ export function MyDayPage() {
               </div>
               <button
                 onClick={() => setStandupModalOpen(true)}
-                className="text-[10px] font-mono text-blue-400 hover:underline"
+                className="text-[11px] font-mono text-blue-400 hover:underline"
               >
                 {myStandupResponse ? 'Edit' : 'Submit'}
               </button>
@@ -409,23 +411,23 @@ export function MyDayPage() {
               {myStandupResponse ? (
                 <div className="space-y-2">
                   <div>
-                    <span className="text-[10px] uppercase font-mono text-slate-400 block mb-0.5">
+                    <span className="text-[11px] uppercase font-mono text-slate-400 block mb-0.5">
                       Yesterday:
                     </span>
-                    <p className="bg-[#0b0e14] p-2 rounded border border-[#1b202c] text-slate-300 text-[11px]">
+                    <p className="bg-surface p-2 rounded border border-line-strong text-slate-300 text-[12px]">
                       {myStandupResponse.yesterday_work}
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-mono text-slate-400 block mb-0.5">
+                    <span className="text-[11px] uppercase font-mono text-slate-400 block mb-0.5">
                       Today's Focus:
                     </span>
-                    <p className="bg-[#0b0e14] p-2 rounded border border-[#1b202c] text-slate-300 text-[11px]">
+                    <p className="bg-surface p-2 rounded border border-line-strong text-slate-300 text-[12px]">
                       {myStandupResponse.today_plan}
                     </p>
                   </div>
                   {myStandupResponse.blockers && myStandupResponse.blockers !== 'None' && (
-                    <div className="bg-rose-500/10 border border-rose-500/20 p-2 rounded text-rose-300 text-[11px]">
+                    <div className="bg-rose-500/10 border border-rose-500/20 p-2 rounded text-rose-300 text-[12px]">
                       <span className="font-bold block mb-0.5">Blocker:</span>
                       {myStandupResponse.blockers}
                     </div>
@@ -448,7 +450,7 @@ export function MyDayPage() {
 
           {/* Today's Meetings */}
           <div className="desktop-panel rounded-lg overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-[#1b202c] bg-[#0c0e15]">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-line-strong bg-surface">
               <div className="flex items-center gap-1.5">
                 <Video className="h-3.5 w-3.5 text-purple-400" />
                 <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
@@ -457,7 +459,7 @@ export function MyDayPage() {
               </div>
               <button
                 onClick={() => setMeetingModalOpen(true)}
-                className="text-[10px] font-mono text-blue-400 hover:underline"
+                className="text-[11px] font-mono text-blue-400 hover:underline"
               >
                 + Schedule
               </button>
@@ -478,27 +480,27 @@ export function MyDayPage() {
                   const isPending = isInvited && !isHost && myPart?.status === 'invited';
 
                   return (
-                    <div key={m.id} className="p-2.5 rounded bg-[#0b0e14] border border-[#1b202c] space-y-1.5">
+                    <div key={m.id} className="p-2.5 rounded bg-surface border border-line-strong space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-slate-200 text-xs truncate max-w-[170px]" title={m.title}>
                           {m.title}
                         </span>
-                        <span className="font-mono text-[10px] text-blue-400 shrink-0">
+                        <span className="font-mono text-[11px] text-blue-400 shrink-0">
                           {formatTime(m.start_time)}
                         </span>
                       </div>
 
                       {/* Conditional Link / RSVP Actions */}
                       {!isInvited ? (
-                        <div className="flex items-center justify-between pt-1 border-t border-[#161a24] text-[10px] text-slate-500 font-mono">
+                        <div className="flex items-center justify-between pt-1 border-t border-line text-[11px] text-slate-500 font-mono">
                           <span>Not in attendee roster</span>
                           <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
                             Not Invited
                           </span>
                         </div>
                       ) : isPending ? (
-                        <div className="flex items-center justify-between pt-1 border-t border-[#161a24]">
-                          <span className="text-[10px] text-amber-400 font-mono">
+                        <div className="flex items-center justify-between pt-1 border-t border-line">
+                          <span className="text-[11px] text-amber-400 font-mono">
                             Invited (RSVP required)
                           </span>
                           <div className="flex items-center gap-1.5">
@@ -507,7 +509,7 @@ export function MyDayPage() {
                                 respondToMeeting(m.id, currentUser.id, 'accepted');
                                 toast.success('Invitation accepted! Link to join call is now unlocked.');
                               }}
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-600/30 transition-colors"
+                              className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-600/30 transition-colors"
                             >
                               Accept
                             </button>
@@ -516,15 +518,15 @@ export function MyDayPage() {
                                 respondToMeeting(m.id, currentUser.id, 'declined');
                                 toast.info('Meeting invitation declined');
                               }}
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white border border-rose-600/30 transition-colors"
+                              className="px-2 py-0.5 rounded text-[11px] font-mono bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white border border-rose-600/30 transition-colors"
                             >
                               Decline
                             </button>
                           </div>
                         </div>
                       ) : isDeclined ? (
-                        <div className="flex items-center justify-between pt-1 border-t border-[#161a24]">
-                          <span className="text-[10px] text-rose-400 font-mono">
+                        <div className="flex items-center justify-between pt-1 border-t border-line">
+                          <span className="text-[11px] text-rose-400 font-mono">
                             Declined
                           </span>
                           <button
@@ -532,15 +534,15 @@ export function MyDayPage() {
                               respondToMeeting(m.id, currentUser.id, 'accepted');
                               toast.success('Invitation accepted! Link to join call is now unlocked.');
                             }}
-                            className="text-[10px] font-mono text-slate-400 hover:text-emerald-400 underline"
+                            className="text-[11px] font-mono text-slate-400 hover:text-emerald-400 underline"
                           >
                             Change to Accept
                           </button>
                         </div>
                       ) : (
                         /* isAccepted (Host or accepted invitee) */
-                        <div className="flex items-center justify-between pt-1 border-t border-[#161a24]">
-                          <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                        <div className="flex items-center justify-between pt-1 border-t border-line">
+                          <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
                             <Check className="h-2.5 w-2.5" />
                             {isHost ? 'Host' : 'Accepted'}
                           </span>
@@ -549,13 +551,13 @@ export function MyDayPage() {
                               href={m.meeting_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-blue-400 hover:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30 hover:bg-blue-500/20 transition-colors"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-blue-400 hover:text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/30 hover:bg-blue-500/20 transition-colors"
                             >
                               <span>Join Call</span>
                               <ExternalLink className="h-2.5 w-2.5" />
                             </a>
                           ) : (
-                            <span className="text-[10px] text-slate-500 font-mono">No URL</span>
+                            <span className="text-[11px] text-slate-500 font-mono">No URL</span>
                           )}
                         </div>
                       )}
@@ -570,8 +572,8 @@ export function MyDayPage() {
 
       {/* 4. Manager Command Overview (When Role is Manager/Admin) */}
       {isManagerOrAdmin && (
-        <div className="desktop-panel rounded-lg p-3 space-y-3 mt-4">
-          <div className="flex items-center gap-2 border-b border-[#1b202c] pb-2">
+        <div className="desktop-panel rounded-xl p-4 space-y-3 mt-4">
+          <div className="flex items-center gap-2 border-b border-line-strong pb-2">
             <ShieldCheck className="h-4 w-4 text-blue-400" />
             <span className="text-xs font-bold uppercase font-mono tracking-wider text-slate-200">
               Squad Management Overview
@@ -580,8 +582,8 @@ export function MyDayPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* Squad Attendance Matrix */}
-            <div className="p-2.5 rounded bg-[#0c0e15] border border-[#1b202c] space-y-2">
-              <span className="text-[10px] uppercase font-mono text-slate-400 block">
+            <div className="p-2.5 rounded bg-surface border border-line-strong space-y-2">
+              <span className="text-[11px] uppercase font-mono text-slate-400 block">
                 Live Squad Attendance
               </span>
               <div className="space-y-1">
@@ -591,13 +593,13 @@ export function MyDayPage() {
                   const isWorking = Boolean(att && !att.clock_out);
 
                   return (
-                    <div key={p.id} className="flex items-center justify-between text-[11px] py-0.5">
+                    <div key={p.id} className="flex items-center justify-between text-[12px] py-0.5">
                       <div className="flex items-center gap-1.5">
                         <UserAvatar name={p.full_name} avatarUrl={p.avatar_url} size="sm" className="h-4 w-4 text-[8px]" />
                         <span className="text-slate-200">{p.full_name}</span>
                       </div>
                       <span
-                        className={`text-[9px] font-mono px-1 py-0.2 rounded border ${
+                        className={`text-[10px] font-mono px-1 py-0.2 rounded border ${
                           isWorking
                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                             : isPresent
@@ -614,8 +616,8 @@ export function MyDayPage() {
             </div>
 
             {/* Pending Approvals */}
-            <div className="p-2.5 rounded bg-[#0c0e15] border border-[#1b202c] space-y-2">
-              <span className="text-[10px] uppercase font-mono text-slate-400 block">
+            <div className="p-2.5 rounded bg-surface border border-line-strong space-y-2">
+              <span className="text-[11px] uppercase font-mono text-slate-400 block">
                 Leave Approvals ({pendingLeaves.length})
               </span>
               {pendingLeaves.length === 0 ? (
@@ -624,19 +626,19 @@ export function MyDayPage() {
                 pendingLeaves.map((req) => {
                   const applicant = profiles.find((p) => p.id === req.employee_id);
                   return (
-                    <div key={req.id} className="p-2 rounded bg-[#11141c] border border-[#1b202c] text-[11px] space-y-1">
+                    <div key={req.id} className="p-2 rounded bg-elevated border border-line-strong text-[12px] space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-slate-200">{applicant?.full_name}</span>
                         <span className="text-amber-400 font-mono">{req.total_days}d</span>
                       </div>
-                      <p className="text-slate-400 text-[10px]">{req.reason}</p>
+                      <p className="text-slate-400 text-[11px]">{req.reason}</p>
                       <div className="flex gap-1.5 pt-1">
                         <button
                           onClick={() => {
                             reviewLeaveRequest(req.id, 'rejected', currentUser.id, 'Rejected');
                             toast.error('Rejected');
                           }}
-                          className="text-[9px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2 py-0.5 rounded"
+                          className="text-[10px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2 py-0.5 rounded"
                         >
                           Reject
                         </button>
@@ -645,7 +647,7 @@ export function MyDayPage() {
                             reviewLeaveRequest(req.id, 'approved', currentUser.id, 'Approved');
                             toast.success('Approved');
                           }}
-                          className="text-[9px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2 py-0.5 rounded"
+                          className="text-[10px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2 py-0.5 rounded"
                         >
                           Approve
                         </button>
@@ -657,8 +659,8 @@ export function MyDayPage() {
             </div>
 
             {/* Active Blockers */}
-            <div className="p-2.5 rounded bg-[#0c0e15] border border-[#1b202c] space-y-2">
-              <span className="text-[10px] uppercase font-mono text-slate-400 block">
+            <div className="p-2.5 rounded bg-surface border border-line-strong space-y-2">
+              <span className="text-[11px] uppercase font-mono text-slate-400 block">
                 Active Blocker Triage
               </span>
               {standupResponses
@@ -666,15 +668,15 @@ export function MyDayPage() {
                 .map((r) => {
                   const emp = profiles.find((p) => p.id === r.employee_id);
                   return (
-                    <div key={r.id} className="p-2 rounded bg-rose-500/5 border border-rose-500/20 text-[11px] space-y-1.5">
+                    <div key={r.id} className="p-2 rounded bg-rose-500/5 border border-rose-500/20 text-[12px] space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-rose-300">{emp?.full_name}</span>
-                        <span className="text-[9px] font-mono text-rose-400">FLAGGED</span>
+                        <span className="text-[10px] font-mono text-rose-400">FLAGGED</span>
                       </div>
-                      <p className="text-slate-300 text-[10px]">{r.blockers}</p>
+                      <p className="text-slate-300 text-[11px]">{r.blockers}</p>
                       <button
                         onClick={() => handleConvertBlockerToTask(r.blockers || '', emp?.full_name || '')}
-                        className="text-[9px] w-full font-mono bg-[#161a24] hover:bg-[#1e2430] border border-[#262d3e] text-slate-200 py-1 rounded"
+                        className="text-[10px] w-full font-mono bg-elevated hover:bg-line border border-line-strong text-slate-200 py-1 rounded"
                       >
                         Convert to Action Task
                       </button>

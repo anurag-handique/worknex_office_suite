@@ -89,9 +89,9 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
     <div className={`space-y-4 ${className}`}>
       {/* 1. Executive Capacity Utilization Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-        <div className="desktop-panel rounded-xl p-3.5 border border-[#1e2638] bg-[#0d111a] flex items-center justify-between">
+        <div className="desktop-panel rounded-xl p-3.5 border border-line-strong bg-surface flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Average Team Load</span>
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Average Team Load</span>
             <div className="flex items-baseline gap-1.5 mt-1 font-mono">
               <span className="text-2xl font-extrabold text-white">{avgLoad}%</span>
               <span className="text-xs text-slate-400">capacity</span>
@@ -105,12 +105,12 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
         <div
           onClick={() => setFilterMode(filterMode === 'overloaded' ? 'all' : 'overloaded')}
           className={`desktop-panel rounded-xl p-3.5 border transition-all cursor-pointer ${
-            filterMode === 'overloaded' ? 'border-rose-500/50 bg-rose-950/20 shadow-md shadow-rose-500/10' : 'border-[#1e2638] bg-[#0d111a] hover:border-rose-500/30'
+            filterMode === 'overloaded' ? 'border-rose-500/50 bg-rose-950/20 shadow-md shadow-rose-500/10' : 'border-line-strong bg-surface hover:border-rose-500/30'
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono text-rose-400 uppercase tracking-wider block">Overloaded / At Risk</span>
+              <span className="text-[11px] font-mono text-rose-400 uppercase tracking-wider block">Overloaded / At Risk</span>
               <div className="flex items-baseline gap-1.5 mt-1 font-mono">
                 <span className="text-2xl font-extrabold text-rose-300">{totalOverloaded}</span>
                 <span className="text-xs text-rose-400/80">members</span>
@@ -125,12 +125,12 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
         <div
           onClick={() => setFilterMode(filterMode === 'balanced' ? 'all' : 'balanced')}
           className={`desktop-panel rounded-xl p-3.5 border transition-all cursor-pointer ${
-            filterMode === 'balanced' ? 'border-blue-500/50 bg-blue-950/20 shadow-md shadow-blue-500/10' : 'border-[#1e2638] bg-[#0d111a] hover:border-blue-500/30'
+            filterMode === 'balanced' ? 'border-blue-500/50 bg-blue-950/20 shadow-md shadow-blue-500/10' : 'border-line-strong bg-surface hover:border-blue-500/30'
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono text-blue-400 uppercase tracking-wider block">Balanced Pace</span>
+              <span className="text-[11px] font-mono text-blue-400 uppercase tracking-wider block">Balanced Pace</span>
               <div className="flex items-baseline gap-1.5 mt-1 font-mono">
                 <span className="text-2xl font-extrabold text-blue-300">{totalBalanced}</span>
                 <span className="text-xs text-blue-400/80">members</span>
@@ -145,12 +145,12 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
         <div
           onClick={() => setFilterMode(filterMode === 'available' ? 'all' : 'available')}
           className={`desktop-panel rounded-xl p-3.5 border transition-all cursor-pointer ${
-            filterMode === 'available' ? 'border-emerald-500/50 bg-emerald-950/20 shadow-md shadow-emerald-500/10' : 'border-[#1e2638] bg-[#0d111a] hover:border-emerald-500/30'
+            filterMode === 'available' ? 'border-emerald-500/50 bg-emerald-950/20 shadow-md shadow-emerald-500/10' : 'border-line-strong bg-surface hover:border-emerald-500/30'
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider block">Available Bandwidth</span>
+              <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block">Available Bandwidth</span>
               <div className="flex items-baseline gap-1.5 mt-1 font-mono">
                 <span className="text-2xl font-extrabold text-emerald-300">{totalAvailable}</span>
                 <span className="text-xs text-emerald-400/80">ready</span>
@@ -170,13 +170,13 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
           <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
             SPRINT CAPACITY & RESOURCE HEATMAP
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#182030] text-slate-300 border border-[#263147]">
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-line text-slate-300 border border-line-strong">
             {filteredMembers.length} Members
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 font-mono text-[11px]">
-          <span className="text-slate-500 text-[10px] mr-1 flex items-center gap-1">
+        <div className="flex items-center gap-1.5 font-mono text-[12px]">
+          <span className="text-slate-500 text-[11px] mr-1 flex items-center gap-1">
             <Filter className="h-3 w-3" /> Filter:
           </span>
           <button
@@ -184,7 +184,7 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
             className={`px-2.5 py-1 rounded-lg border transition-all ${
               filterMode === 'all'
                 ? 'bg-blue-600 text-white border-blue-500 font-bold'
-                : 'bg-[#121622] text-slate-400 border-[#222a3d] hover:text-white'
+                : 'bg-elevated text-slate-400 border-line-strong hover:text-white'
             }`}
           >
             All
@@ -194,7 +194,7 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
             className={`px-2.5 py-1 rounded-lg border transition-all ${
               filterMode === 'overloaded'
                 ? 'bg-rose-600 text-white border-rose-500 font-bold'
-                : 'bg-[#121622] text-rose-400 border-[#222a3d] hover:bg-rose-500/10'
+                : 'bg-elevated text-rose-400 border-line-strong hover:bg-rose-500/10'
             }`}
           >
             🔥 Overloaded
@@ -204,7 +204,7 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
             className={`px-2.5 py-1 rounded-lg border transition-all ${
               filterMode === 'balanced'
                 ? 'bg-blue-600 text-white border-blue-500 font-bold'
-                : 'bg-[#121622] text-blue-400 border-[#222a3d] hover:bg-blue-500/10'
+                : 'bg-elevated text-blue-400 border-line-strong hover:bg-blue-500/10'
             }`}
           >
             ⚡ Balanced
@@ -214,7 +214,7 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
             className={`px-2.5 py-1 rounded-lg border transition-all ${
               filterMode === 'available'
                 ? 'bg-emerald-600 text-white border-emerald-500 font-bold'
-                : 'bg-[#121622] text-emerald-400 border-[#222a3d] hover:bg-emerald-500/10'
+                : 'bg-elevated text-emerald-400 border-line-strong hover:bg-emerald-500/10'
             }`}
           >
             🟢 Available
@@ -237,24 +237,24 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
           return (
             <div
               key={member.id}
-              className="desktop-panel rounded-xl p-4 border border-[#1f2738] bg-[#0c1018]/90 hover:border-[#2f3b54] transition-all space-y-3"
+              className="desktop-panel rounded-xl p-4 border border-line-strong bg-surface/90 hover:border-[#2f3b54] transition-all space-y-3"
             >
               {/* Member Card Header */}
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <UserAvatar name={member.full_name || 'Member'} size="md" className="h-9 w-9 border border-[#2a3449]" />
+                  <UserAvatar name={member.full_name || 'Member'} size="md" className="h-9 w-9 border border-line-strong" />
                   <div>
                     <span className="text-xs font-bold text-white block truncate max-w-[150px]">
                       {member.full_name}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono block truncate max-w-[150px]">
+                    <span className="text-[11px] text-slate-400 font-mono block truncate max-w-[150px]">
                       {member.designation?.title || member.role.replace('_', ' ')} • {member.department?.name || 'General'}
                     </span>
                   </div>
                 </div>
 
                 <span
-                  className={`text-[9px] font-mono uppercase font-bold px-2 py-0.5 rounded-full border ${statusColor.bg} ${statusColor.text} ${statusColor.border}`}
+                  className={`text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded-full border ${statusColor.bg} ${statusColor.text} ${statusColor.border}`}
                 >
                   {capacityStatus === 'overloaded' ? '🔥 Overloaded' : capacityStatus === 'balanced' ? '⚡ Balanced' : '🟢 Available'}
                 </span>
@@ -262,15 +262,15 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
 
               {/* Workload Metric Bar */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-mono">
+                <div className="flex items-center justify-between text-[12px] font-mono">
                   <span className="text-slate-400">Assigned Load</span>
                   <div className="flex items-baseline gap-1">
                     <span className="font-bold text-white">{estimatedHours}h</span>
-                    <span className="text-[10px] text-slate-500">/ 40h</span>
+                    <span className="text-[11px] text-slate-500">/ 40h</span>
                     <span className={`font-bold ml-1 ${statusColor.text}`}>({loadPercentage}%)</span>
                   </div>
                 </div>
-                <div className="h-2 w-full bg-[#161a25] rounded-full overflow-hidden border border-[#222a3a]">
+                <div className="h-2 w-full bg-elevated rounded-full overflow-hidden border border-line-strong">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${statusColor.bar}`}
                     style={{ width: `${Math.min(100, loadPercentage)}%` }}
@@ -279,28 +279,28 @@ export function TeamCapacityHeatmap({ projectId, className = '' }: TeamCapacityH
               </div>
 
               {/* Task Breakdown Chips */}
-              <div className="grid grid-cols-4 gap-1.5 pt-1 font-mono text-[10px] text-center">
-                <div className="bg-[#121622] p-1.5 rounded-lg border border-[#1e2638]">
-                  <span className="text-slate-500 block text-[9px]">Active</span>
+              <div className="grid grid-cols-4 gap-1.5 pt-1 font-mono text-[11px] text-center">
+                <div className="bg-elevated p-1.5 rounded-lg border border-line-strong">
+                  <span className="text-slate-500 block text-[10px]">Active</span>
                   <span className="font-bold text-white">{activeCount}</span>
                 </div>
                 <div className="bg-blue-500/5 p-1.5 rounded-lg border border-blue-500/20 text-blue-300">
-                  <span className="text-blue-400/70 block text-[9px]">In Prog</span>
+                  <span className="text-blue-400/70 block text-[10px]">In Prog</span>
                   <span className="font-bold">{inProgressCount}</span>
                 </div>
                 <div className="bg-purple-500/5 p-1.5 rounded-lg border border-purple-500/20 text-purple-300">
-                  <span className="text-purple-400/70 block text-[9px]">Review</span>
+                  <span className="text-purple-400/70 block text-[10px]">Review</span>
                   <span className="font-bold">{reviewCount}</span>
                 </div>
                 <div className="bg-slate-800/40 p-1.5 rounded-lg border border-slate-700/60 text-slate-300">
-                  <span className="text-slate-500 block text-[9px]">To Do</span>
+                  <span className="text-slate-500 block text-[10px]">To Do</span>
                   <span className="font-bold">{todoCount}</span>
                 </div>
               </div>
 
               {/* Urgent Alert if present */}
               {urgentCount > 0 && (
-                <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-rose-500/10 border border-rose-500/20 text-[10px] font-mono text-rose-300">
+                <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-rose-500/10 border border-rose-500/20 text-[11px] font-mono text-rose-300">
                   <AlertTriangle className="h-3 w-3 text-rose-400 shrink-0" />
                   <span>{urgentCount} High/Urgent priority task{urgentCount > 1 ? 's' : ''} assigned</span>
                 </div>

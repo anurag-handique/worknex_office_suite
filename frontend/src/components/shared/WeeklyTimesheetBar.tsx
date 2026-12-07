@@ -86,9 +86,9 @@ export function WeeklyTimesheetBar({
   const remainingHours = Math.max(0, Math.round((targetWeeklyHours - roundedWeekHours) * 10) / 10);
 
   return (
-    <div className={`desktop-panel rounded-xl p-4 border border-[#202737] bg-[#0e121a]/80 backdrop-blur-md ${className}`}>
+    <div className={`desktop-panel rounded-xl p-4 border border-line-strong bg-surface/80 backdrop-blur-md ${className}`}>
       {/* Header Info */}
-      <div className="flex items-center justify-between border-b border-[#1c2332] pb-3 mb-3">
+      <div className="flex items-center justify-between border-b border-line-strong pb-3 mb-3">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
             <TrendingUp className="h-4 w-4" />
@@ -98,11 +98,11 @@ export function WeeklyTimesheetBar({
               <span className="text-xs font-bold text-white tracking-wide font-sans">
                 WEEKLY TIMESHEET TRACKER
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
                 Target: {targetWeeklyHours}h
               </span>
             </div>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[12px] text-slate-400">
               Monday – Sunday working pace and capacity utilization
             </span>
           </div>
@@ -113,7 +113,7 @@ export function WeeklyTimesheetBar({
             <span className="text-lg font-extrabold text-white">{roundedWeekHours}h</span>
             <span className="text-xs text-slate-400">/ {targetWeeklyHours}h</span>
           </div>
-          <span className="text-[10px] font-mono font-medium text-emerald-400">
+          <span className="text-[11px] font-mono font-medium text-emerald-400">
             {percentComplete}% of weekly quota
           </span>
         </div>
@@ -121,7 +121,7 @@ export function WeeklyTimesheetBar({
 
       {/* Target Progress Bar */}
       <div className="space-y-1.5 mb-4">
-        <div className="h-2 w-full bg-[#161a25] rounded-full overflow-hidden border border-[#232a39] p-0.5">
+        <div className="h-2 w-full bg-elevated rounded-full overflow-hidden border border-line-strong p-0.5">
           <div
             className={`h-full rounded-full transition-all duration-500 ${
               percentComplete >= 100
@@ -133,7 +133,7 @@ export function WeeklyTimesheetBar({
             style={{ width: `${percentComplete}%` }}
           />
         </div>
-        <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
           <span className="flex items-center gap-1">
             {remainingHours > 0 ? (
               <span>⚡ {remainingHours}h remaining to hit 40h target</span>
@@ -153,7 +153,7 @@ export function WeeklyTimesheetBar({
       </div>
 
       {/* 7-Day Visual Bars Grid */}
-      <div className="grid grid-cols-7 gap-2 pt-2 border-t border-[#181f2c]">
+      <div className="grid grid-cols-7 gap-2 pt-2 border-t border-line-strong">
         {weekDays.map((day) => {
           const heightPercent = Math.min(100, Math.round((day.hours / 10) * 100)); // 10h is 100% height max
           return (
@@ -162,19 +162,19 @@ export function WeeklyTimesheetBar({
               className={`flex flex-col items-center p-2 rounded-lg border transition-all ${
                 day.isToday
                   ? 'bg-blue-950/20 border-blue-500/40 shadow-[0_0_10px_rgba(59,130,246,0.15)]'
-                  : 'bg-[#12151e] border-[#1f2636]'
+                  : 'bg-elevated border-line-strong'
               }`}
             >
               {/* Day Label */}
-              <span className={`text-[11px] font-bold ${day.isToday ? 'text-blue-300' : 'text-slate-300'}`}>
+              <span className={`text-[12px] font-bold ${day.isToday ? 'text-blue-300' : 'text-slate-300'}`}>
                 {day.dayLabel}
               </span>
-              <span className="text-[9px] font-mono text-slate-500 mb-2">
+              <span className="text-[10px] font-mono text-slate-500 mb-2">
                 {day.dayNum}
               </span>
 
               {/* Bar Container */}
-              <div className="h-16 w-3 bg-[#171b26] rounded-full relative flex items-end justify-center overflow-hidden border border-[#242c3d]">
+              <div className="h-16 w-3 bg-elevated rounded-full relative flex items-end justify-center overflow-hidden border border-line-strong">
                 {/* 8h target indicator tick (80% from bottom) */}
                 <div className="absolute top-[20%] left-0 right-0 h-[1px] bg-slate-600/60 z-10" />
 
@@ -193,7 +193,7 @@ export function WeeklyTimesheetBar({
               </div>
 
               {/* Hours Logged */}
-              <span className={`mt-2 font-mono text-[11px] font-bold ${day.hours > 0 ? 'text-white' : 'text-slate-600'}`}>
+              <span className={`mt-2 font-mono text-[12px] font-bold ${day.hours > 0 ? 'text-white' : 'text-slate-600'}`}>
                 {day.hours > 0 ? `${day.hours}h` : '--'}
               </span>
 

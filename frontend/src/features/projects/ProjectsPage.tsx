@@ -503,7 +503,7 @@ export function ProjectsPage() {
           {config.icon}
         </div>
         {showLabel && (
-          <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${config.badgeText}`}>
+          <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${config.badgeText}`}>
             {config.label}
           </span>
         )}
@@ -514,7 +514,7 @@ export function ProjectsPage() {
   return (
     <div className="space-y-4">
       {/* Jira Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3.5">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-sm">
@@ -524,7 +524,7 @@ export function ProjectsPage() {
               <h1 className="text-base font-bold text-white tracking-tight font-mono flex items-center gap-2">
                 PROJECT WORKSPACES
                 {isSuperAdmin && (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-amber-500/10 text-amber-300 border border-amber-500/30 rounded-full">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-amber-500/10 text-amber-300 border border-amber-500/30 rounded-full">
                     Super Admin
                   </span>
                 )}
@@ -554,7 +554,7 @@ export function ProjectsPage() {
       </div>
 
       {/* Jira Filter Toolbar & View Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#0a0d14] p-2.5 rounded-xl border border-[#1b202c]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-app p-2.5 rounded-xl border border-line-strong">
         {/* Left: Search & Quick Filters */}
         <div className="flex flex-wrap items-center gap-2 flex-1">
           {/* Search Pill */}
@@ -565,7 +565,7 @@ export function ProjectsPage() {
               placeholder="Filter by key, project, client..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-8 bg-[#10141e] border border-[#1f2637] rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
+              className="w-full h-8 bg-elevated border border-line-strong rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
             />
           </div>
 
@@ -575,7 +575,7 @@ export function ProjectsPage() {
             className={`h-8 px-3 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 border ${
               myProjectsOnly
                 ? 'bg-blue-600/20 text-blue-300 border-blue-500/40 font-semibold'
-                : 'bg-[#10141e] text-slate-400 border-[#1f2637] hover:text-white'
+                : 'bg-elevated text-slate-400 border-line-strong hover:text-white'
             }`}
           >
             <span>My Projects</span>
@@ -586,7 +586,7 @@ export function ProjectsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 bg-[#10141e] border border-[#1f2637] rounded-full px-3 text-xs text-slate-300 focus:outline-none focus:border-blue-500 font-mono"
+            className="h-8 bg-elevated border border-line-strong rounded-full px-3 text-xs text-slate-300 focus:outline-none focus:border-blue-500 font-mono"
           >
             <option value="all">All Statuses ({projects.length})</option>
             <option value="active">Active ({activeProjectsCount})</option>
@@ -599,7 +599,7 @@ export function ProjectsPage() {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="h-8 bg-[#10141e] border border-[#1f2637] rounded-full px-3 text-xs text-slate-300 focus:outline-none focus:border-blue-500 font-mono"
+            className="h-8 bg-elevated border border-line-strong rounded-full px-3 text-xs text-slate-300 focus:outline-none focus:border-blue-500 font-mono"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -610,7 +610,7 @@ export function ProjectsPage() {
         </div>
 
         {/* Right: View Mode Toggle */}
-        <div className="flex items-center gap-1 bg-[#10141e] p-1 rounded-full border border-[#1f2637] self-start lg:self-auto">
+        <div className="flex items-center gap-1 bg-elevated p-1 rounded-full border border-line-strong self-start lg:self-auto">
           <button
             onClick={() => setViewMode('board')}
             title="Kanban Board View"
@@ -667,18 +667,18 @@ export function ProjectsPage() {
                 onDrop={(e) => handleProjectDrop(e, col.id)}
                 className={`rounded-xl border p-3 flex flex-col space-y-3 min-h-[420px] transition-all duration-200 ${
                   isOver
-                    ? 'bg-[#101726] border-blue-500/70 ring-2 ring-blue-500/30 shadow-lg'
-                    : 'bg-[#0a0d14] border-[#1b202c]'
+                    ? 'bg-elevated border-blue-500/70 ring-2 ring-blue-500/30 shadow-lg'
+                    : 'bg-app border-line-strong'
                 }`}
               >
                 {/* Column Header */}
-                <div className="flex items-center justify-between pb-2 border-b border-[#161b26]">
+                <div className="flex items-center justify-between pb-2 border-b border-line">
                   <div className="flex items-center gap-2">
                     <span className={`text-xs font-mono font-bold uppercase tracking-wider ${col.color}`}>
                       {col.label}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#121622] text-slate-300 border border-[#1f2637] font-semibold">
+                  <span className="text-[12px] font-mono px-2 py-0.5 rounded-full bg-elevated text-slate-300 border border-line-strong font-semibold">
                     {colProjects.length}
                   </span>
                 </div>
@@ -687,7 +687,7 @@ export function ProjectsPage() {
                 <div className="space-y-2.5 flex-1 overflow-y-auto max-h-[calc(100vh-280px)] pr-0.5">
                   {colProjects.length === 0 ? (
                     <div className={`py-12 text-center text-slate-500 text-xs font-mono border border-dashed rounded-lg transition-colors ${
-                      isOver ? 'border-blue-500/50 bg-blue-500/5 text-blue-300' : 'border-[#1a1f2c]'
+                      isOver ? 'border-blue-500/50 bg-blue-500/5 text-blue-300' : 'border-line-strong'
                     }`}>
                       {isOver ? 'Drop project here' : `No projects in ${col.label.toLowerCase()}`}
                     </div>
@@ -715,18 +715,18 @@ export function ProjectsPage() {
                           draggable
                           onDragStart={(e) => handleProjectDragStart(e, proj.id)}
                           onClick={() => setSelectedProject(proj)}
-                          className={`bg-[#0f131d] hover:bg-[#131824] rounded-xl p-3.5 border border-[#1e2536] hover:border-blue-500/50 transition-all cursor-grab active:cursor-grabbing shadow-sm group space-y-3 select-none ${
+                          className={`bg-elevated hover:bg-elevated rounded-xl p-3.5 border border-line-strong hover:border-blue-500/50 transition-all cursor-grab active:cursor-grabbing shadow-sm group space-y-3 select-none ${
                             isBeingDragged ? 'opacity-30 scale-95 ring-2 ring-blue-500/50' : ''
                           }`}
                         >
                           {/* Top: Key + Priority + Quick Edit */}
                           <div className="flex items-center justify-between gap-2">
-                            <span className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border ${keyColor}`}>
+                            <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-full border ${keyColor}`}>
                               {proj.code}
                             </span>
 
                             <div className="flex items-center gap-1.5">
-                              <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full border uppercase font-bold ${prio.bg}`}>
+                              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full border uppercase font-bold ${prio.bg}`}>
                                 {proj.priority}
                               </span>
 
@@ -749,12 +749,12 @@ export function ProjectsPage() {
                               {proj.name}
                             </h3>
                             {proj.description && (
-                              <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
+                              <p className="text-[12px] text-slate-400 mt-0.5 line-clamp-2 leading-relaxed">
                                 {proj.description}
                               </p>
                             )}
                             {proj.client_name && (
-                              <span className="text-[10px] font-mono text-slate-400 mt-1 block">
+                              <span className="text-[11px] font-mono text-slate-400 mt-1 block">
                                 Client: <strong className="text-slate-300">{proj.client_name}</strong>
                               </span>
                             )}
@@ -762,7 +762,7 @@ export function ProjectsPage() {
 
                           {/* Progress Bar & Issue + Subtask Counters */}
                           <div className="space-y-1.5 pt-1">
-                            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                            <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
                               <span>Issues ({doneTasks.length}/{projTasks.length})</span>
                               {totalSubtasks > 0 ? (
                                 <span className="text-blue-400 font-semibold">{doneSubtasks}/{totalSubtasks} subtasks</span>
@@ -770,11 +770,11 @@ export function ProjectsPage() {
                                 <span className="text-slate-200 font-bold">{completionPct}%</span>
                               )}
                             </div>
-                            <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1.5 rounded-full bg-[#161c28]" />
+                            <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1.5 rounded-full bg-line" />
                           </div>
 
                           {/* Footer: Manager circular avatar + Due date */}
-                          <div className="flex items-center justify-between pt-2 border-t border-[#181d2a] text-[10px] font-mono text-slate-400">
+                          <div className="flex items-center justify-between pt-2 border-t border-line text-[11px] font-mono text-slate-400">
                             <div className="flex items-center gap-1.5 min-w-0" title={`Lead: ${manager?.full_name || 'Unassigned'}`}>
                               <UserAvatar
                                 name={manager?.full_name || 'Lead'}
@@ -808,7 +808,7 @@ export function ProjectsPage() {
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {filteredProjects.length === 0 ? (
-            <div className="col-span-full py-16 text-center text-slate-500 font-mono text-xs bg-[#0a0d14] rounded-xl border border-[#1b202c]">
+            <div className="col-span-full py-16 text-center text-slate-500 font-mono text-xs bg-app rounded-xl border border-line-strong">
               No projects match your filter.
             </div>
           ) : (
@@ -825,7 +825,7 @@ export function ProjectsPage() {
                 <div
                   key={proj.id}
                   onClick={() => setSelectedProject(proj)}
-                  className="bg-[#0a0d14] hover:bg-[#0e121b] rounded-xl p-4 border border-[#1b202c] hover:border-blue-500/50 transition-all cursor-pointer group flex flex-col justify-between space-y-3.5"
+                  className="bg-app hover:bg-surface rounded-xl p-4 border border-line-strong hover:border-blue-500/50 transition-all cursor-pointer group flex flex-col justify-between space-y-3.5"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -833,10 +833,10 @@ export function ProjectsPage() {
                         {proj.code}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${prio.bg}`}>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${prio.bg}`}>
                           {proj.priority}
                         </span>
-                        <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${stat.text} ${stat.border}`}>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${stat.text} ${stat.border}`}>
                           {proj.status.replace('_', ' ')}
                         </span>
                         {isManagerOrAdmin && (
@@ -863,12 +863,12 @@ export function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="space-y-2.5 pt-2 border-t border-[#161b26]">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <div className="space-y-2.5 pt-2 border-t border-line">
+                    <div className="flex items-center justify-between text-[12px] font-mono text-slate-400">
                       <span>Sprint Completion</span>
                       <span className="text-white font-bold">{doneTasks.length}/{projTasks.length} ({completionPct}%)</span>
                     </div>
-                    <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1.5 rounded-full bg-[#161c28]" />
+                    <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1.5 rounded-full bg-line" />
 
                     <div className="flex items-center justify-between text-xs font-mono pt-1 text-slate-400">
                       <div className="flex items-center gap-2">
@@ -876,7 +876,7 @@ export function ProjectsPage() {
                           name={manager?.full_name || 'Lead'}
                           avatarUrl={manager?.avatar_url}
                           size="sm"
-                          className="h-5.5 w-5.5 text-[9px] rounded-full border border-blue-500/30"
+                          className="h-5.5 w-5.5 text-[10px] rounded-full border border-blue-500/30"
                         />
                         <span className="text-slate-300 font-medium">{manager?.full_name || 'Unassigned'}</span>
                       </div>
@@ -894,9 +894,9 @@ export function ProjectsPage() {
       {/* 3. JIRA SPREADSHEET / LIST VIEW */}
       {/* ========================================================================= */}
       {viewMode === 'list' && (
-        <div className="bg-[#0a0d14] rounded-xl border border-[#1b202c] overflow-hidden">
+        <div className="bg-app rounded-xl border border-line-strong overflow-hidden">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0e121a] border-b border-[#1b202c] font-mono text-[10px] uppercase text-slate-400">
+            <thead className="bg-surface border-b border-line-strong font-mono text-[11px] uppercase text-slate-400">
               <tr>
                 <th className="py-2.5 px-3">Key</th>
                 <th className="py-2.5 px-3">Project Name</th>
@@ -908,7 +908,7 @@ export function ProjectsPage() {
                 <th className="py-2.5 px-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#161b26]">
+            <tbody className="divide-y divide-line">
               {filteredProjects.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-slate-500 font-mono text-xs">
@@ -929,17 +929,17 @@ export function ProjectsPage() {
                     <tr
                       key={proj.id}
                       onClick={() => setSelectedProject(proj)}
-                      className="hover:bg-[#0e121b] cursor-pointer transition-colors text-slate-300"
+                      className="hover:bg-surface cursor-pointer transition-colors text-slate-300"
                     >
                       <td className="py-2.5 px-3">
-                        <span className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border ${keyColor}`}>
+                        <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-full border ${keyColor}`}>
                           {proj.code}
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
                         <span className="font-bold text-white block">{proj.name}</span>
                         {proj.client_name && (
-                          <span className="text-[10px] text-slate-400 font-mono">Client: {proj.client_name}</span>
+                          <span className="text-[11px] text-slate-400 font-mono">Client: {proj.client_name}</span>
                         )}
                       </td>
                       <td className="py-2.5 px-3">
@@ -954,22 +954,22 @@ export function ProjectsPage() {
                         </div>
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${stat.text} ${stat.border}`}>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${stat.text} ${stat.border}`}>
                           {proj.status.replace('_', ' ')}
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${prio.bg}`}>
+                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold ${prio.bg}`}>
                           {proj.priority}
                         </span>
                       </td>
                       <td className="py-2.5 px-3 min-w-[140px]">
-                        <div className="space-y-1 font-mono text-[10px]">
+                        <div className="space-y-1 font-mono text-[11px]">
                           <div className="flex justify-between text-slate-400">
                             <span>{doneTasks.length}/{projTasks.length}</span>
                             <span>{completionPct}%</span>
                           </div>
-                          <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1 rounded-full bg-[#161c28]" />
+                          <Progress value={completionPct} indicatorColor="bg-blue-500" className="h-1 rounded-full bg-line" />
                         </div>
                       </td>
                       <td className="py-2.5 px-3 font-mono text-slate-400">
@@ -983,7 +983,7 @@ export function ProjectsPage() {
                             e.stopPropagation();
                             setSelectedProject(proj);
                           }}
-                          className="h-6 text-[10px] font-mono border-[#1f2637] bg-[#10141e] text-blue-400 hover:text-white rounded-full"
+                          className="h-6 text-[11px] font-mono border-line-strong bg-elevated text-blue-400 hover:text-white rounded-full"
                         >
                           Open Board
                         </Button>
@@ -1002,18 +1002,18 @@ export function ProjectsPage() {
       {/* ========================================================================= */}
       {selectedProject && (
         <Dialog open={Boolean(selectedProject)} onOpenChange={() => setSelectedProject(null)}>
-          <DialogContent className="max-w-5xl bg-[#0a0d14] border border-[#21262d] p-5 shadow-2xl rounded-2xl max-h-[90vh] overflow-y-auto" hideCloseButton>
+          <DialogContent className="max-w-5xl bg-app border border-line-strong p-5 shadow-2xl rounded-2xl max-h-[90vh] overflow-y-auto" hideCloseButton>
             {/* Jira Project Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#21262d]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-line-strong">
               <div>
                 <div className="flex items-center gap-2">
                   <span className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border ${getProjectKeyColor(selectedProject.code)}`}>
                     {selectedProject.code}
                   </span>
-                  <span className={`px-2 py-0.5 font-mono text-[9px] rounded-full border uppercase font-bold ${getPriorityColor(selectedProject.priority).bg}`}>
+                  <span className={`px-2 py-0.5 font-mono text-[10px] rounded-full border uppercase font-bold ${getPriorityColor(selectedProject.priority).bg}`}>
                     {selectedProject.priority}
                   </span>
-                  <span className={`px-2 py-0.5 font-mono text-[9px] rounded-full border uppercase font-bold ${getStatusColor(selectedProject.status).text} ${getStatusColor(selectedProject.status).border}`}>
+                  <span className={`px-2 py-0.5 font-mono text-[10px] rounded-full border uppercase font-bold ${getStatusColor(selectedProject.status).text} ${getStatusColor(selectedProject.status).border}`}>
                     {selectedProject.status.replace('_', ' ')}
                   </span>
                 </div>
@@ -1050,7 +1050,7 @@ export function ProjectsPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => openEditModal(selectedProject)}
-                    className="h-8 text-xs border-[#30363d] bg-[#161b22] hover:bg-[#21262d] text-slate-300 rounded-full font-mono gap-1"
+                    className="h-8 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300 rounded-full font-mono gap-1"
                   >
                     <Edit2 className="h-3 w-3" />
                     <span>Edit</span>
@@ -1060,7 +1060,7 @@ export function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-[#1f2637] transition-colors ml-1"
+                  className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-line transition-colors ml-1"
                   title="Close Workspace"
                 >
                   <X className="h-4 w-4" />
@@ -1069,7 +1069,7 @@ export function ProjectsPage() {
             </div>
 
             {/* Jira Tabs */}
-            <div className="flex items-center gap-1.5 pt-2 border-b border-[#1b202c]">
+            <div className="flex items-center gap-1.5 pt-2 border-b border-line-strong">
               <button
                 onClick={() => setProjectTab('tasks_board')}
                 className={`px-3 py-1.5 text-xs font-mono border-b-2 transition-all flex items-center gap-1.5 ${
@@ -1134,16 +1134,16 @@ export function ProjectsPage() {
                         onDrop={(e) => handleTaskDrop(e, col.id)}
                         className={`rounded-xl border p-2.5 space-y-2 min-h-[340px] flex flex-col transition-all duration-200 ${
                           isOver
-                            ? 'bg-[#121929] border-blue-500/70 ring-2 ring-blue-500/30 shadow-lg'
-                            : 'bg-[#0e121a] border-[#1b202c]'
+                            ? 'bg-elevated border-blue-500/70 ring-2 ring-blue-500/30 shadow-lg'
+                            : 'bg-surface border-line-strong'
                         }`}
                       >
                         {/* Header */}
-                        <div className="flex items-center justify-between pb-1.5 border-b border-[#161b26]">
-                          <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${col.color}`}>
+                        <div className="flex items-center justify-between pb-1.5 border-b border-line">
+                          <span className={`text-[12px] font-mono font-bold uppercase tracking-wider ${col.color}`}>
                             {col.label}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-[#161c28] text-slate-300 font-bold border border-[#22293a]">
+                          <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-full bg-line text-slate-300 font-bold border border-line-strong">
                             {colTasks.length}
                           </span>
                         </div>
@@ -1152,7 +1152,7 @@ export function ProjectsPage() {
                         <div className="space-y-2.5 flex-1 overflow-y-auto max-h-[460px] pr-0.5">
                           {colTasks.length === 0 ? (
                             <div className={`py-10 text-center text-xs font-mono border border-dashed rounded-lg transition-colors ${
-                              isOver ? 'border-blue-500/50 bg-blue-500/5 text-blue-300' : 'border-[#1b202c] text-slate-500'
+                              isOver ? 'border-blue-500/50 bg-blue-500/5 text-blue-300' : 'border-line-strong text-slate-500'
                             }`}>
                               {isOver ? 'Drop issue here' : 'No issues'}
                             </div>
@@ -1171,7 +1171,7 @@ export function ProjectsPage() {
                                   draggable
                                   onDragStart={(e) => handleTaskDragStart(e, task.id)}
                                   onClick={() => setSelectedTask(task)}
-                                  className={`bg-[#121622] hover:bg-[#161b2a] rounded-xl p-3 border border-[#1f2638] hover:border-blue-500/50 space-y-2.5 transition-all shadow-sm group cursor-grab active:cursor-grabbing select-none ${
+                                  className={`bg-elevated hover:bg-line rounded-xl p-3 border border-line-strong hover:border-blue-500/50 space-y-2.5 transition-all shadow-sm group cursor-grab active:cursor-grabbing select-none ${
                                     isBeingDragged ? 'opacity-30 scale-95 ring-2 ring-blue-500/50' : ''
                                   } ${isDone ? 'border-l-4 border-l-emerald-500' : ''}`}
                                 >
@@ -1179,14 +1179,14 @@ export function ProjectsPage() {
                                   <div className="flex items-center justify-between gap-1">
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       {renderIssueTypeIcon(task.type)}
-                                      <span className="text-[10px] font-mono text-blue-400 font-bold truncate">
+                                      <span className="text-[11px] font-mono text-blue-400 font-bold truncate">
                                         {selectedProject.code}-{task.id.slice(0, 4)}
                                       </span>
                                     </div>
 
                                     <div className="flex items-center gap-1 shrink-0">
                                       {task.due_date && (
-                                        <span className="text-[9px] font-mono text-slate-400 flex items-center gap-0.5 bg-[#0a0d14] px-1.5 py-0.5 rounded border border-[#1e2536]">
+                                        <span className="text-[10px] font-mono text-slate-400 flex items-center gap-0.5 bg-app px-1.5 py-0.5 rounded border border-line-strong">
                                           <Calendar className="h-2.5 w-2.5" />
                                           {formatDate(task.due_date, 'dd MMM')}
                                         </span>
@@ -1210,7 +1210,7 @@ export function ProjectsPage() {
                                       {task.tags.slice(0, 3).map((tag, idx) => (
                                         <span
                                           key={idx}
-                                          className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#161c28] border border-[#242c3d] text-slate-300"
+                                          className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-line border border-line-strong text-slate-300"
                                         >
                                           {tag}
                                         </span>
@@ -1219,7 +1219,7 @@ export function ProjectsPage() {
                                   )}
 
                                   {/* Footer: Assignee + Subtasks count + Comments/Estimate + Quick Status dropdown */}
-                                  <div className="flex items-center justify-between pt-1.5 border-t border-[#1a2130] text-[10px] font-mono text-slate-400">
+                                  <div className="flex items-center justify-between pt-1.5 border-t border-line-strong text-[11px] font-mono text-slate-400">
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       <UserAvatar
                                         name={assignee?.full_name || 'Member'}
@@ -1235,7 +1235,7 @@ export function ProjectsPage() {
                                     <div className="flex items-center gap-1.5">
                                       {subtasks.length > 0 && (
                                         <span
-                                          className="flex items-center gap-0.5 text-[9px] font-mono text-slate-400 bg-[#0c1018] px-1.5 py-0.5 rounded border border-[#1b2230]"
+                                          className="flex items-center gap-0.5 text-[10px] font-mono text-slate-400 bg-surface px-1.5 py-0.5 rounded border border-line-strong"
                                           title={`${completedSubtasks}/${subtasks.length} subtasks completed`}
                                         >
                                           <ListChecks className="h-2.5 w-2.5 text-blue-400" />
@@ -1244,7 +1244,7 @@ export function ProjectsPage() {
                                       )}
 
                                       {task.estimated_hours ? (
-                                        <span className="text-[9px] font-mono bg-[#0c1018] px-1 py-0.5 rounded border border-[#1b2230] text-slate-400" title={`${task.estimated_hours}h estimate`}>
+                                        <span className="text-[10px] font-mono bg-surface px-1 py-0.5 rounded border border-line-strong text-slate-400" title={`${task.estimated_hours}h estimate`}>
                                           {task.estimated_hours}h
                                         </span>
                                       ) : null}
@@ -1254,7 +1254,7 @@ export function ProjectsPage() {
                                         value={task.status}
                                         onClick={(e) => e.stopPropagation()}
                                         onChange={(e) => updateTaskStatus(task.id, e.target.value as TaskStatus)}
-                                        className="bg-[#0a0d14] border border-[#1f2637] rounded-full px-1.5 py-0.5 text-[9px] font-mono text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
+                                        className="bg-app border border-line-strong rounded-full px-1.5 py-0.5 text-[10px] font-mono text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
                                       >
                                         <option value="todo">TO DO</option>
                                         <option value="in_progress">IN PROGRESS</option>
@@ -1278,9 +1278,9 @@ export function ProjectsPage() {
             {/* TAB CONTENT: Backlog & Tasks List */}
             {projectTab === 'tasks_list' && (
               <div className="pt-3 space-y-2">
-                <div className="bg-[#0e121a] rounded-xl border border-[#1b202c] overflow-hidden">
+                <div className="bg-surface rounded-xl border border-line-strong overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#121622] border-b border-[#1b202c] font-mono text-[10px] uppercase text-slate-400">
+                    <thead className="bg-elevated border-b border-line-strong font-mono text-[11px] uppercase text-slate-400">
                       <tr>
                         <th className="py-2.5 px-3">Type</th>
                         <th className="py-2.5 px-3">Key</th>
@@ -1292,7 +1292,7 @@ export function ProjectsPage() {
                         <th className="py-2.5 px-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#161b26]">
+                    <tbody className="divide-y divide-line">
                       {tasks.filter((t) => t.project_id === selectedProject.id).length === 0 ? (
                         <tr>
                           <td colSpan={8} className="py-8 text-center text-slate-500 font-mono text-xs">
@@ -1312,18 +1312,18 @@ export function ProjectsPage() {
                               <tr
                                 key={task.id}
                                 onClick={() => setSelectedTask(task)}
-                                className="hover:bg-[#121622] text-slate-300 cursor-pointer"
+                                className="hover:bg-elevated text-slate-300 cursor-pointer"
                               >
                                 <td className="py-2.5 px-3">
                                   {renderIssueTypeIcon(task.type)}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono text-[10px] text-blue-400 font-bold">
+                                <td className="py-2.5 px-3 font-mono text-[11px] text-blue-400 font-bold">
                                   {selectedProject.code}-{task.id.slice(0, 4)}
                                 </td>
                                 <td className="py-2.5 px-3 font-medium text-white max-w-xs truncate">
                                   {task.title}
                                 </td>
-                                <td className="py-2.5 px-3 font-mono text-[10px] text-slate-400">
+                                <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">
                                   {subtasks.length > 0 ? (
                                     <span className="text-blue-400 font-semibold">{completedSubtasks}/{subtasks.length}</span>
                                   ) : (
@@ -1334,7 +1334,7 @@ export function ProjectsPage() {
                                   <select
                                     value={task.status}
                                     onChange={(e) => updateTaskStatus(task.id, e.target.value as TaskStatus)}
-                                    className="bg-[#10141e] border border-[#1f2637] rounded-full px-2 py-0.5 text-[10px] font-mono text-slate-200 focus:outline-none"
+                                    className="bg-elevated border border-line-strong rounded-full px-2 py-0.5 text-[11px] font-mono text-slate-200 focus:outline-none"
                                   >
                                     <option value="todo">TO DO</option>
                                     <option value="in_progress">IN PROGRESS</option>
@@ -1343,7 +1343,7 @@ export function ProjectsPage() {
                                   </select>
                                 </td>
                                 <td className="py-2.5 px-3">
-                                  <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full border uppercase ${prio.bg}`}>
+                                  <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full border uppercase ${prio.bg}`}>
                                     {task.priority}
                                   </span>
                                 </td>
@@ -1355,7 +1355,7 @@ export function ProjectsPage() {
                                       size="sm"
                                       className="h-4.5 w-4.5 text-[8px] rounded-full"
                                     />
-                                    <span className="text-slate-300 font-mono text-[11px]">{assignee?.full_name?.split(' ')[0] || 'Unassigned'}</span>
+                                    <span className="text-slate-300 font-mono text-[12px]">{assignee?.full_name?.split(' ')[0] || 'Unassigned'}</span>
                                   </div>
                                 </td>
                                 <td className="py-2.5 px-3 text-right" onClick={(e) => e.stopPropagation()}>
@@ -1388,9 +1388,9 @@ export function ProjectsPage() {
             {projectTab === 'overview' && (
               <div className="pt-3 space-y-3 text-xs">
                 {/* Metrics Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#0e121a] p-3 rounded-xl border border-[#1b202c] font-mono text-[11px]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-surface p-3 rounded-xl border border-line-strong font-mono text-[12px]">
                   <div>
-                    <span className="text-slate-400 uppercase text-[10px] block">Project Lead</span>
+                    <span className="text-slate-400 uppercase text-[11px] block">Project Lead</span>
                     <div className="flex items-center gap-1.5 mt-1">
                       <UserAvatar
                         name={profiles.find((p) => p.id === selectedProject.manager_id)?.full_name || 'Lead'}
@@ -1403,19 +1403,19 @@ export function ProjectsPage() {
                     </div>
                   </div>
                   <div>
-                    <span className="text-slate-400 uppercase text-[10px] block">Start Date</span>
+                    <span className="text-slate-400 uppercase text-[11px] block">Start Date</span>
                     <span className="text-slate-200 font-semibold block mt-1">
                       {formatDate(selectedProject.start_date)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 uppercase text-[10px] block">Target Delivery</span>
+                    <span className="text-slate-400 uppercase text-[11px] block">Target Delivery</span>
                     <span className="text-slate-200 font-semibold block mt-1">
                       {formatDate(selectedProject.due_date)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 uppercase text-[10px] block">Budget (Optional)</span>
+                    <span className="text-slate-400 uppercase text-[11px] block">Budget (Optional)</span>
                     <span className="text-emerald-400 font-bold block mt-1 font-mono">
                       {selectedProject.budget && selectedProject.budget > 0 ? formatRupees(selectedProject.budget) : '—'}
                     </span>
@@ -1424,10 +1424,10 @@ export function ProjectsPage() {
 
                 {/* Scope & Objectives */}
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <span className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Scope & Technical Deliverables
                   </span>
-                  <p className="bg-[#0e121a] p-3 rounded-xl border border-[#1b202c] text-slate-300 leading-relaxed text-xs whitespace-pre-wrap font-sans">
+                  <p className="bg-surface p-3 rounded-xl border border-line-strong text-slate-300 leading-relaxed text-xs whitespace-pre-wrap font-sans">
                     {selectedProject.description || 'No detailed scope description provided.'}
                   </p>
                 </div>
@@ -1435,7 +1435,7 @@ export function ProjectsPage() {
             )}
 
             {/* Footer */}
-            <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+            <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
               {isManagerOrAdmin && (
                 <Button
                   type="button"
@@ -1456,7 +1456,7 @@ export function ProjectsPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedProject(null)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full font-mono"
+                className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full font-mono"
               >
                 Close Workspace
               </Button>
@@ -1470,15 +1470,15 @@ export function ProjectsPage() {
       {/* ========================================================================= */}
       {selectedTask && (
         <Dialog open={Boolean(selectedTask)} onOpenChange={() => setSelectedTask(null)}>
-          <DialogContent className="max-w-2xl lg:max-w-3xl w-[94vw] bg-[#0a0d14] border border-[#21262d] p-6 shadow-2xl rounded-2xl max-h-[88vh] overflow-y-auto" hideCloseButton>
+          <DialogContent className="max-w-2xl lg:max-w-3xl w-[94vw] bg-app border border-line-strong p-6 shadow-2xl rounded-2xl max-h-[88vh] overflow-y-auto" hideCloseButton>
             {/* Header: Type + Key + Priority */}
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#21262d]">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-line-strong">
               <div className="flex items-center gap-2 min-w-0">
                 {renderIssueTypeIcon(selectedTask.type, true, 'md')}
                 <span className="font-mono text-xs font-bold text-blue-400 truncate">
                   {selectedProject?.code || 'ISSUE'}-{selectedTask.id.slice(0, 4)}
                 </span>
-                <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold shrink-0 ${getPriorityColor(selectedTask.priority).bg}`}>
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase font-bold shrink-0 ${getPriorityColor(selectedTask.priority).bg}`}>
                   {selectedTask.priority}
                 </span>
               </div>
@@ -1491,7 +1491,7 @@ export function ProjectsPage() {
                     updateTaskStatus(selectedTask.id, newStat);
                     setSelectedTask({ ...selectedTask, status: newStat });
                   }}
-                  className="bg-[#121622] border border-[#22293a] rounded-full px-2.5 py-1 text-xs font-mono text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
+                  className="bg-elevated border border-line-strong rounded-full px-2.5 py-1 text-xs font-mono text-slate-200 focus:outline-none focus:border-blue-500 cursor-pointer"
                 >
                   <option value="todo">TO DO</option>
                   <option value="in_progress">IN PROGRESS</option>
@@ -1502,7 +1502,7 @@ export function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedTask(null)}
-                  className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-[#1f2637] transition-colors"
+                  className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-line transition-colors"
                   title="Close"
                 >
                   <X className="h-4 w-4" />
@@ -1517,15 +1517,15 @@ export function ProjectsPage() {
               </DialogTitle>
 
               {selectedTask.description && (
-                <div className="p-3.5 rounded-xl bg-[#0e121a] border border-[#1b202c] text-xs text-slate-300 leading-relaxed whitespace-pre-wrap">
+                <div className="p-3.5 rounded-xl bg-surface border border-line-strong text-xs text-slate-300 leading-relaxed whitespace-pre-wrap">
                   {selectedTask.description}
                 </div>
               )}
 
               {/* Assignee & Reporter Grid */}
-              <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[#0e121a] border border-[#1b202c] text-xs font-mono">
+              <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-surface border border-line-strong text-xs font-mono">
                 <div>
-                  <span className="text-[10px] text-slate-500 uppercase block">Assignee</span>
+                  <span className="text-[11px] text-slate-500 uppercase block">Assignee</span>
                   <div className="flex items-center gap-2 mt-1">
                     <UserAvatar
                       name={profiles.find((p) => p.id === selectedTask.assignee_id)?.full_name || 'Member'}
@@ -1540,7 +1540,7 @@ export function ProjectsPage() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-500 uppercase block">Reporter</span>
+                  <span className="text-[11px] text-slate-500 uppercase block">Reporter</span>
                   <div className="flex items-center gap-2 mt-1">
                     <UserAvatar
                       name={profiles.find((p) => p.id === selectedTask.reporter_id)?.full_name || 'Reporter'}
@@ -1566,7 +1566,7 @@ export function ProjectsPage() {
                   </div>
 
                   {selectedTask.subtasks && selectedTask.subtasks.length > 0 && (
-                    <span className="text-[11px] font-mono text-slate-300 bg-[#161c28] px-2.5 py-0.5 rounded-full border border-[#232c3f]">
+                    <span className="text-[12px] font-mono text-slate-300 bg-line px-2.5 py-0.5 rounded-full border border-line-strong">
                       {selectedTask.subtasks.filter((s) => s.completed).length} of {selectedTask.subtasks.length} completed
                     </span>
                   )}
@@ -1579,7 +1579,7 @@ export function ProjectsPage() {
                       (selectedTask.subtasks.filter((s) => s.completed).length / selectedTask.subtasks.length) * 100
                     )}
                     indicatorColor="bg-emerald-500"
-                    className="h-2 rounded-full bg-[#161c28]"
+                    className="h-2 rounded-full bg-line"
                   />
                 )}
 
@@ -1588,7 +1588,7 @@ export function ProjectsPage() {
                   {selectedTask.subtasks?.map((subtask) => (
                     <div
                       key={subtask.id}
-                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#0e121a] hover:bg-[#121622] border border-[#1b202c] transition-colors group"
+                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface hover:bg-elevated border border-line-strong transition-colors group"
                     >
                       <button
                         type="button"
@@ -1632,13 +1632,13 @@ export function ProjectsPage() {
                           handleAddSubtaskToTask(selectedTask);
                         }
                       }}
-                      className="h-8 bg-[#0e121a] border-[#1f2637] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                      className="h-8 bg-surface border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                     />
                     <Button
                       type="button"
                       size="sm"
                       onClick={() => handleAddSubtaskToTask(selectedTask)}
-                      className="h-8 text-xs bg-[#161b22] hover:bg-[#21262d] border border-[#30363d] text-slate-200 rounded-lg px-3 shrink-0"
+                      className="h-8 text-xs bg-elevated hover:bg-line border border-line-strong text-slate-200 rounded-lg px-3 shrink-0"
                     >
                       Add
                     </Button>
@@ -1647,12 +1647,12 @@ export function ProjectsPage() {
               </div>
 
               {/* Task & Sprint Activity Audit Trail */}
-              <div className="pt-2 border-t border-[#1b2230]">
+              <div className="pt-2 border-t border-line-strong">
                 <TaskActivityAuditTrail task={selectedTask} />
               </div>
             </div>
 
-            <DialogFooter className="pt-4 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+            <DialogFooter className="pt-4 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
               <Button
                 type="button"
                 variant="outline"
@@ -1673,7 +1673,7 @@ export function ProjectsPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedTask(null)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full font-mono"
+                className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full font-mono"
               >
                 Close
               </Button>
@@ -1686,8 +1686,8 @@ export function ProjectsPage() {
       {/* 6. CREATE PROJECT MODAL */}
       {/* ========================================================================= */}
       <Dialog open={createModalOpen} onOpenChange={setCreateModalOpen}>
-        <DialogContent className="max-w-lg bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-2xl">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-lg bg-surface border border-line-strong p-5 shadow-2xl rounded-2xl">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <FolderKanban className="h-4 w-4" />
             </div>
@@ -1695,7 +1695,7 @@ export function ProjectsPage() {
               <DialogTitle className="text-sm font-semibold text-white font-mono">
                 Create Project Workspace
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 Setup a new deliverable workspace with Jira key and sprint tracking
               </p>
             </div>
@@ -1711,7 +1711,7 @@ export function ProjectsPage() {
                   placeholder="e.g. Core Banking API"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                   required
                 />
               </div>
@@ -1724,7 +1724,7 @@ export function ProjectsPage() {
                   placeholder="e.g. PRJ"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg uppercase font-mono"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg uppercase font-mono"
                   required
                 />
               </div>
@@ -1738,7 +1738,7 @@ export function ProjectsPage() {
                 placeholder="e.g. HDFC Bank Ltd"
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
               />
             </div>
 
@@ -1750,7 +1750,7 @@ export function ProjectsPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="active">Active</option>
                   <option value="planning">Planning</option>
@@ -1766,7 +1766,7 @@ export function ProjectsPage() {
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as PriorityLevel)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="urgent">Urgent</option>
                   <option value="high">High</option>
@@ -1784,7 +1784,7 @@ export function ProjectsPage() {
                 <select
                   value={managerId}
                   onChange={(e) => setManagerId(e.target.value)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   {profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1802,7 +1802,7 @@ export function ProjectsPage() {
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                 />
               </div>
             </div>
@@ -1816,17 +1816,17 @@ export function ProjectsPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={2}
-                className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                className="bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
               />
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+            <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => setCreateModalOpen(false)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full"
+                className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full"
               >
                 Cancel
               </Button>
@@ -1846,8 +1846,8 @@ export function ProjectsPage() {
       {/* 7. EDIT PROJECT MODAL */}
       {/* ========================================================================= */}
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
-        <DialogContent className="max-w-lg bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-2xl">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-lg bg-surface border border-line-strong p-5 shadow-2xl rounded-2xl">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Edit2 className="h-4 w-4" />
             </div>
@@ -1855,7 +1855,7 @@ export function ProjectsPage() {
               <DialogTitle className="text-sm font-semibold text-white font-mono">
                 Edit Project Settings
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 Update status, lead, priority, and project scope
               </p>
             </div>
@@ -1870,7 +1870,7 @@ export function ProjectsPage() {
                 <Input
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                   required
                 />
               </div>
@@ -1882,7 +1882,7 @@ export function ProjectsPage() {
                 <Input
                   value={editCode}
                   onChange={(e) => setEditCode(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg uppercase font-mono"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg uppercase font-mono"
                   required
                 />
               </div>
@@ -1895,7 +1895,7 @@ export function ProjectsPage() {
               <Input
                 value={editClientName}
                 onChange={(e) => setEditClientName(e.target.value)}
-                className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
               />
             </div>
 
@@ -1907,7 +1907,7 @@ export function ProjectsPage() {
                 <select
                   value={editStatus}
                   onChange={(e) => setEditStatus(e.target.value as ProjectStatus)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="active">Active</option>
                   <option value="planning">Planning</option>
@@ -1923,7 +1923,7 @@ export function ProjectsPage() {
                 <select
                   value={editPriority}
                   onChange={(e) => setEditPriority(e.target.value as PriorityLevel)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="urgent">Urgent</option>
                   <option value="high">High</option>
@@ -1941,7 +1941,7 @@ export function ProjectsPage() {
                 <select
                   value={editManagerId}
                   onChange={(e) => setEditManagerId(e.target.value)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   {profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1959,7 +1959,7 @@ export function ProjectsPage() {
                   type="date"
                   value={editDueDate}
                   onChange={(e) => setEditDueDate(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                 />
               </div>
             </div>
@@ -1972,17 +1972,17 @@ export function ProjectsPage() {
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
                 rows={2}
-                className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                className="bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
               />
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+            <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => setEditModalOpen(false)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full"
+                className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full"
               >
                 Cancel
               </Button>
@@ -2002,8 +2002,8 @@ export function ProjectsPage() {
       {/* 8. QUICK CREATE ISSUE MODAL WITH TICKET TYPE & SUBTASKS */}
       {/* ========================================================================= */}
       <Dialog open={quickTaskModalOpen} onOpenChange={setQuickTaskModalOpen}>
-        <DialogContent className="max-w-lg bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-2xl max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-lg bg-surface border border-line-strong p-5 shadow-2xl rounded-2xl max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Plus className="h-4 w-4" />
             </div>
@@ -2011,7 +2011,7 @@ export function ProjectsPage() {
               <DialogTitle className="text-sm font-semibold text-white font-mono">
                 Create Issue in {selectedProject?.code}
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 Choose ticket type (Story, Task, Bug, Epic) and add subtasks
               </p>
             </div>
@@ -2027,7 +2027,7 @@ export function ProjectsPage() {
                 <select
                   value={quickTaskType}
                   onChange={(e) => setQuickTaskType(e.target.value as IssueType)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none font-mono"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none font-mono"
                 >
                   <option value="story">📗 Story</option>
                   <option value="task">📘 Task</option>
@@ -2044,7 +2044,7 @@ export function ProjectsPage() {
                   placeholder="e.g. Implement OAuth2 token refresh endpoint"
                   value={quickTaskTitle}
                   onChange={(e) => setQuickTaskTitle(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                   required
                 />
               </div>
@@ -2058,7 +2058,7 @@ export function ProjectsPage() {
                 <select
                   value={quickTaskStatus}
                   onChange={(e) => setQuickTaskStatus(e.target.value as TaskStatus)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="todo">TO DO</option>
                   <option value="in_progress">IN PROGRESS</option>
@@ -2074,7 +2074,7 @@ export function ProjectsPage() {
                 <select
                   value={quickTaskPriority}
                   onChange={(e) => setQuickTaskPriority(e.target.value as PriorityLevel)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   <option value="urgent">Urgent</option>
                   <option value="high">High</option>
@@ -2090,7 +2090,7 @@ export function ProjectsPage() {
                 <select
                   value={quickTaskAssignee}
                   onChange={(e) => setQuickTaskAssignee(e.target.value)}
-                  className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
+                  className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none"
                 >
                   {profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -2110,21 +2110,21 @@ export function ProjectsPage() {
                 value={quickTaskDesc}
                 onChange={(e) => setQuickTaskDesc(e.target.value)}
                 rows={2}
-                className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                className="bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
               />
             </div>
 
             {/* Subtasks Builder */}
-            <div className="space-y-2 pt-1 border-t border-[#21262d]">
+            <div className="space-y-2 pt-1 border-t border-line-strong">
               <label className="text-xs font-medium text-slate-200 flex items-center justify-between">
                 <span>Subtasks ({quickTaskSubtasks.length})</span>
-                <span className="text-[10px] text-slate-400 font-mono">Optional checklist items</span>
+                <span className="text-[11px] text-slate-400 font-mono">Optional checklist items</span>
               </label>
 
               {quickTaskSubtasks.length > 0 && (
                 <div className="space-y-1 max-h-28 overflow-y-auto">
                   {quickTaskSubtasks.map((st, i) => (
-                    <div key={i} className="flex items-center justify-between p-1.5 rounded bg-[#161b22] text-xs text-slate-200">
+                    <div key={i} className="flex items-center justify-between p-1.5 rounded bg-elevated text-xs text-slate-200">
                       <span className="truncate">{st}</span>
                       <button
                         type="button"
@@ -2149,26 +2149,26 @@ export function ProjectsPage() {
                       handleAddQuickSubtask();
                     }
                   }}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg"
                 />
                 <Button
                   type="button"
                   size="sm"
                   onClick={handleAddQuickSubtask}
-                  className="h-8 text-xs bg-[#21262d] text-slate-200 hover:bg-[#30363d] rounded-lg px-3 shrink-0"
+                  className="h-8 text-xs bg-line text-slate-200 hover:bg-[#30363d] rounded-lg px-3 shrink-0"
                 >
                   Add
                 </Button>
               </div>
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+            <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => setQuickTaskModalOpen(false)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full"
+                className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full"
               >
                 Cancel
               </Button>
@@ -2188,8 +2188,8 @@ export function ProjectsPage() {
       {/* 9. DELETE CONFIRMATION MODAL */}
       {/* ========================================================================= */}
       <Dialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
-        <DialogContent className="max-w-md bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-2xl">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-md bg-surface border border-line-strong p-5 shadow-2xl rounded-2xl">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
               <Trash2 className="h-4 w-4" />
             </div>
@@ -2197,15 +2197,15 @@ export function ProjectsPage() {
               <DialogTitle className="text-sm font-semibold text-white font-mono">
                 Delete Project Workspace
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 This will permanently delete this project and unassign its issues.
               </p>
             </div>
           </div>
 
           <div className="space-y-3 pt-2 text-xs">
-            <div className="p-3 rounded-lg bg-[#161b22] border border-[#30363d] space-y-1">
-              <span className="text-[10px] uppercase font-mono text-slate-400 block">Project:</span>
+            <div className="p-3 rounded-lg bg-elevated border border-line-strong space-y-1">
+              <span className="text-[11px] uppercase font-mono text-slate-400 block">Project:</span>
               <p className="text-sm font-semibold text-white">
                 [{editingProject?.code}] {editingProject?.name}
               </p>
@@ -2216,13 +2216,13 @@ export function ProjectsPage() {
             </p>
           </div>
 
-          <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+          <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setDeleteConfirmOpen(false)}
-              className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] rounded-full"
+              className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line rounded-full"
             >
               Cancel
             </Button>

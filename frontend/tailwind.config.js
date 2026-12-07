@@ -15,6 +15,29 @@ export default {
     },
     extend: {
       colors: {
+        app: "rgb(var(--c-app) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        elevated: "rgb(var(--c-elevated) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
+        "line-strong": "rgb(var(--c-line-strong) / <alpha-value>)",
+        brand: {
+          DEFAULT: "hsl(var(--accent-h) var(--accent-s) var(--accent-l) / <alpha-value>)",
+          violet: "#7b3cf0",
+          blue: "#0a6cff",
+        },
+        blue: {
+          50: "hsl(var(--accent-h) var(--accent-s) 97% / <alpha-value>)",
+          100: "hsl(var(--accent-h) var(--accent-s) 94% / <alpha-value>)",
+          200: "hsl(var(--accent-h) var(--accent-s) 87% / <alpha-value>)",
+          300: "hsl(var(--accent-h) var(--accent-s) 77% / <alpha-value>)",
+          400: "hsl(var(--accent-h) var(--accent-s) 67% / <alpha-value>)",
+          500: "hsl(var(--accent-h) var(--accent-s) 60% / <alpha-value>)",
+          600: "hsl(var(--accent-h) var(--accent-s) 53% / <alpha-value>)",
+          700: "hsl(var(--accent-h) var(--accent-s) 45% / <alpha-value>)",
+          800: "hsl(var(--accent-h) var(--accent-s) 36% / <alpha-value>)",
+          900: "hsl(var(--accent-h) var(--accent-s) 28% / <alpha-value>)",
+          950: "hsl(var(--accent-h) var(--accent-s) 18% / <alpha-value>)"
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -75,21 +98,33 @@ export default {
         }
       },
       borderRadius: {
-        none: '0px',
-        sm: '0px',
-        DEFAULT: '0px',
-        md: '0px',
-        lg: '0px',
-        xl: '0px',
-        '2xl': '0px',
-        '3xl': '0px',
-        full: '0px',
+        none: "0px",
+        sm: "6px",
+        DEFAULT: "8px",
+        md: "8px",
+        lg: "10px",
+        xl: "14px",
+        "2xl": "18px",
+        "3xl": "24px",
+        full: "9999px",
+      },
+      boxShadow: {
+        card: "0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 8px 24px -12px rgb(0 0 0 / 0.45)",
+        pop: "0 24px 64px -16px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(var(--c-line-strong))",
+        glow: "0 0 0 1px hsl(var(--accent-h) var(--accent-s) 60% / 0.35), 0 8px 28px -6px hsl(var(--accent-h) var(--accent-s) 55% / 0.45)",
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ["Inter", "Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+        // Legacy "mono" labels render in the UI font with tabular numbers;
+        // real code/keys use font-code.
+        mono: ["Inter", "-apple-system", "Segoe UI", "sans-serif"],
+        code: ["JetBrains Mono", "Cascadia Code", "Consolas", "monospace"],
       },
       keyframes: {
+        "fade-in": { from: { opacity: 0 }, to: { opacity: 1 } },
+        "rise-in": { from: { opacity: 0, transform: "translateY(8px)" }, to: { opacity: 1, transform: "translateY(0)" } },
+        "scale-in": { from: { opacity: 0, transform: "scale(0.96)" }, to: { opacity: 1, transform: "scale(1)" } },
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -108,6 +143,9 @@ export default {
         }
       },
       animation: {
+        "fade-in": "fade-in 0.25s ease-out both",
+        "rise-in": "rise-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both",
+        "scale-in": "scale-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both",
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'pulse-subtle': 'pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',

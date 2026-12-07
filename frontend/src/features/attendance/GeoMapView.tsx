@@ -152,7 +152,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             <Radio className="h-4 w-4 animate-pulse" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">Active On-Map</div>
+            <div className="text-[11px] font-mono uppercase text-slate-400">Active On-Map</div>
             <div className="text-lg font-bold font-mono text-white">
               {activeWorkingCount} <span className="text-xs text-slate-500 font-normal">/ {totalEmployees}</span>
             </div>
@@ -164,7 +164,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             <Building2 className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">Office Premises</div>
+            <div className="text-[11px] font-mono uppercase text-slate-400">Office Premises</div>
             <div className="text-lg font-bold font-mono text-emerald-400">{officeCount}</div>
           </div>
         </div>
@@ -174,7 +174,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             <Home className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">Remote / WFH</div>
+            <div className="text-[11px] font-mono uppercase text-slate-400">Remote / WFH</div>
             <div className="text-lg font-bold font-mono text-purple-400">{remoteCount}</div>
           </div>
         </div>
@@ -184,9 +184,9 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             <Crosshair className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">GPS Telemetry</div>
+            <div className="text-[11px] font-mono uppercase text-slate-400">GPS Telemetry</div>
             <div className="text-lg font-bold font-mono text-amber-400">
-              {gpsVerifiedCount} <span className="text-[10px] text-slate-500">Live</span>
+              {gpsVerifiedCount} <span className="text-[11px] text-slate-500">Live</span>
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase text-slate-400">Super Admin Radar</div>
+            <div className="text-[11px] font-mono uppercase text-slate-400">Super Admin Radar</div>
             <div className="text-xs font-mono font-bold text-cyan-300">Live Synchronized</div>
           </div>
         </div>
@@ -207,12 +207,12 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
         {/* Left Map Viewport (8 Cols) */}
         <div className="lg:col-span-8 space-y-3">
           {/* Map Controls Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-[#0b0e14] border border-[#1b202c]">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded bg-surface border border-line-strong">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-mono uppercase text-slate-400 flex items-center gap-1.5 px-2">
+              <span className="text-[12px] font-mono uppercase text-slate-400 flex items-center gap-1.5 px-2">
                 <Globe className="h-3.5 w-3.5 text-blue-400" /> SQUAD SATELLITE RADAR
               </span>
-              <div className="flex items-center gap-1 bg-[#121622] p-0.5 rounded border border-[#1e2434] text-[10px] font-mono">
+              <div className="flex items-center gap-1 bg-elevated p-0.5 rounded border border-line-strong text-[11px] font-mono">
                 <button
                   type="button"
                   onClick={() => setZoomLevel('city')}
@@ -239,14 +239,14 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
 
             {selectedItem && (
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-slate-400 hidden sm:inline">
+                <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
                   Target: <strong className="text-white">{selectedItem.profile.full_name}</strong> ({selectedItem.lat.toFixed(4)}°, {selectedItem.lng.toFixed(4)}°)
                 </span>
                 <a
                   href={`https://www.google.com/maps?q=${selectedItem.lat},${selectedItem.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-[10px] font-mono bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 px-2 py-1 rounded transition-colors"
+                  className="flex items-center gap-1 text-[11px] font-mono bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 px-2 py-1 rounded transition-colors"
                 >
                   <span>Open in Google Maps</span>
                   <ExternalLink className="h-3 w-3" />
@@ -256,7 +256,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
           </div>
 
           {/* Tactical Radar Canvas Container */}
-          <div className="relative h-[440px] w-full rounded-lg bg-[#07090e] border border-[#1b202c] overflow-hidden shadow-inner flex items-center justify-center select-none">
+          <div className="relative h-[440px] w-full rounded-lg bg-app border border-line-strong overflow-hidden shadow-inner flex items-center justify-center select-none">
             {/* Dark Grid Background Lines */}
             <div
               className="absolute inset-0 opacity-20 pointer-events-none"
@@ -289,13 +289,13 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             />
 
             {/* Map Telemetry Watermark Labels */}
-            <div className="absolute top-3 left-3 text-[9px] font-mono text-slate-500 space-y-0.5 pointer-events-none">
+            <div className="absolute top-3 left-3 text-[10px] font-mono text-slate-500 space-y-0.5 pointer-events-none">
               <div>LAT 28.6139° N • LON 77.2090° E</div>
               <div>WNX-GEO SAT-18 LIVE LINK</div>
               <div className="text-emerald-400 font-bold">RADAR STATUS: ACTIVE</div>
             </div>
 
-            <div className="absolute bottom-3 right-3 text-[9px] font-mono text-slate-500 text-right pointer-events-none">
+            <div className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-500 text-right pointer-events-none">
               <div>GRID PROJECTION: WGS-84</div>
               <div>RANGE: {zoomLevel === 'city' ? '50 KM' : zoomLevel === 'regional' ? '250 KM' : '1500 KM'}</div>
             </div>
@@ -305,7 +305,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
               <div className="h-6 w-6 rounded-full bg-blue-600/30 border border-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/30">
                 <Building2 className="h-3 w-3 text-white" />
               </div>
-              <span className="text-[9px] font-mono font-bold text-blue-300 bg-[#07090e]/90 px-1.5 py-0.5 rounded border border-blue-500/30 mt-1 shadow">
+              <span className="text-[10px] font-mono font-bold text-blue-300 bg-app/90 px-1.5 py-0.5 rounded border border-blue-500/30 mt-1 shadow">
                 HQ BASE
               </span>
             </div>
@@ -353,14 +353,14 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                         ? 'bg-blue-600 text-white border-white scale-125 ring-4 ring-blue-500/40 z-30'
                         : item.isClockedIn
                         ? item.workMode === 'office'
-                          ? 'bg-[#0f241a] text-emerald-400 border-emerald-500/60'
+                          ? 'bg-line text-emerald-400 border-emerald-500/60'
                           : item.workMode === 'remote'
-                          ? 'bg-[#20132e] text-purple-400 border-purple-500/60'
-                          : 'bg-[#2b1f0c] text-amber-400 border-amber-500/60'
-                        : 'bg-[#141824] text-slate-400 border-[#283144]'
+                          ? 'bg-elevated text-purple-400 border-purple-500/60'
+                          : 'bg-line text-amber-400 border-amber-500/60'
+                        : 'bg-elevated text-slate-400 border-line-strong'
                     }`}
                   >
-                    <UserAvatar name={item.profile.full_name} avatarUrl={item.profile.avatar_url} size="sm" className="h-6 w-6 text-[9px]" />
+                    <UserAvatar name={item.profile.full_name} avatarUrl={item.profile.avatar_url} size="sm" className="h-6 w-6 text-[10px]" />
                   </div>
 
                   {/* Hover Tag & Label */}
@@ -369,12 +369,12 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                       isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                     }`}
                   >
-                    <div className="bg-[#0b0e14]/95 text-white border border-[#232b3e] px-2 py-1 rounded shadow-xl text-[10px] font-mono flex flex-col items-center">
+                    <div className="bg-surface/95 text-white border border-line-strong px-2 py-1 rounded shadow-xl text-[11px] font-mono flex flex-col items-center">
                       <div className="font-bold flex items-center gap-1">
                         <span>{item.profile.full_name}</span>
                         {item.hasGps && <span className="text-[8px] bg-emerald-500/20 text-emerald-300 px-1 rounded">GPS</span>}
                       </div>
-                      <div className="text-[9px] text-slate-400">
+                      <div className="text-[10px] text-slate-400">
                         {item.isClockedIn ? `Clocked in at ${item.punchTime}` : 'Offline / Closed'}
                       </div>
                       <div className="text-[8px] text-blue-300 max-w-[130px] truncate">
@@ -389,8 +389,8 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
 
           {/* Selected Employee Telemetry Detail Inspector Card */}
           {selectedItem && (
-            <div className="p-3.5 rounded-lg bg-[#0e121a] border border-[#1f2638] space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1b2130] pb-2.5">
+            <div className="p-3.5 rounded-lg bg-surface border border-line-strong space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line-strong pb-2.5">
                 <div className="flex items-center gap-3">
                   <UserAvatar
                     name={selectedItem.profile.full_name}
@@ -402,7 +402,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-white font-mono">{selectedItem.profile.full_name}</span>
                       <span
-                        className={`text-[9px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${
                           selectedItem.isClockedIn
                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                             : selectedItem.isPresent
@@ -413,7 +413,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                         {selectedItem.isClockedIn ? 'CURRENTLY ACTIVE' : selectedItem.isPresent ? 'SHIFT COMPLETED' : 'OFFLINE'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono">
+                    <div className="text-[12px] text-slate-400 font-mono">
                       {selectedItem.profile.role.toUpperCase()} • {selectedItem.profile.email}
                     </div>
                   </div>
@@ -435,30 +435,30 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
 
               {/* Geolocation Specs Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                <div className="bg-[#090b10] p-2 rounded border border-[#171b26]">
-                  <span className="text-[9px] text-slate-500 uppercase block">PUNCH IN LOCATION</span>
-                  <span className="text-slate-200 font-medium text-[11px] break-words">
+                <div className="bg-app p-2 rounded border border-line">
+                  <span className="text-[10px] text-slate-500 uppercase block">PUNCH IN LOCATION</span>
+                  <span className="text-slate-200 font-medium text-[12px] break-words">
                     {selectedItem.attendance?.punch_in_location || 'Not Recorded'}
                   </span>
                 </div>
 
-                <div className="bg-[#090b10] p-2 rounded border border-[#171b26]">
-                  <span className="text-[9px] text-slate-500 uppercase block">COORDINATES</span>
-                  <span className="text-blue-400 font-bold text-[11px]">
+                <div className="bg-app p-2 rounded border border-line">
+                  <span className="text-[10px] text-slate-500 uppercase block">COORDINATES</span>
+                  <span className="text-blue-400 font-bold text-[12px]">
                     {selectedItem.lat.toFixed(5)}°, {selectedItem.lng.toFixed(5)}°
                   </span>
                 </div>
 
-                <div className="bg-[#090b10] p-2 rounded border border-[#171b26]">
-                  <span className="text-[9px] text-slate-500 uppercase block">WORK PREMISES</span>
-                  <span className="text-slate-200 capitalize font-medium text-[11px]">
+                <div className="bg-app p-2 rounded border border-line">
+                  <span className="text-[10px] text-slate-500 uppercase block">WORK PREMISES</span>
+                  <span className="text-slate-200 capitalize font-medium text-[12px]">
                     {selectedItem.workMode} Mode
                   </span>
                 </div>
 
-                <div className="bg-[#090b10] p-2 rounded border border-[#171b26]">
-                  <span className="text-[9px] text-slate-500 uppercase block">SHIFT TIMING</span>
-                  <span className="text-slate-200 font-medium text-[11px]">
+                <div className="bg-app p-2 rounded border border-line">
+                  <span className="text-[10px] text-slate-500 uppercase block">SHIFT TIMING</span>
+                  <span className="text-slate-200 font-medium text-[12px]">
                     {selectedItem.attendance?.clock_in ? `${formatTime(selectedItem.attendance.clock_in)} In` : '—'}
                     {selectedItem.attendance?.clock_out ? ` → ${formatTime(selectedItem.attendance.clock_out)} Out` : selectedItem.isClockedIn ? ' (Active)' : ''}
                   </span>
@@ -470,12 +470,12 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
 
         {/* Right Employee Location Roster (4 Cols) */}
         <div className="lg:col-span-4 desktop-panel rounded-lg p-3 space-y-3 flex flex-col h-[600px]">
-          <div className="border-b border-[#1b202c] pb-2 space-y-2">
+          <div className="border-b border-line-strong pb-2 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white font-mono flex items-center gap-1.5">
                 <Navigation className="h-3.5 w-3.5 text-blue-400" /> SQUAD RADAR ROSTER
               </span>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-slate-400">
                 {filteredItems.length} listed
               </span>
             </div>
@@ -487,7 +487,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                 placeholder="Filter employee or location..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-7 pl-8 text-xs bg-[#0b0e14] border-[#1b202c] font-mono"
+                className="h-7 pl-8 text-xs bg-surface border-line-strong font-mono"
               />
             </div>
 
@@ -498,10 +498,10 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                   key={mode}
                   type="button"
                   onClick={() => setFilterMode(mode)}
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded capitalize transition-colors ${
+                  className={`text-[11px] font-mono px-2 py-0.5 rounded capitalize transition-colors ${
                     filterMode === mode
                       ? 'bg-blue-600 text-white font-bold'
-                      : 'bg-[#121622] text-slate-400 hover:text-slate-200 border border-[#1d2332]'
+                      : 'bg-elevated text-slate-400 hover:text-slate-200 border border-line-strong'
                   }`}
                 >
                   {mode}
@@ -524,13 +524,13 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                     onClick={() => setSelectedId(item.profile.id)}
                     className={`p-2 rounded border cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-[#121826] border-blue-500/50 shadow-md ring-1 ring-blue-500/30'
-                        : 'bg-[#0b0e14] border-[#191e2b] hover:bg-[#10141f]'
+                        ? 'bg-elevated border-blue-500/50 shadow-md ring-1 ring-blue-500/30'
+                        : 'bg-surface border-line hover:bg-elevated'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <UserAvatar name={item.profile.full_name} avatarUrl={item.profile.avatar_url} size="sm" className="h-6 w-6 text-[9px]" />
+                        <UserAvatar name={item.profile.full_name} avatarUrl={item.profile.avatar_url} size="sm" className="h-6 w-6 text-[10px]" />
                         <div>
                           <div className="font-semibold text-xs text-slate-100 flex items-center gap-1.5">
                             <span>{item.profile.full_name}</span>
@@ -540,7 +540,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                               </span>
                             )}
                           </div>
-                          <div className="text-[10px] text-slate-500 font-mono">{item.profile.role}</div>
+                          <div className="text-[11px] text-slate-500 font-mono">{item.profile.role}</div>
                         </div>
                       </div>
 
@@ -557,7 +557,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                       </span>
                     </div>
 
-                    <div className="mt-2 pt-1.5 border-t border-[#161a26] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                    <div className="mt-2 pt-1.5 border-t border-line flex items-center justify-between text-[11px] font-mono text-slate-400">
                       <div className="truncate max-w-[190px] flex items-center gap-1" title={item.locationStr}>
                         <MapPin className="h-3 w-3 text-blue-400 shrink-0" />
                         <span className="truncate">{item.label}</span>

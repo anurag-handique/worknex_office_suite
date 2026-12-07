@@ -162,16 +162,16 @@ export function AttendancePage() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar with Shift Policy Summary & Export Tools */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-base font-bold text-white tracking-tight font-mono">
               ATTENDANCE & TIMECARDS
             </h1>
-            <span className="font-mono text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">
               Shift: {attendancePolicy.office_start_time} - {attendancePolicy.office_end_time}
             </span>
-            <span className="font-mono text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">
               Max In: {attendancePolicy.max_punch_in_time}
             </span>
           </div>
@@ -186,7 +186,7 @@ export function AttendancePage() {
             variant="outline"
             size="sm"
             onClick={handleExportCSV}
-            className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] text-slate-300 gap-1.5"
+            className="h-7 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300 gap-1.5"
             title="Download CSV for Excel / Payroll"
           >
             <Download className="h-3.5 w-3.5 text-emerald-400" />
@@ -197,7 +197,7 @@ export function AttendancePage() {
             variant="outline"
             size="sm"
             onClick={handlePrintTimesheet}
-            className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] text-slate-300 gap-1.5"
+            className="h-7 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300 gap-1.5"
             title="Print or Save PDF Timesheet Document"
           >
             <Printer className="h-3.5 w-3.5 text-blue-400" />
@@ -208,7 +208,7 @@ export function AttendancePage() {
             variant="outline"
             size="sm"
             onClick={() => setCorrectionModalOpen(true)}
-            className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] gap-1.5"
+            className="h-7 text-xs border-line-strong bg-elevated hover:bg-line gap-1.5"
           >
             <FileEdit className="h-3.5 w-3.5 text-amber-400" />
             <span>Regularization Request</span>
@@ -220,19 +220,19 @@ export function AttendancePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left Punch Card (5 cols) */}
         <div className="lg:col-span-5 desktop-panel rounded-lg p-4 flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between border-b border-[#1b202c] pb-2">
+          <div className="flex items-center justify-between border-b border-line-strong pb-2">
             <div>
-              <span className="text-[10px] font-mono uppercase text-slate-400">PUNCH TERMINAL</span>
+              <span className="text-[11px] font-mono uppercase text-slate-400">PUNCH TERMINAL</span>
               <div className="text-xs font-bold text-white">{formatDate(new Date(), 'EEEE, dd MMM yyyy')}</div>
             </div>
             <div className="flex items-center gap-1.5">
               {todayAttendance && todayAttendance.overtime_hours && todayAttendance.overtime_hours > 0 ? (
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded border bg-purple-500/10 text-purple-400 border-purple-500/20">
+                <span className="text-[11px] font-mono px-1.5 py-0.2 rounded border bg-purple-500/10 text-purple-400 border-purple-500/20">
                   +{todayAttendance.overtime_hours}h OT
                 </span>
               ) : null}
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.2 rounded border ${
+                className={`text-[11px] font-mono px-1.5 py-0.2 rounded border ${
                   isShiftCompleted
                     ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
                     : isClockedIn
@@ -246,13 +246,13 @@ export function AttendancePage() {
           </div>
 
           <div className="text-center py-2">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-1">
+            <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-1">
               ELAPSED SHIFT DURATION
             </span>
             <div className="text-4xl font-extrabold font-mono text-white tracking-tight">
               {elapsed}
             </div>
-            <div className="flex justify-center gap-3 text-[11px] font-mono text-slate-400 mt-2">
+            <div className="flex justify-center gap-3 text-[12px] font-mono text-slate-400 mt-2">
               <span>In: {todayAttendance?.clock_in ? formatTime(todayAttendance.clock_in) : '--:--'}</span>
               <span>•</span>
               <span>Out: {todayAttendance?.clock_out ? formatTime(todayAttendance.clock_out) : '--:--'}</span>
@@ -261,8 +261,8 @@ export function AttendancePage() {
 
           {!isClockedIn && !isShiftCompleted && (
             <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase text-slate-400">Work Mode:</span>
-              <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+              <span className="text-[11px] font-mono uppercase text-slate-400">Work Mode:</span>
+              <div className="grid grid-cols-3 gap-1.5 font-mono text-[12px]">
                 {(['office', 'remote', 'hybrid'] as WorkMode[]).map((mode) => (
                   <button
                     key={mode}
@@ -271,7 +271,7 @@ export function AttendancePage() {
                     className={`py-1 rounded border uppercase ${
                       selectedWorkMode === mode
                         ? 'border-blue-500 bg-blue-600/20 text-blue-300'
-                        : 'border-[#1b202c] bg-[#11141c] text-slate-400 hover:text-slate-200'
+                        : 'border-line-strong bg-elevated text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {mode}
@@ -286,12 +286,12 @@ export function AttendancePage() {
               <Button
                 size="sm"
                 disabled
-                className="w-full h-8 text-xs font-mono uppercase tracking-wider font-bold gap-1.5 bg-[#181d29] text-slate-400 border border-slate-700/80 cursor-not-allowed select-none"
+                className="w-full h-8 text-xs font-mono uppercase tracking-wider font-bold gap-1.5 bg-line text-slate-400 border border-slate-700/80 cursor-not-allowed select-none"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Shift Completed Today</span>
               </Button>
-              <p className="text-[10px] text-slate-400 font-mono text-center">
+              <p className="text-[11px] text-slate-400 font-mono text-center">
                 Need to adjust your hours?{' '}
                 <button
                   type="button"
@@ -364,38 +364,38 @@ export function AttendancePage() {
         {/* Right Metric Summary Matrix (7 cols) */}
         <div className="lg:col-span-7 grid grid-cols-2 gap-3">
           <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-            <span className="text-[10px] font-mono uppercase text-slate-400">PRESENT WORKING DAYS</span>
+            <span className="text-[11px] font-mono uppercase text-slate-400">PRESENT WORKING DAYS</span>
             <div className="my-1">
               <span className="text-2xl font-bold font-mono text-white">{presentDaysCount}</span>
               <span className="text-xs text-slate-400 font-mono ml-1">Days Logged</span>
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono">Standard Attendance</span>
+            <span className="text-[11px] text-emerald-400 font-mono">Standard Attendance</span>
           </div>
 
           <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-            <span className="text-[10px] font-mono uppercase text-slate-400">TOTAL HOURS RECORDED</span>
+            <span className="text-[11px] font-mono uppercase text-slate-400">TOTAL HOURS RECORDED</span>
             <div className="my-1">
               <span className="text-2xl font-bold font-mono text-white">{totalMonthHours.toFixed(1)}h</span>
             </div>
-            <span className="text-[10px] text-blue-400 font-mono">{totalOvertimeHours > 0 ? `+${totalOvertimeHours.toFixed(1)}h OT Included` : 'Standard Hours'}</span>
+            <span className="text-[11px] text-blue-400 font-mono">{totalOvertimeHours > 0 ? `+${totalOvertimeHours.toFixed(1)}h OT Included` : 'Standard Hours'}</span>
           </div>
 
           <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-            <span className="text-[10px] font-mono uppercase text-slate-400">OVERTIME ACCUMULATED</span>
+            <span className="text-[11px] font-mono uppercase text-slate-400">OVERTIME ACCUMULATED</span>
             <div className="my-1">
               <span className="text-2xl font-bold font-mono text-purple-400">{totalOvertimeHours.toFixed(1)}h</span>
             </div>
-            <span className="text-[10px] text-purple-300 font-mono">Past {attendancePolicy.standard_hours}h/day shift</span>
+            <span className="text-[11px] text-purple-300 font-mono">Past {attendancePolicy.standard_hours}h/day shift</span>
           </div>
 
           <div className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-            <span className="text-[10px] font-mono uppercase text-slate-400">REGULARIZATIONS</span>
+            <span className="text-[11px] font-mono uppercase text-slate-400">REGULARIZATIONS</span>
             <div className="my-1">
               <span className="text-2xl font-bold font-mono text-white">
                 {attendanceCorrections.filter((c) => c.employee_id === currentUser.id).length}
               </span>
             </div>
-            <span className="text-[10px] text-amber-400 font-mono">
+            <span className="text-[11px] text-amber-400 font-mono">
               {attendanceCorrections.filter((c) => c.employee_id === currentUser.id && c.status === 'pending').length} pending review
             </span>
           </div>
@@ -407,7 +407,7 @@ export function AttendancePage() {
 
       {/* Tabs */}
       <Tabs defaultValue="my-logs" className="space-y-3">
-        <TabsList className="bg-[#0c0e15] border border-[#1b202c] h-8 p-0.5">
+        <TabsList className="bg-surface rounded-lg border border-line-strong h-8 p-0.5">
           <TabsTrigger value="my-logs" className="text-xs font-mono h-7">My Timesheet Log</TabsTrigger>
           {isManagerOrAdmin && <TabsTrigger value="geo-map" className="text-xs font-mono h-7 flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-blue-400" /> Live Geo-Map Radar</TabsTrigger>}
           {isManagerOrAdmin && <TabsTrigger value="team-register" className="text-xs font-mono h-7">Live Squad Register</TabsTrigger>}
@@ -418,7 +418,7 @@ export function AttendancePage() {
         <TabsContent value="my-logs">
           <div className="desktop-panel rounded overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="desktop-table-header uppercase font-mono text-[10px] text-slate-400">
+              <thead className="desktop-table-header uppercase font-mono text-[11px] text-slate-400">
                 <tr>
                   <th className="py-2 px-3">Date</th>
                   <th className="py-2 px-3">Clock In</th>
@@ -434,14 +434,14 @@ export function AttendancePage() {
                   <th className="py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#171b26]">
+              <tbody className="divide-y divide-line">
                 {myAttendanceHistory.map((rec) => {
                   const stat = getStatusColor(rec.status);
                   return (
                     <tr
                       key={rec.id}
                       onClick={() => setSelectedAttendanceLog(rec)}
-                      className="desktop-table-row cursor-pointer text-slate-300 hover:bg-[#10141e] transition-colors"
+                      className="desktop-table-row cursor-pointer text-slate-300 hover:bg-elevated transition-colors"
                     >
                       <td className="py-2 px-3 font-mono font-medium text-slate-200">
                         {formatDate(rec.date, 'EEEE, dd MMM yyyy')}
@@ -459,16 +459,16 @@ export function AttendancePage() {
                       <td className="py-2 px-3 font-mono font-bold text-purple-400">
                         {rec.overtime_hours && rec.overtime_hours > 0 ? `+${rec.overtime_hours}h` : '—'}
                       </td>
-                      <td className="py-2 px-3 uppercase font-mono text-[10px] text-slate-400">
+                      <td className="py-2 px-3 uppercase font-mono text-[11px] text-slate-400">
                         {rec.work_mode}
                       </td>
-                      <td className="py-2 px-3 font-mono text-[10px] text-slate-300 max-w-[150px] truncate" title={rec.punch_in_location || 'System Verified'}>
+                      <td className="py-2 px-3 font-mono text-[11px] text-slate-300 max-w-[150px] truncate" title={rec.punch_in_location || 'System Verified'}>
                         <div className="flex items-center gap-1 truncate">
                           <MapPin className="h-3 w-3 text-blue-400 shrink-0" />
                           <span className="truncate">{rec.punch_in_location || 'Desktop Verified'}</span>
                         </div>
                       </td>
-                      <td className="py-2 px-3 font-mono text-[10px] text-slate-400 max-w-[150px] truncate" title={rec.punch_out_location || '—'}>
+                      <td className="py-2 px-3 font-mono text-[11px] text-slate-400 max-w-[150px] truncate" title={rec.punch_out_location || '—'}>
                         {rec.punch_out_location ? (
                           <div className="flex items-center gap-1 truncate">
                             <MapPin className="h-3 w-3 text-rose-400 shrink-0" />
@@ -479,7 +479,7 @@ export function AttendancePage() {
                         )}
                       </td>
                       <td className="py-2 px-3">
-                        <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded border ${stat.text} ${stat.border}`}>
+                        <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded border ${stat.text} ${stat.border}`}>
                           {rec.status.toUpperCase()}
                         </span>
                       </td>
@@ -494,7 +494,7 @@ export function AttendancePage() {
                             e.stopPropagation();
                             setSelectedAttendanceLog(rec);
                           }}
-                          className="h-6.5 text-[10.5px] font-mono gap-1 px-2.5 border-[#222a3d] bg-[#121622] hover:bg-[#1a2133] text-slate-200"
+                          className="h-6.5 text-[10.5px] font-mono gap-1 px-2.5 border-line-strong bg-elevated hover:bg-line text-slate-200"
                         >
                           <Eye className="h-3 w-3 text-blue-400" />
                           <span>View</span>
@@ -524,7 +524,7 @@ export function AttendancePage() {
           <TabsContent value="team-register">
             <div className="desktop-panel rounded overflow-hidden">
               <table className="w-full text-left text-xs">
-                <thead className="desktop-table-header uppercase font-mono text-[10px] text-slate-400">
+                <thead className="desktop-table-header uppercase font-mono text-[11px] text-slate-400">
                   <tr>
                     <th className="py-2 px-3">Employee</th>
                     <th className="py-2 px-3">Designation</th>
@@ -535,7 +535,7 @@ export function AttendancePage() {
                     <th className="py-2 px-3">Duration</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#171b26]">
+                <tbody className="divide-y divide-line">
                   {profiles.map((p) => {
                     const att = attendance.find((a) => a.employee_id === p.id && a.date === todayStr);
                     const isWorking = Boolean(att && !att.clock_out);
@@ -545,10 +545,10 @@ export function AttendancePage() {
                       <tr key={p.id} className="desktop-table-row text-slate-300">
                         <td className="py-2 px-3">
                           <div className="flex items-center gap-2">
-                            <UserAvatar name={p.full_name} avatarUrl={p.avatar_url} size="sm" className="h-5 w-5 text-[9px]" />
+                            <UserAvatar name={p.full_name} avatarUrl={p.avatar_url} size="sm" className="h-5 w-5 text-[10px]" />
                             <div>
                               <div className="font-medium text-slate-100">{p.full_name}</div>
-                              <div className="text-[10px] text-slate-500 font-mono">{p.email}</div>
+                              <div className="text-[11px] text-slate-500 font-mono">{p.email}</div>
                             </div>
                           </div>
                         </td>
@@ -556,10 +556,10 @@ export function AttendancePage() {
                         <td className="py-2 px-3 font-mono">
                           {att?.clock_in ? formatTime(att.clock_in) : '--:--'}
                         </td>
-                        <td className="py-2 px-3 uppercase font-mono text-[10px] text-slate-400">
+                        <td className="py-2 px-3 uppercase font-mono text-[11px] text-slate-400">
                           {att?.work_mode || p.work_location}
                         </td>
-                        <td className="py-2 px-3 font-mono text-[10px] text-slate-300 max-w-[160px] truncate" title={att?.punch_in_location || 'Not clocked in'}>
+                        <td className="py-2 px-3 font-mono text-[11px] text-slate-300 max-w-[160px] truncate" title={att?.punch_in_location || 'Not clocked in'}>
                           {att?.punch_in_location ? (
                             <span className="flex items-center gap-1 truncate">
                               <MapPin className="h-3 w-3 text-blue-400 shrink-0" />
@@ -571,7 +571,7 @@ export function AttendancePage() {
                         </td>
                         <td className="py-2 px-3">
                           <span
-                            className={`text-[9px] font-mono px-1.5 py-0.2 rounded border ${
+                            className={`text-[10px] font-mono px-1.5 py-0.2 rounded border ${
                               isWorking
                                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                                 : isPresent
@@ -607,7 +607,7 @@ export function AttendancePage() {
                     return (
                       <div
                         key={corr.id}
-                        className="flex items-center justify-between p-2.5 rounded bg-[#0c0e15] border border-[#1b202c] text-xs"
+                        className="flex items-center justify-between p-2.5 rounded bg-surface border border-line-strong text-xs"
                       >
                         <div>
                           <span className="font-semibold text-white">{emp?.full_name}</span>
@@ -621,7 +621,7 @@ export function AttendancePage() {
                                 reviewAttendanceCorrection(corr.id, 'rejected', currentUser.id, 'Rejected');
                                 toast.error('Rejected');
                               }}
-                              className="text-[10px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2 py-0.5 rounded"
+                              className="text-[11px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2 py-0.5 rounded"
                             >
                               Reject
                             </button>
@@ -630,13 +630,13 @@ export function AttendancePage() {
                                 reviewAttendanceCorrection(corr.id, 'approved', currentUser.id, 'Approved');
                                 toast.success('Approved');
                               }}
-                              className="text-[10px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2 py-0.5 rounded"
+                              className="text-[11px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2 py-0.5 rounded"
                             >
                               Approve
                             </button>
                           </div>
                         ) : (
-                          <span className="text-[10px] font-mono uppercase bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
+                          <span className="text-[11px] font-mono uppercase bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">
                             {corr.status}
                           </span>
                         )}
@@ -657,8 +657,8 @@ export function AttendancePage() {
 
         return (
           <Dialog open={Boolean(selectedAttendanceLog)} onOpenChange={() => setSelectedAttendanceLog(null)}>
-            <DialogContent className="max-w-2xl bg-[#0c0f17] border-[#1f2637] p-6 shadow-2xl">
-              <DialogHeader className="border-b border-[#1b2230] pb-3 pr-10">
+            <DialogContent className="max-w-2xl bg-surface border-line-strong p-6 shadow-2xl">
+              <DialogHeader className="border-b border-line-strong pb-3 pr-10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
@@ -671,10 +671,10 @@ export function AttendancePage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className={`px-2.5 py-0.5 text-[10px] font-mono uppercase rounded border font-bold ${stat.text} ${stat.border} ${stat.bg}`}>
+                    <span className={`px-2.5 py-0.5 text-[11px] font-mono uppercase rounded border font-bold ${stat.text} ${stat.border} ${stat.bg}`}>
                       {selectedAttendanceLog.status.toUpperCase()}
                     </span>
-                    <span className="px-2 py-0.5 text-[10px] font-mono uppercase rounded bg-[#141824] border border-[#232c3f] text-slate-300">
+                    <span className="px-2 py-0.5 text-[11px] font-mono uppercase rounded bg-elevated border border-line-strong text-slate-300">
                       {selectedAttendanceLog.work_mode}
                     </span>
                   </div>
@@ -687,47 +687,47 @@ export function AttendancePage() {
 
               <div className="space-y-4 pt-2 text-xs">
                 {/* Employee Profile Header Card */}
-                <div className="flex items-center justify-between p-3 rounded-lg bg-[#0e121c] border border-[#1b2230]">
+                <div className="flex items-center justify-between p-3 rounded-lg bg-surface border border-line-strong">
                   <div className="flex items-center gap-3">
                     <UserAvatar name={emp?.full_name || 'Employee'} avatarUrl={emp?.avatar_url} size="md" className="h-9 w-9 text-xs" />
                     <div>
                       <div className="font-bold text-white text-sm">{emp?.full_name}</div>
-                      <div className="text-[11px] text-slate-400 font-mono">
+                      <div className="text-[12px] text-slate-400 font-mono">
                         {emp?.designation_title || emp?.role?.replace('_', ' ').toUpperCase()} • {emp?.email}
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-[11px]">
-                    <span className="text-slate-400 block uppercase text-[9px]">Shift Policy</span>
+                  <div className="text-right font-mono text-[12px]">
+                    <span className="text-slate-400 block uppercase text-[10px]">Shift Policy</span>
                     <span className="text-slate-200">{attendancePolicy.office_start_time} - {attendancePolicy.office_end_time}</span>
                   </div>
                 </div>
 
                 {/* Timings & Working Hours Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#0e121c] p-3 rounded-lg border border-[#1b2230] font-mono text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-surface p-3 rounded-lg border border-line-strong font-mono text-xs">
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Clock In</span>
+                    <span className="text-slate-400 block text-[11px] uppercase mb-0.5">Clock In</span>
                     <span className="text-white font-bold text-sm block">
                       {formatTime(selectedAttendanceLog.clock_in)}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Clock Out</span>
+                    <span className="text-slate-400 block text-[11px] uppercase mb-0.5">Clock Out</span>
                     <span className="text-white font-bold text-sm block">
                       {selectedAttendanceLog.clock_out ? formatTime(selectedAttendanceLog.clock_out) : 'Active / In Progress'}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Total Duration</span>
+                    <span className="text-slate-400 block text-[11px] uppercase mb-0.5">Total Duration</span>
                     <span className="text-blue-400 font-bold text-sm block">
                       {selectedAttendanceLog.total_hours ? `${selectedAttendanceLog.total_hours}h` : formatWorkingDuration(selectedAttendanceLog.clock_in, selectedAttendanceLog.clock_out)}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Overtime</span>
+                    <span className="text-slate-400 block text-[11px] uppercase mb-0.5">Overtime</span>
                     <span className="text-purple-400 font-bold text-sm block">
                       {selectedAttendanceLog.overtime_hours && selectedAttendanceLog.overtime_hours > 0 ? `+${selectedAttendanceLog.overtime_hours}h` : '0h'}
                     </span>
@@ -736,8 +736,8 @@ export function AttendancePage() {
 
                 {/* Geo-Location Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="bg-[#0e121c] p-3 rounded-lg border border-[#1b2230] space-y-1">
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase">Punch In Location</span>
+                  <div className="bg-surface p-3 rounded-lg border border-line-strong space-y-1">
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase">Punch In Location</span>
                     <div className="flex items-start gap-1.5 pt-0.5">
                       <MapPin className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
                       <span className="text-slate-200 text-xs font-mono leading-relaxed break-words">
@@ -746,8 +746,8 @@ export function AttendancePage() {
                     </div>
                   </div>
 
-                  <div className="bg-[#0e121c] p-3 rounded-lg border border-[#1b2230] space-y-1">
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase">Punch Out Location</span>
+                  <div className="bg-surface p-3 rounded-lg border border-line-strong space-y-1">
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase">Punch Out Location</span>
                     <div className="flex items-start gap-1.5 pt-0.5">
                       <MapPin className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
                       <span className="text-slate-200 text-xs font-mono leading-relaxed break-words">
@@ -758,17 +758,17 @@ export function AttendancePage() {
                 </div>
 
                 {/* Full Audit Notes */}
-                <div className="bg-[#0e121c] p-3.5 rounded-lg border border-[#1b2230] space-y-1.5">
-                  <span className="text-slate-400 block text-[10px] font-mono uppercase">
+                <div className="bg-surface p-3.5 rounded-lg border border-line-strong space-y-1.5">
+                  <span className="text-slate-400 block text-[11px] font-mono uppercase">
                     System Audit Notes & Logs
                   </span>
-                  <p className="text-slate-200 text-xs leading-relaxed whitespace-pre-wrap font-sans bg-[#090c13] p-2.5 rounded border border-[#171e2c]">
+                  <p className="text-slate-200 text-xs leading-relaxed whitespace-pre-wrap font-sans bg-app p-2.5 rounded border border-line">
                     {selectedAttendanceLog.notes || 'Normal attendance logged with standard policy check.'}
                   </p>
                 </div>
               </div>
 
-              <DialogFooter className="pt-4 border-t border-[#1b2230] flex items-center justify-between sm:justify-between w-full mt-2">
+              <DialogFooter className="pt-4 border-t border-line-strong flex items-center justify-between sm:justify-between w-full mt-2">
                 <div>
                   <Button
                     size="sm"
@@ -791,7 +791,7 @@ export function AttendancePage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setSelectedAttendanceLog(null)}
-                  className="h-8 text-xs border-[#232c3f] bg-[#141824] font-mono text-slate-200 hover:bg-[#1a2130]"
+                  className="h-8 text-xs border-line-strong bg-elevated font-mono text-slate-200 hover:bg-line"
                 >
                   Close
                 </Button>
@@ -803,35 +803,35 @@ export function AttendancePage() {
 
       {/* Regularization Modal */}
       <Dialog open={correctionModalOpen} onOpenChange={setCorrectionModalOpen}>
-        <DialogContent className="max-w-md bg-[#0e1118] border-[#1f2533] p-5">
+        <DialogContent className="max-w-md bg-surface border-line-strong p-5">
           <DialogHeader>
             <DialogTitle className="text-base text-white">Attendance Regularization Request</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleCorrectionSubmit} className="space-y-3 pt-2 text-xs">
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Date</label>
-              <Input type="date" value={corrDate} onChange={(e) => setCorrDate(e.target.value)} className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c]" required />
+              <label className="text-[11px] font-mono uppercase text-slate-400">Date</label>
+              <Input type="date" value={corrDate} onChange={(e) => setCorrDate(e.target.value)} className="h-7 mt-1 bg-surface border-line-strong" required />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">In Time</label>
-                <Input type="time" value={corrIn} onChange={(e) => setCorrIn(e.target.value)} className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c]" required />
+                <label className="text-[11px] font-mono uppercase text-slate-400">In Time</label>
+                <Input type="time" value={corrIn} onChange={(e) => setCorrIn(e.target.value)} className="h-7 mt-1 bg-surface border-line-strong" required />
               </div>
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Out Time</label>
-                <Input type="time" value={corrOut} onChange={(e) => setCorrOut(e.target.value)} className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c]" required />
+                <label className="text-[11px] font-mono uppercase text-slate-400">Out Time</label>
+                <Input type="time" value={corrOut} onChange={(e) => setCorrOut(e.target.value)} className="h-7 mt-1 bg-surface border-line-strong" required />
               </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Reason</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Reason</label>
               <Textarea
                 placeholder="Explain the missed punch or timing issue..."
                 value={corrReason}
                 onChange={(e) => setCorrReason(e.target.value)}
                 rows={2}
-                className="mt-1 bg-[#0b0e14] border-[#1b202c] text-xs"
+                className="mt-1 bg-surface border-line-strong text-xs"
                 required
               />
             </div>

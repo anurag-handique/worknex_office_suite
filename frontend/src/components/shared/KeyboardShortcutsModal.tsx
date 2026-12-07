@@ -69,8 +69,8 @@ export function KeyboardShortcutsModal() {
 
   return (
     <Dialog open={shortcutsModalOpen} onOpenChange={setShortcutsModalOpen}>
-      <DialogContent className="max-w-2xl bg-[#0e121a] border border-[#202838] p-0 shadow-2xl rounded-none text-slate-200">
-        <DialogHeader className="p-4 border-b border-[#1c2333] bg-[#090c12]">
+      <DialogContent className="max-w-2xl bg-surface border border-line-strong p-0 shadow-2xl rounded-md text-slate-200">
+        <DialogHeader className="p-4 border-b border-line-strong bg-app">
           <div className="flex items-center gap-2">
             <div className="flex h-6 w-6 items-center justify-center bg-blue-600/20 text-blue-400 border border-blue-500/30">
               <Keyboard className="h-3.5 w-3.5" />
@@ -79,7 +79,7 @@ export function KeyboardShortcutsModal() {
               <DialogTitle className="text-xs font-bold text-white font-mono uppercase tracking-wider">
                 Keyboard Shortcuts Hub
               </DialogTitle>
-              <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+              <p className="text-[11px] text-slate-400 font-mono mt-0.5">
                 Speed up your enterprise workflow with keyboard navigation and hotkeys
               </p>
             </div>
@@ -89,7 +89,7 @@ export function KeyboardShortcutsModal() {
         <div className="p-4 max-h-[70vh] overflow-y-auto space-y-4 text-xs font-mono">
           {shortcutGroups.map((group) => (
             <div key={group.title} className="space-y-2">
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-[#1b2230] pb-1">
+              <div className="text-[11px] uppercase font-bold text-slate-400 tracking-wider border-b border-line-strong pb-1">
                 {group.title}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -98,17 +98,17 @@ export function KeyboardShortcutsModal() {
                   return (
                     <div
                       key={item.label}
-                      className="flex items-center justify-between p-2 bg-[#080b11] border border-[#18202d] hover:border-[#28344c] transition-colors"
+                      className="flex items-center justify-between p-2 bg-app rounded-lg border border-line-strong hover:border-line-strong transition-colors"
                     >
                       <div className="flex items-center gap-2 min-w-0 pr-2">
                         <Icon className="h-3.5 w-3.5 text-blue-400 shrink-0" />
-                        <span className="text-[11px] text-slate-200 truncate">{item.label}</span>
+                        <span className="text-[12px] text-slate-200 truncate">{item.label}</span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         {item.keys.map((k, idx) => (
                           <kbd
                             key={idx}
-                            className="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 bg-[#141926] text-blue-300 border border-[#252f44] text-[10px] font-bold shadow-xs"
+                            className="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 bg-elevated text-blue-300 rounded-lg border border-line-strong text-[11px] font-bold shadow-xs"
                           >
                             {k}
                           </kbd>
@@ -122,8 +122,8 @@ export function KeyboardShortcutsModal() {
           ))}
         </div>
 
-        <div className="p-3 bg-[#090c12] border-t border-[#1c2333] flex items-center justify-between text-[10px] font-mono text-slate-500">
-          <span>Press <kbd className="px-1 bg-[#141926] border border-[#252f44] text-slate-300">Esc</kbd> to close</span>
+        <div className="p-3 bg-app border-t border-line-strong flex items-center justify-between text-[11px] font-mono text-slate-500">
+          <span>Press <kbd className="px-1 bg-elevated rounded-lg border border-line-strong text-slate-300">Esc</kbd> to close</span>
           <span>WorkNex Universal Shortcuts</span>
         </div>
       </DialogContent>

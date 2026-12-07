@@ -1,4 +1,4 @@
-WorkNex 2.0.1 — Third-Party Notices
+WorkNex 2.1.0 — Third-Party Notices
 ==========================================================================
 WorkNex is proprietary software. Copyright © 2026 Anurag Handique.
 It includes the open-source components listed below. Each component is

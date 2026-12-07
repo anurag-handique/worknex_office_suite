@@ -128,9 +128,9 @@ export function SubmitStandupModal() {
 
   return (
     <Dialog open={activeStandupModalOpen} onOpenChange={setStandupModalOpen}>
-      <DialogContent className="max-w-lg bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl">
+      <DialogContent className="max-w-lg bg-surface border border-line-strong p-5 shadow-2xl rounded-xl">
         {/* Minimal Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#21262d] pr-8">
+        <div className="flex items-center justify-between pb-3 border-b border-line-strong pr-8">
           <div className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
               <MessageSquareShare className="h-4 w-4 text-blue-400" />
@@ -139,7 +139,7 @@ export function SubmitStandupModal() {
               <DialogTitle className="text-sm font-semibold text-white">
                 Daily Standup
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 Sync window: <span className="text-slate-200">{meetingTime} – {cutoff}</span>
               </p>
             </div>
@@ -147,15 +147,15 @@ export function SubmitStandupModal() {
 
           <div className="text-right">
             {isPastCutoff ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">
+              <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">
                 <AlertCircle className="h-3 w-3" /> Past Cutoff ({cutoff})
               </span>
             ) : isBeforeStart ? (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
                 <Lock className="h-3 w-3" /> Opens at {meetingTime}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <CheckCircle2 className="h-3 w-3" /> Window Open
               </span>
             )}
@@ -174,10 +174,10 @@ export function SubmitStandupModal() {
               rows={3}
               disabled={isBeforeStart}
               {...register('yesterday_work')}
-              className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
+              className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
             />
             {errors.yesterday_work && (
-              <p className="text-[11px] text-rose-400 mt-1">{errors.yesterday_work.message}</p>
+              <p className="text-[12px] text-rose-400 mt-1">{errors.yesterday_work.message}</p>
             )}
           </div>
 
@@ -191,10 +191,10 @@ export function SubmitStandupModal() {
               rows={3}
               disabled={isBeforeStart}
               {...register('today_plan')}
-              className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
+              className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
             />
             {errors.today_plan && (
-              <p className="text-[11px] text-rose-400 mt-1">{errors.today_plan.message}</p>
+              <p className="text-[12px] text-rose-400 mt-1">{errors.today_plan.message}</p>
             )}
           </div>
 
@@ -208,13 +208,13 @@ export function SubmitStandupModal() {
               rows={2}
               disabled={isBeforeStart}
               {...register('blockers')}
-              className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
+              className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 focus:border-blue-500 rounded-lg"
             />
           </div>
 
           {/* Footer Controls */}
-          <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
-            <span className="text-[11px] text-slate-400">
+          <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
+            <span className="text-[12px] text-slate-400">
               Posting as <strong className="text-slate-200">{currentUser.full_name}</strong>
             </span>
 
@@ -224,7 +224,7 @@ export function SubmitStandupModal() {
                 variant="outline"
                 size="sm"
                 onClick={() => setStandupModalOpen(false)}
-                className="h-8 text-xs border-[#30363d] bg-[#161b22] hover:bg-[#21262d] text-slate-300"
+                className="h-8 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300"
               >
                 Cancel
               </Button>

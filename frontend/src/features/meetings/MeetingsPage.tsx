@@ -159,14 +159,14 @@ export function MeetingsPage() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-base font-bold text-white tracking-tight font-mono">
               MEETINGS & SYNCS
             </h1>
             {awaitingCount > 0 && (
-              <span className="font-mono text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full font-semibold">
+              <span className="font-mono text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full font-semibold">
                 {awaitingCount} RSVP Pending
               </span>
             )}
@@ -188,7 +188,7 @@ export function MeetingsPage() {
 
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-1 bg-[#0a0d14] border border-[#1b202c] p-1 rounded-full overflow-x-auto">
+        <div className="flex items-center gap-1 bg-app border border-line-strong p-1 rounded-full overflow-x-auto">
           <button
             onClick={() => setActiveTab('all')}
             className={`px-3 py-1 text-xs font-mono rounded-full transition-all whitespace-nowrap ${
@@ -209,7 +209,7 @@ export function MeetingsPage() {
           >
             <span>Invited</span>
             {awaitingCount > 0 && (
-              <span className="h-4 min-w-4 px-1 rounded-full bg-amber-500 text-[9px] font-bold text-slate-950 flex items-center justify-center">
+              <span className="h-4 min-w-4 px-1 rounded-full bg-amber-500 text-[10px] font-bold text-slate-950 flex items-center justify-center">
                 {awaitingCount}
               </span>
             )}
@@ -243,14 +243,14 @@ export function MeetingsPage() {
             placeholder="Search meetings, host, project..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-8 bg-[#0a0d14] border border-[#1b202c] rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
+            className="w-full h-8 bg-app border border-line-strong rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
           />
         </div>
       </div>
 
       {/* Meeting Cards Grid */}
       {filteredMeetings.length === 0 ? (
-        <div className="desktop-panel rounded-xl p-12 text-center flex flex-col items-center justify-center space-y-3 bg-[#0a0d14] border border-[#1b202c]">
+        <div className="desktop-panel rounded-xl p-12 text-center flex flex-col items-center justify-center space-y-3 bg-app border border-line-strong">
           <div className="h-10 w-10 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
             <Video className="h-5 w-5" />
           </div>
@@ -290,17 +290,17 @@ export function MeetingsPage() {
             return (
               <div
                 key={m.id}
-                className="desktop-panel rounded-xl p-4 flex flex-col justify-between space-y-3 border border-[#1b202c] hover:border-[#2a3449] transition-all bg-[#0a0d14] group"
+                className="desktop-panel rounded-xl p-4 flex flex-col justify-between space-y-3 border border-line-strong hover:border-line-strong transition-all bg-app group"
               >
                 <div className="space-y-2.5">
                   {/* Row 1: Project, Status & Manage buttons */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded text-blue-300 font-semibold">
+                      <span className="font-mono text-[11px] bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded text-blue-300 font-semibold">
                         {proj ? `${proj.code || 'PRJ'} • ${proj.name}` : 'GENERAL SQUAD'}
                       </span>
                       <span
-                        className={`text-[9px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold ${
                           m.status === 'scheduled'
                             ? 'text-purple-400 bg-purple-500/10 border-purple-500/20'
                             : m.status === 'ongoing'
@@ -362,17 +362,17 @@ export function MeetingsPage() {
                   </div>
 
                   {/* Organizer & Attendees row */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#161b26]">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
                     <div className="flex items-center gap-2 min-w-0">
                       <UserAvatar
                         name={host?.full_name || 'Organizer'}
                         avatarUrl={host?.avatar_url}
                         size="sm"
-                        className="h-6 w-6 text-[10px] rounded-full border border-blue-500/30"
+                        className="h-6 w-6 text-[11px] rounded-full border border-blue-500/30"
                       />
                       <span className="text-xs text-slate-300 truncate font-medium">
                         {host?.full_name || 'Squad Organizer'}
-                        {isCreator && <span className="text-blue-400 font-mono text-[10px] ml-1">(You)</span>}
+                        {isCreator && <span className="text-blue-400 font-mono text-[11px] ml-1">(You)</span>}
                       </span>
                     </div>
 
@@ -382,7 +382,7 @@ export function MeetingsPage() {
                         setRosterMeeting(m);
                         setRosterModalOpen(true);
                       }}
-                      className="flex items-center gap-2 hover:opacity-90 transition-opacity bg-[#111520] hover:bg-[#161c2b] px-2.5 py-1 rounded-full border border-[#1e2536]"
+                      className="flex items-center gap-2 hover:opacity-90 transition-opacity bg-elevated hover:bg-line px-2.5 py-1 rounded-full border border-line-strong"
                       title="View attendee details"
                     >
                       <div className="flex items-center gap-1.5 py-0.5">
@@ -394,18 +394,18 @@ export function MeetingsPage() {
                               name={emp?.full_name || 'Member'}
                               avatarUrl={emp?.avatar_url}
                               size="sm"
-                              className={`h-6 w-6 text-[9px] rounded-full shrink-0 border ${
+                              className={`h-6 w-6 text-[10px] rounded-full shrink-0 border ${
                                 p.status === 'accepted'
                                   ? 'border-emerald-500/80 bg-emerald-950/40 text-emerald-300'
                                   : p.status === 'declined'
                                   ? 'border-rose-500/80 bg-rose-950/40 text-rose-300'
-                                  : 'border-[#2a3449] bg-[#141926] text-slate-300'
+                                  : 'border-line-strong bg-elevated text-slate-300'
                               }`}
                             />
                           );
                         })}
                       </div>
-                      <span className="text-[11px] font-mono text-slate-300 font-medium">
+                      <span className="text-[12px] font-mono text-slate-300 font-medium">
                         {participants.length}
                         {acceptedCount > 0 && (
                           <span className="text-emerald-400 ml-1 font-semibold">({acceptedCount}✓)</span>
@@ -416,7 +416,7 @@ export function MeetingsPage() {
                 </div>
 
                 {/* Bottom Actions Row */}
-                <div className="pt-3 border-t border-[#161b26] flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                   {/* Left: Join Call link (only if creator or accepted) */}
                   <div>
                     {m.meeting_url ? (
@@ -432,12 +432,12 @@ export function MeetingsPage() {
                           <ExternalLink className="h-2.5 w-2.5 opacity-70" />
                         </a>
                       ) : (
-                        <span className="text-[10px] font-mono text-slate-500">
+                        <span className="text-[11px] font-mono text-slate-500">
                           Accept invite to join
                         </span>
                       )
                     ) : (
-                      <span className="text-[10px] font-mono text-slate-500 italic">
+                      <span className="text-[11px] font-mono text-slate-500 italic">
                         In-person sync
                       </span>
                     )}
@@ -446,32 +446,32 @@ export function MeetingsPage() {
                   {/* Right: RSVP controls */}
                   <div>
                     {isCreator ? (
-                      <span className="text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 font-semibold flex items-center gap-1">
+                      <span className="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 font-semibold flex items-center gap-1">
                         <Crown className="h-3 w-3" />
                         <span>Host</span>
                       </span>
                     ) : myRsvp === 'accepted' ? (
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                           <CheckCircle className="h-3 w-3" />
                           <span>Attending</span>
                         </span>
                         <button
                           onClick={() => handleOpenDeclineModal(m)}
-                          className="text-[10px] font-mono text-slate-400 hover:text-rose-400 px-1.5 py-0.5 rounded transition-colors"
+                          className="text-[11px] font-mono text-slate-400 hover:text-rose-400 px-1.5 py-0.5 rounded transition-colors"
                         >
                           Decline
                         </button>
                       </div>
                     ) : myRsvp === 'declined' ? (
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono text-rose-400 flex items-center gap-1 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
+                        <span className="text-[11px] font-mono text-rose-400 flex items-center gap-1 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
                           <XCircle className="h-3 w-3" />
                           <span>Declined</span>
                         </span>
                         <button
                           onClick={() => handleAcceptMeeting(m)}
-                          className="text-[10px] font-mono text-slate-400 hover:text-emerald-400 px-1.5 py-0.5 rounded transition-colors"
+                          className="text-[11px] font-mono text-slate-400 hover:text-emerald-400 px-1.5 py-0.5 rounded transition-colors"
                         >
                           Accept
                         </button>
@@ -480,14 +480,14 @@ export function MeetingsPage() {
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => handleAcceptMeeting(m)}
-                          className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono font-medium transition-colors shadow-sm"
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[12px] font-mono font-medium transition-colors shadow-sm"
                         >
                           <Check className="h-3 w-3 stroke-[2.5]" />
                           <span>Accept</span>
                         </button>
                         <button
                           onClick={() => handleOpenDeclineModal(m)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#121620] hover:bg-rose-950/40 text-slate-300 hover:text-rose-300 border border-[#232a3a] hover:border-rose-500/30 text-[11px] font-mono transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-elevated hover:bg-rose-950/40 text-slate-300 hover:text-rose-300 border border-line-strong hover:border-rose-500/30 text-[12px] font-mono transition-colors"
                         >
                           <X className="h-3 w-3" />
                           <span>Decline</span>
@@ -504,8 +504,8 @@ export function MeetingsPage() {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
-        <DialogContent className="max-w-md bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-md bg-surface border border-line-strong p-5 shadow-2xl rounded-xl">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
               <Trash2 className="h-4 w-4" />
             </div>
@@ -513,17 +513,17 @@ export function MeetingsPage() {
               <DialogTitle className="text-sm font-semibold text-white">
                 Delete Meeting
               </DialogTitle>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[12px] text-slate-400">
                 This action will remove the meeting for all invited attendees.
               </p>
             </div>
           </div>
 
           <div className="space-y-3 pt-2 text-xs">
-            <div className="p-3 rounded-lg bg-[#161b22] border border-[#30363d] space-y-1">
+            <div className="p-3 rounded-lg bg-elevated border border-line-strong space-y-1">
               <p className="text-sm font-semibold text-white">{meetingToDelete?.title}</p>
               {meetingToDelete && (
-                <p className="text-[11px] text-slate-400 font-mono">
+                <p className="text-[12px] text-slate-400 font-mono">
                   {formatDate(meetingToDelete.start_time, 'EEE, dd MMM yyyy')} • {formatTime(meetingToDelete.start_time)}
                 </p>
               )}
@@ -534,7 +534,7 @@ export function MeetingsPage() {
             </p>
           </div>
 
-          <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+          <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
             <Button
               type="button"
               variant="outline"
@@ -543,7 +543,7 @@ export function MeetingsPage() {
                 setDeleteModalOpen(false);
                 setMeetingToDelete(null);
               }}
-              className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d]"
+              className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line"
             >
               Cancel
             </Button>
@@ -561,8 +561,8 @@ export function MeetingsPage() {
 
       {/* Decline Reason Dialog */}
       <Dialog open={declineModalOpen} onOpenChange={setDeclineModalOpen}>
-        <DialogContent className="max-w-md bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-md bg-surface border border-line-strong p-5 shadow-2xl rounded-xl">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
               <XCircle className="h-4 w-4" />
             </div>
@@ -570,7 +570,7 @@ export function MeetingsPage() {
               <DialogTitle className="text-sm font-semibold text-white">
                 Decline Invitation
               </DialogTitle>
-              <p className="text-[11px] text-slate-400 truncate max-w-[280px]">
+              <p className="text-[12px] text-slate-400 truncate max-w-[280px]">
                 {targetMeeting?.title}
               </p>
             </div>
@@ -587,10 +587,10 @@ export function MeetingsPage() {
                     key={reason}
                     type="button"
                     onClick={() => setDeclineReason(reason)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-mono transition-all border ${
+                    className={`px-2.5 py-1 rounded-full text-[12px] font-mono transition-all border ${
                       declineReason === reason
                         ? 'bg-rose-600 text-white border-rose-500 font-semibold'
-                        : 'bg-[#161b22] border-[#30363d] text-slate-400 hover:text-white hover:border-[#484f58]'
+                        : 'bg-elevated border-line-strong text-slate-400 hover:text-white hover:border-[#484f58]'
                     }`}
                   >
                     {reason}
@@ -608,12 +608,12 @@ export function MeetingsPage() {
                 rows={2}
                 value={declineReason}
                 onChange={(e) => setDeclineReason(e.target.value)}
-                className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-rose-500"
+                className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-rose-500"
               />
             </div>
           </div>
 
-          <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+          <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
             <Button
               type="button"
               variant="outline"
@@ -623,7 +623,7 @@ export function MeetingsPage() {
                 setTargetMeeting(null);
                 setDeclineReason('');
               }}
-              className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d]"
+              className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line"
             >
               Cancel
             </Button>
@@ -641,8 +641,8 @@ export function MeetingsPage() {
 
       {/* Attendee Roster Modal */}
       <Dialog open={rosterModalOpen} onOpenChange={setRosterModalOpen}>
-        <DialogContent className="max-w-md bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center gap-2.5 pb-3 border-b border-[#21262d]">
+        <DialogContent className="max-w-md bg-surface border border-line-strong p-5 shadow-2xl rounded-xl max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center gap-2.5 pb-3 border-b border-line-strong">
             <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Users className="h-4 w-4" />
             </div>
@@ -650,7 +650,7 @@ export function MeetingsPage() {
               <DialogTitle className="text-sm font-semibold text-white">
                 Attendees & Responses
               </DialogTitle>
-              <p className="text-[11px] text-slate-400 truncate max-w-[280px]">
+              <p className="text-[12px] text-slate-400 truncate max-w-[280px]">
                 {rosterMeeting?.title}
               </p>
             </div>
@@ -666,7 +666,7 @@ export function MeetingsPage() {
               return (
                 <div
                   key={p.id || p.employee_id}
-                  className="p-2.5 rounded-lg bg-[#161b22] border border-[#30363d] space-y-1.5"
+                  className="p-2.5 rounded-lg bg-elevated border border-line-strong space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
@@ -674,7 +674,7 @@ export function MeetingsPage() {
                         name={emp?.full_name || 'Member'}
                         avatarUrl={emp?.avatar_url}
                         size="sm"
-                        className="h-6 w-6 text-[10px]"
+                        className="h-6 w-6 text-[11px]"
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
@@ -682,12 +682,12 @@ export function MeetingsPage() {
                             {emp?.full_name || 'Squad Member'}
                           </span>
                           {isHost && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">
                               Host
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] text-slate-400 block truncate">
+                        <span className="text-[11px] text-slate-400 block truncate">
                           {emp?.designation_title || emp?.role?.replace('_', ' ')}
                         </span>
                       </div>
@@ -695,19 +695,19 @@ export function MeetingsPage() {
 
                     <div className="shrink-0">
                       {isAccepted && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
                           <CheckCircle className="h-3 w-3" />
                           <span>Accepted</span>
                         </span>
                       )}
                       {isDeclined && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold">
                           <XCircle className="h-3 w-3" />
                           <span>Declined</span>
                         </span>
                       )}
                       {!isAccepted && !isDeclined && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20">
                           <Clock className="h-3 w-3" />
                           <span>Pending</span>
                         </span>
@@ -717,11 +717,11 @@ export function MeetingsPage() {
 
                   {isDeclined && p.decline_reason && (
                     <div className="p-2 rounded bg-rose-950/20 border border-rose-500/20 text-xs text-rose-300">
-                      <div className="flex items-center gap-1 text-[10px] font-mono text-rose-400 mb-0.5">
+                      <div className="flex items-center gap-1 text-[11px] font-mono text-rose-400 mb-0.5">
                         <MessageSquare className="h-3 w-3" />
                         <span>Reason:</span>
                       </div>
-                      <p className="text-[11px] italic">"{p.decline_reason}"</p>
+                      <p className="text-[12px] italic">"{p.decline_reason}"</p>
                     </div>
                   )}
                 </div>
@@ -729,7 +729,7 @@ export function MeetingsPage() {
             })}
           </div>
 
-          <DialogFooter className="pt-3 border-t border-[#21262d]">
+          <DialogFooter className="pt-3 border-t border-line-strong">
             <Button
               type="button"
               variant="outline"
@@ -738,7 +738,7 @@ export function MeetingsPage() {
                 setRosterModalOpen(false);
                 setRosterMeeting(null);
               }}
-              className="h-8 text-xs border-[#30363d] bg-[#161b22] text-slate-300 hover:bg-[#21262d] w-full"
+              className="h-8 text-xs border-line-strong bg-elevated text-slate-300 hover:bg-line w-full"
             >
               Close
             </Button>

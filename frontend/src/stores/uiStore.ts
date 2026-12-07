@@ -10,7 +10,7 @@ import { persist } from 'zustand/middleware';
 
 export type DensityMode = 'comfortable' | 'compact' | 'ultra';
 export type ThemePreset = 'obsidian' | 'midnight' | 'matrix' | 'amethyst';
-export type AccentColor = 'blue' | 'emerald' | 'violet' | 'amber' | 'rose' | 'cyan';
+export type AccentColor = 'indigo' | 'blue' | 'emerald' | 'violet' | 'amber' | 'rose' | 'cyan';
 export type FontFamily = 'sans' | 'mono' | 'system';
 
 interface UIState {
@@ -56,7 +56,7 @@ export const useUIStore = create<UIState>()(
       shortcutsModalOpen: false,
       densityMode: 'comfortable',
       themePreset: 'obsidian',
-      accentColor: 'blue',
+      accentColor: 'indigo',
       fontFamily: 'sans',
       reducedMotion: false,
       networkStatus: 'online',
@@ -88,6 +88,14 @@ export const useUIStore = create<UIState>()(
     }),
     {
       name: 'worknex_ui_storage',
+      version: 2,
+      // v2.1 redesign: move everyone to the new brand accent and default theme once.
+      migrate: (persisted: any, version) => {
+        if (version < 2 && persisted) {
+          return { ...persisted, accentColor: 'indigo', themePreset: 'obsidian', densityMode: 'comfortable' };
+        }
+        return persisted;
+      },
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
         densityMode: state.densityMode,

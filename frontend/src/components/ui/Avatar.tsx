@@ -16,7 +16,7 @@ const Avatar = React.forwardRef<
   <AvatarPrimitive.Root
     ref={ref}
     className={cn(
-      'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#1b2230] select-none',
+      'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line-strong select-none',
       className
     )}
     {...props}
@@ -43,7 +43,7 @@ const AvatarFallback = React.forwardRef<
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      'flex h-full w-full items-center justify-center rounded-[inherit] bg-[#121622] font-mono font-bold text-slate-200 uppercase leading-none text-center text-xs',
+      'flex h-full w-full items-center justify-center rounded-[inherit] bg-elevated font-mono font-bold text-slate-200 uppercase leading-none text-center text-xs',
       className
     )}
     {...props}
@@ -60,8 +60,8 @@ interface UserAvatarProps {
 
 export function UserAvatar({ name, avatarUrl, className, size = 'md' }: UserAvatarProps) {
   const sizeClasses = {
-    sm: 'h-6 w-6 text-[10px]',
-    md: 'h-8 w-8 text-[11px]',
+    sm: 'h-6 w-6 text-[11px]',
+    md: 'h-8 w-8 text-[12px]',
     lg: 'h-10 w-10 text-xs',
     xl: 'h-14 w-14 text-sm font-bold',
   };

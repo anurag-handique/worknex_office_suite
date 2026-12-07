@@ -6,13 +6,38 @@
  */
 
 import * as React from 'react';
-import { Eye, EyeOff, Loader2, ArrowRight, Download } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CalendarDays,
+  CheckSquare,
+  ChevronDown,
+  Clock,
+  Download,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Users2,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
+import { isSupabaseConfigured } from '@/lib/supabase';
+import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
-import wordmark from '@/assets/worknex-wordmark.png';
+import wordmark from '@/assets/worknex-wordmark-dark.png';
 import appIcon from '@/assets/app-icon.png';
+
+const FEATURES = [
+  { icon: Clock, title: 'Attendance that runs itself', body: 'Punch in, take breaks and see your week at a glance.' },
+  { icon: CheckSquare, title: 'Tasks and projects together', body: 'Kanban boards, standups and meetings in one place.' },
+  { icon: CalendarDays, title: 'Leave without the paperwork', body: 'Apply, approve and plan around holidays in seconds.' },
+  { icon: Users2, title: 'Built for every role', body: 'Employees, managers and admins each get what they need.' },
+];
 
 export function LoginModal() {
   const navigate = useNavigate();
@@ -22,125 +47,123 @@ export function LoginModal() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
+  const [capsLock, setCapsLock] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [helpOpen, setHelpOpen] = React.useState<'first' | 'forgot' | null>(null);
 
   if (isAuthenticated) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
     const cleanEmail = email.trim();
     const cleanPassword = password.trim();
-
     if (!cleanEmail || !cleanPassword) {
-      setError('Please enter your email and password');
+      setError('Enter your work email and password to continue.');
       return;
     }
-
     setSubmitting(true);
     const result = await login(cleanEmail, cleanPassword);
     setSubmitting(false);
-
     if (result.success) {
-      toast.success('Welcome to WorkNex');
+      toast.success('Signed in. Welcome to WorkNex!');
       fetchSupabaseData();
     } else {
-      setError(result.error || 'Invalid credentials. Please verify your email and password.');
+      setError(result.error || 'That email and password do not match. Please try again.');
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col md:flex-row items-stretch justify-between bg-[#07090e] select-none animate-in fade-in-0 duration-200 overflow-hidden">
-      
-      {/* Left Section: Full Height Neumorphic Oval Panel Extended to the Right */}
-      <div
-        className="w-full md:w-[55%] lg:w-[56%] h-full bg-gradient-to-r from-white via-[#fcfdfe] to-[#f1f4f9] border-r border-slate-200/40 rounded-b-[40px] md:rounded-b-none flex flex-col justify-between p-6 sm:p-10 lg:p-12 relative select-none z-20"
-        style={{
-          borderTopRightRadius: '300px 50%',
-          borderBottomRightRadius: '300px 50%',
-          boxShadow: '22px 0px 50px rgba(0,0,0,0.7), 8px 0px 20px rgba(0,0,0,0.45), inset -10px 0px 24px rgba(195,205,225,0.4), inset 3px 0px 10px rgba(255,255,255,0.95)',
-        }}
-      >
-        
-        {/* Top spacer / header balance */}
-        <div className="hidden md:block h-6" />
+  const onPasswordKey = (e: React.KeyboardEvent<HTMLInputElement>) => setCapsLock(e.getModifierState?.('CapsLock') ?? false);
+  const busy = submitting || isLoadingAuth;
 
-        {/* Center: Authentic WorkNex Logo */}
-        <div className="flex-1 flex items-center justify-center py-8">
-          <img
-            src={wordmark}
-            alt="WorkNex Logo"
-            className="w-48 sm:w-72 md:w-80 lg:w-[460px] max-w-[500px] object-contain pointer-events-none select-none"
-          />
+  return (
+    <div className="fixed inset-0 z-50 flex select-none overflow-hidden bg-app animate-fade-in">
+      {/* Brand panel */}
+      <aside className="relative hidden w-[52%] flex-col justify-between overflow-hidden border-r border-line p-12 lg:flex">
+        <div className="wnx-mesh absolute inset-0" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgb(255 255 255) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+            maskImage: 'radial-gradient(ellipse at 30% 30%, black 20%, transparent 70%)',
+          }}
+        />
+
+        <img src={wordmark} alt="WorkNex" className="relative w-56 object-contain" draggable={false} />
+
+        <div className="relative max-w-lg animate-rise-in">
+          <h1 className="text-[42px] font-extrabold leading-[1.08] text-white">
+            Your whole workday,
+            <br />
+            <span className="wnx-gradient-text">in one place.</span>
+          </h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-slate-300">
+            WorkNex brings attendance, tasks, standups, meetings and leave together, so your team spends less time on admin and more
+            time on work.
+          </p>
+
+          <div className="mt-9 grid grid-cols-2 gap-3">
+            {FEATURES.map(({ icon: Icon, title, body }) => (
+              <div key={title} className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 backdrop-blur-sm">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                  <Icon className="h-[18px] w-[18px]" />
+                </span>
+                <h3 className="mt-3 text-[13.5px] font-semibold text-white">{title}</h3>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-slate-400">{body}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Bottom of Left Section: Company Details & Neumorphic Version Capsule */}
-        <div className="w-full flex flex-col items-center justify-center gap-2 text-center text-[11px] font-mono text-slate-600 pt-4">
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span>© 2026 WorkNex</span>
-            <span>•</span>
-            <span>
-              Developed by <span className="text-slate-800 font-semibold">Anurag Handique</span>
+        <div className="relative flex items-center justify-between text-xs text-slate-500">
+          <span>
+            © 2026 WorkNex · Designed &amp; developed by <span className="font-semibold text-slate-300">Anurag Handique</span>
+          </span>
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-medium text-slate-400">
+            v{__APP_VERSION__}
+          </span>
+        </div>
+      </aside>
+
+      {/* Sign-in panel */}
+      <main className="relative flex flex-1 items-center justify-center overflow-y-auto p-6 sm:p-10">
+        <div className="wnx-mesh absolute inset-0 opacity-40 lg:hidden" />
+        <div className="relative w-full max-w-[400px] animate-rise-in">
+          <div className="mb-8 flex items-center gap-3 lg:hidden">
+            <img src={appIcon} alt="" className="h-10 w-10 rounded-xl" />
+            <span className="font-display text-xl font-extrabold text-white">
+              Work<span className="wnx-gradient-text">Nex</span>
             </span>
           </div>
 
-          {/* Neumorphic Capsule Badge */}
-          <div className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#f3f4f6] text-[10px] font-mono font-medium text-slate-700 shadow-[2px_2px_4px_#d1d5db,-2px_-2px_4px_#ffffff] border border-slate-200/60 tracking-wider">
-            v{__APP_VERSION__}
-          </div>
-        </div>
+          <h2 className="text-[28px] font-extrabold text-white">Sign in</h2>
+          <p className="mt-1.5 text-sm text-slate-400">Welcome back. Use the work email your administrator registered for you.</p>
 
-      </div>
-
-      {/* Right Section: Dark Area with Centered White Neumorphic Login Card */}
-      <div className="w-full md:w-[45%] lg:w-[44%] h-full flex items-center justify-center p-6 sm:p-8 relative z-10">
-        <div className="w-full max-w-[360px]">
-          <div
-            className="relative overflow-hidden rounded-none border border-slate-200/80 bg-gradient-to-br from-white via-[#fcfdfe] to-[#f2f5f9] p-6 sm:p-7 space-y-5"
-            style={{
-              boxShadow: '20px 20px 48px rgba(0,0,0,0.65), -6px -6px 20px rgba(255,255,255,0.05), inset 1px 1px 2px #ffffff',
-            }}
-          >
-
-            {/* Card Brand Header with Animated Typography */}
-            <div className="relative flex items-center gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none bg-[#f3f5f9] border border-slate-200 p-1.5 shadow-[inset_1px_1px_2px_#d1d5db,inset_-1px_-1px_2px_#ffffff]">
-                <img
-                  src={appIcon}
-                  alt="WorkNex Logo"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center font-mono text-xl tracking-tight leading-none">
-                  <span className="font-extrabold text-slate-900 tracking-wider">
-                    WORK
-                  </span>
-                  <span className="font-black bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500 bg-clip-text text-transparent animate-text-shimmer tracking-widest">
-                    NEX
-                  </span>
-                </div>
-                <p className="text-[10.5px] text-slate-500 font-mono tracking-tight font-medium">
-                  Workforce Management, Simplified.
-                </p>
-              </div>
+          {!isSupabaseConfigured && (
+            <div className="mt-5 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-[12.5px] text-amber-200">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              This copy of WorkNex is not connected to a workspace yet. Contact your administrator.
             </div>
+          )}
 
-            {/* Error Banner */}
-            {error && (
-              <div className="relative rounded-none border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-700 font-mono animate-in fade-in duration-150">
-                {error}
-              </div>
-            )}
+          {error && (
+            <div
+              role="alert"
+              className="mt-5 flex gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-3 text-[12.5px] leading-relaxed text-rose-200 animate-fade-in"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+              <span>{error.replace(/^[A-Za-z ]+: /, '')}</span>
+            </div>
+          )}
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="relative space-y-3.5">
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono uppercase text-slate-600 font-semibold">
-                  Account Email
-                </label>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            <label className="block">
+              <span className="mb-1.5 block text-[13px] font-medium text-slate-300">Work email</span>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                 <input
                   type="email"
                   value={email}
@@ -148,79 +171,137 @@ export function LoginModal() {
                     setEmail(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="name@company.com"
+                  placeholder="you@company.com"
                   autoFocus
                   required
-                  autoComplete="email"
-                  className="h-8 w-full rounded-none border border-slate-300/80 bg-[#f0f3f8] px-3 text-xs text-slate-900 placeholder:text-slate-400 font-mono shadow-[inset_2px_2px_4px_#d1d5db,inset_-2px_-2px_4px_#ffffff] focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600/30 transition-colors"
+                  autoComplete="username"
+                  className="h-12 w-full select-text rounded-xl border border-line-strong bg-surface pl-10 pr-3.5 text-[14px] text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
                 />
               </div>
+            </label>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono uppercase text-slate-600 font-semibold">
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      if (error) setError(null);
-                    }}
-                    placeholder="••••••••••••"
-                    required
-                    autoComplete="current-password"
-                    className="h-8 w-full rounded-none border border-slate-300/80 bg-[#f0f3f8] pl-3 pr-8 text-xs text-slate-900 placeholder:text-slate-400 font-mono shadow-[inset_2px_2px_4px_#d1d5db,inset_-2px_-2px_4px_#ffffff] focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600/30 transition-colors"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    tabIndex={-1}
-                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 transition-colors"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-3.5 w-3.5" />
-                    ) : (
-                      <Eye className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting || isLoadingAuth}
-                className="flex h-8 w-full items-center justify-center gap-1.5 rounded-none bg-blue-600 px-4 text-xs font-semibold text-white font-mono hover:bg-blue-500 active:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-[2px_2px_6px_rgba(37,99,235,0.4)] mt-1"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Signing In...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </>
-                )}
-              </button>
-
-              <div className="pt-2 text-center border-t border-slate-200/60 mt-4">
+            <label className="block">
+              <span className="mb-1.5 flex items-center justify-between text-[13px] font-medium text-slate-300">
+                Password
                 <button
                   type="button"
-                  onClick={() => navigate('/download')}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-500 hover:text-blue-600 transition-colors"
+                  onClick={() => setHelpOpen(helpOpen === 'forgot' ? null : 'forgot')}
+                  className="text-[12.5px] font-medium text-blue-300 hover:text-blue-200"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Download Desktop App (.dmg / .exe)</span>
+                  Forgot password?
+                </button>
+              </span>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError(null);
+                  }}
+                  onKeyDown={onPasswordKey}
+                  onKeyUp={onPasswordKey}
+                  placeholder="Enter your password"
+                  required
+                  autoComplete="current-password"
+                  className="h-12 w-full select-text rounded-xl border border-line-strong bg-surface pl-10 pr-11 text-[14px] text-white placeholder:text-slate-500 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-elevated hover:text-white"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-            </form>
+              {capsLock && (
+                <span className="mt-1.5 flex items-center gap-1.5 text-[12px] text-amber-300">
+                  <AlertCircle className="h-3.5 w-3.5" /> Caps Lock is on
+                </span>
+              )}
+            </label>
+
+            {helpOpen === 'forgot' && (
+              <div className="rounded-xl border border-line-strong bg-surface p-4 text-[12.5px] leading-relaxed text-slate-300 animate-fade-in">
+                <div className="mb-1 flex items-center gap-2 font-semibold text-white">
+                  <KeyRound className="h-4 w-4 text-blue-300" /> Reset your password
+                </div>
+                Passwords are managed by your organisation. Ask your WorkNex administrator to set a new temporary password for you. You will
+                choose your own password the next time you sign in.
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-[14px] font-semibold text-white shadow-glow transition hover:bg-blue-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {busy ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Signing in…
+                </>
+              ) : (
+                <>
+                  Sign in <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* First-time help */}
+          <div className="mt-6 overflow-hidden rounded-xl border border-line-strong/80 bg-surface/70">
+            <button
+              type="button"
+              onClick={() => setHelpOpen(helpOpen === 'first' ? null : 'first')}
+              className="flex w-full items-center justify-between px-4 py-3 text-left"
+              aria-expanded={helpOpen === 'first'}
+            >
+              <span className="flex items-center gap-2.5 text-[13px] font-semibold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
+                First time signing in?
+              </span>
+              <ChevronDown className={cn('h-4 w-4 text-slate-400 transition-transform', helpOpen === 'first' && 'rotate-180')} />
+            </button>
+            {helpOpen === 'first' && (
+              <ol className="space-y-3 border-t border-line-strong/70 px-4 py-4 animate-fade-in">
+                {[
+                  ['Use your work email', 'The address your administrator added you with.'],
+                  ['Enter your temporary password', 'Your administrator shares it with you when your account is created.'],
+                  ['Choose your own password', 'We will ask you to set a private password, then show you around.'],
+                ].map(([t, b], i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-[12px] font-bold text-blue-300">
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block text-[13px] font-medium text-white">{t}</span>
+                      <span className="block text-[12px] text-slate-400">{b}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+
+          <div className="mt-8 flex items-center justify-between text-[12.5px] text-slate-500">
+            <button
+              type="button"
+              onClick={() => navigate('/download')}
+              className="inline-flex items-center gap-1.5 transition hover:text-slate-200"
+            >
+              <Download className="h-3.5 w-3.5" /> Get the desktop app
+            </button>
+            <span className="lg:hidden">v{__APP_VERSION__}</span>
+            <span className="hidden items-center gap-1.5 lg:inline-flex">
+              <Lock className="h-3.5 w-3.5" /> Secure sign-in
+            </span>
           </div>
         </div>
-      </div>
-
+      </main>
     </div>
   );
 }

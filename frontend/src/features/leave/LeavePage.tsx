@@ -152,7 +152,7 @@ export function LeavePage() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <h1 className="text-base font-bold text-white tracking-tight font-mono">
             LEAVE ENTITLEMENTS & HOLIDAYS
@@ -183,7 +183,7 @@ export function LeavePage() {
 
           return (
             <div key={type.id} className="desktop-panel rounded-lg p-3 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <div className="flex items-center justify-between text-[12px] font-mono text-slate-400">
                 <span>{type.name.toUpperCase()} ({type.code})</span>
                 <Icon className="h-3.5 w-3.5 text-blue-400" />
               </div>
@@ -191,7 +191,7 @@ export function LeavePage() {
                 <span className="text-3xl font-bold font-mono text-white">{balance}</span>
                 <span className="text-xs text-slate-400 font-mono ml-1">/ {type.default_days} DAYS</span>
               </div>
-              <div className="text-[10px] text-slate-400 font-mono flex justify-between pt-1 border-t border-[#1a1f2b]">
+              <div className="text-[11px] text-slate-400 font-mono flex justify-between pt-1 border-t border-line-strong">
                 <span>{used}d utilized</span>
                 <span className="text-emerald-400">PAID</span>
               </div>
@@ -202,13 +202,13 @@ export function LeavePage() {
 
       {/* Tabs */}
       <Tabs defaultValue="my-leaves" className="space-y-3">
-        <TabsList className="bg-[#0c0e15] border border-[#1b202c] h-8 p-0.5">
+        <TabsList className="bg-surface rounded-lg border border-line-strong h-8 p-0.5">
           <TabsTrigger value="my-leaves" className="text-xs font-mono h-7">My Leave Applications</TabsTrigger>
           {isManagerOrAdmin && (
             <TabsTrigger value="approvals" className="text-xs font-mono h-7 gap-1.5">
               <span>Approval Queue</span>
               {pendingManagerApprovals.length > 0 && (
-                <span className="bg-amber-500/20 text-amber-300 px-1 py-0.2 rounded text-[10px]">
+                <span className="bg-amber-500/20 text-amber-300 px-1 py-0.2 rounded text-[11px]">
                   {pendingManagerApprovals.length}
                 </span>
               )}
@@ -221,7 +221,7 @@ export function LeavePage() {
         <TabsContent value="my-leaves">
           <div className="desktop-panel rounded overflow-hidden">
             <table className="w-full text-left text-xs">
-              <thead className="desktop-table-header uppercase font-mono text-[10px] text-slate-400">
+              <thead className="desktop-table-header uppercase font-mono text-[11px] text-slate-400">
                 <tr>
                   <th className="py-2 px-3">Leave Category</th>
                   <th className="py-2 px-3">Duration</th>
@@ -231,7 +231,7 @@ export function LeavePage() {
                   <th className="py-2 px-3">Approver Remarks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#171b26]">
+              <tbody className="divide-y divide-line">
                 {myLeaves.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-6 text-center text-slate-400 text-xs font-mono">
@@ -258,7 +258,7 @@ export function LeavePage() {
                           {req.reason}
                         </td>
                         <td className="py-2 px-3">
-                          <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded border uppercase ${stat.text} ${stat.border}`}>
+                          <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded border uppercase ${stat.text} ${stat.border}`}>
                             {req.status}
                           </span>
                         </td>
@@ -290,19 +290,19 @@ export function LeavePage() {
                   return (
                     <div
                       key={req.id}
-                      className="flex items-center justify-between p-3 rounded bg-[#0c0e15] border border-[#1b202c] text-xs"
+                      className="flex items-center justify-between p-3 rounded bg-surface border border-line-strong text-xs"
                     >
                       <div className="flex items-center gap-3">
                         <UserAvatar name={applicant?.full_name || 'Team Member'} avatarUrl={applicant?.avatar_url} size="sm" />
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-white">{applicant?.full_name}</span>
-                            <span className="text-[10px] font-mono text-blue-400">
+                            <span className="text-[11px] font-mono text-blue-400">
                               {lType?.code} ({req.total_days}d)
                             </span>
                           </div>
-                          <p className="text-slate-300 text-[11px] mt-0.5">{req.reason}</p>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <p className="text-slate-300 text-[12px] mt-0.5">{req.reason}</p>
+                          <span className="text-[11px] font-mono text-slate-400">
                             {formatDate(req.start_date)} to {formatDate(req.end_date)}
                           </span>
                         </div>
@@ -314,7 +314,7 @@ export function LeavePage() {
                             reviewLeaveRequest(req.id, 'rejected', currentUser.id, 'Rejected by manager');
                             toast.error('Rejected');
                           }}
-                          className="text-[10px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2.5 py-1 rounded font-mono"
+                          className="text-[11px] bg-rose-600/20 text-rose-300 border border-rose-600/30 px-2.5 py-1 rounded font-mono"
                         >
                           Reject
                         </button>
@@ -323,7 +323,7 @@ export function LeavePage() {
                             reviewLeaveRequest(req.id, 'approved', currentUser.id, 'Approved by manager');
                             toast.success('Approved');
                           }}
-                          className="text-[10px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2.5 py-1 rounded font-mono"
+                          className="text-[11px] bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 px-2.5 py-1 rounded font-mono"
                         >
                           Approve
                         </button>
@@ -339,20 +339,20 @@ export function LeavePage() {
         {/* Tab 3: Holidays & Saturday Schedule */}
         <TabsContent value="holidays" className="space-y-3">
           {/* Saturday Policy Summary Banner */}
-          <div className="desktop-panel rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-blue-950/40 bg-[#0e121a]">
+          <div className="desktop-panel rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-blue-950/40 bg-surface">
             <div className="flex items-center gap-2.5">
               <CalendarDays className="h-4 w-4 text-blue-400 shrink-0" />
               <div>
                 <span className="text-xs font-bold text-white block">
                   Saturday Schedule Policy: {attendancePolicy.saturday_off_rule === '3rd_4th' ? '3rd & 4th Saturdays OFF' : attendancePolicy.saturday_off_rule === '2nd_4th' ? '2nd & 4th Saturdays OFF' : attendancePolicy.saturday_off_rule === 'all' ? 'All Saturdays OFF' : 'All Saturdays Working'}
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono">
+                <span className="text-[11px] text-slate-400 font-mono">
                   1st, 2nd, and 5th Saturdays are regular working days unless declared off.
                 </span>
               </div>
             </div>
             {activeOverrides.length > 0 && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold self-start sm:self-auto">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold self-start sm:self-auto">
                 {activeOverrides.length} Urgent Work Saturday(s) Active
               </span>
             )}
@@ -361,7 +361,7 @@ export function LeavePage() {
           {/* Active Working Saturday Overrides (if any) */}
           {activeOverrides.length > 0 && (
             <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase text-purple-400 font-bold tracking-wider block">
+              <span className="text-[11px] font-mono uppercase text-purple-400 font-bold tracking-wider block">
                 Urgent Working Saturdays (Enabled by Super Admin)
               </span>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -375,17 +375,17 @@ export function LeavePage() {
                         <span className="font-bold text-white text-xs font-mono">
                           {formatDate(dateStr, 'dd MMMM yyyy')}
                         </span>
-                        <span className="text-[9px] font-mono text-purple-300 bg-purple-500/20 px-1.5 py-0.2 rounded border border-purple-500/30 uppercase font-bold">
+                        <span className="text-[10px] font-mono text-purple-300 bg-purple-500/20 px-1.5 py-0.2 rounded border border-purple-500/30 uppercase font-bold">
                           URGENT WORKDAY
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-slate-400 mt-0.5">
                         Active shift — standard punch-in and attendance expected.
                       </p>
                     </div>
                     <div className="text-right font-mono">
                       <span className="text-xs font-bold text-purple-400 block">{formatDate(dateStr, 'dd MMM')}</span>
-                      <span className="text-[10px] text-slate-400 uppercase">Saturday</span>
+                      <span className="text-[11px] text-slate-400 uppercase">Saturday</span>
                     </div>
                   </div>
                 ))}
@@ -400,7 +400,7 @@ export function LeavePage() {
                 <span className="text-xs font-mono uppercase text-slate-300 font-bold tracking-wider block">
                   Official 2026 Gazetted & Company Holidays
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">
                   {holidays.length} Days
                 </span>
               </div>
@@ -414,7 +414,7 @@ export function LeavePage() {
                     placeholder="Filter holidays..."
                     value={holidaySearch}
                     onChange={(e) => setHolidaySearch(e.target.value)}
-                    className="w-full h-8 bg-[#0e121a] border border-[#1b202c] rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
+                    className="w-full h-8 bg-surface border border-line-strong rounded-full pl-9 pr-4 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all shadow-inner"
                   />
                 </div>
 
@@ -435,17 +435,17 @@ export function LeavePage() {
             {/* Holiday Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {filteredHolidays.length === 0 ? (
-                <div className="col-span-2 p-8 text-center text-xs text-slate-500 font-mono rounded-lg border border-[#1b202c] bg-[#0c0e15]">
+                <div className="col-span-2 p-8 text-center text-xs text-slate-500 font-mono rounded-lg border border-line-strong bg-surface">
                   No holidays match your search filter.
                 </div>
               ) : (
                 filteredHolidays.map((h) => (
-                  <div key={h.id} className="desktop-panel rounded-lg p-3 flex items-center justify-between group hover:border-[#2a3449] transition-colors">
+                  <div key={h.id} className="desktop-panel rounded-lg p-3 flex items-center justify-between group hover:border-line-strong transition-colors">
                     <div className="space-y-1 pr-2 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white text-xs truncate">{h.name}</span>
                         <span
-                          className={`text-[9px] font-mono px-1.5 py-0.2 rounded border uppercase font-bold shrink-0 ${
+                          className={`text-[10px] font-mono px-1.5 py-0.2 rounded border uppercase font-bold shrink-0 ${
                             h.is_optional
                               ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
                               : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
@@ -454,18 +454,18 @@ export function LeavePage() {
                           {h.is_optional ? 'OPTIONAL' : 'OFFICIAL'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 truncate">{h.description || 'Gazetted Company Holiday'}</p>
+                      <p className="text-[12px] text-slate-400 truncate">{h.description || 'Gazetted Company Holiday'}</p>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right font-mono">
                         <span className="text-xs font-bold text-blue-400 block">{formatDate(h.holiday_date, 'dd MMM')}</span>
-                        <span className="text-[10px] text-slate-400 uppercase">{formatDate(h.holiday_date, 'EEEE')}</span>
+                        <span className="text-[11px] text-slate-400 uppercase">{formatDate(h.holiday_date, 'EEEE')}</span>
                       </div>
 
                       {/* Admin Controls */}
                       {isSuperAdminOrAdmin && (
-                        <div className="flex items-center gap-1 pl-2 border-l border-[#1b202c]">
+                        <div className="flex items-center gap-1 pl-2 border-l border-line-strong">
                           <button
                             onClick={() => openEditHolidayModal(h)}
                             title="Edit Holiday"
@@ -494,8 +494,8 @@ export function LeavePage() {
       {/* Admin Add / Edit Holiday Modal */}
       {isSuperAdminOrAdmin && (
         <Dialog open={holidayModalOpen} onOpenChange={setHolidayModalOpen}>
-          <DialogContent className="max-w-md bg-[#0d1117] border border-[#21262d] p-5 shadow-2xl rounded-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#21262d] pr-8">
+          <DialogContent className="max-w-md bg-surface border border-line-strong p-5 shadow-2xl rounded-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-line-strong pr-8">
               <div className="flex items-center gap-2.5">
                 <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                   <Calendar className="h-4 w-4 text-blue-400" />
@@ -504,7 +504,7 @@ export function LeavePage() {
                   <DialogTitle className="text-sm font-semibold text-white">
                     {editingHoliday ? 'Edit Company Holiday' : 'Add Official Holiday'}
                   </DialogTitle>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[12px] text-slate-400">
                     Managed by Super Admin & Administrative team
                   </p>
                 </div>
@@ -520,7 +520,7 @@ export function LeavePage() {
                   placeholder="e.g. Independence Day / Diwali"
                   value={holidayName}
                   onChange={(e) => setHolidayName(e.target.value)}
-                  className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                  className="h-8 bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                   required
                 />
               </div>
@@ -534,7 +534,7 @@ export function LeavePage() {
                     type="date"
                     value={holidayDate}
                     onChange={(e) => setHolidayDate(e.target.value)}
-                    className="h-8 bg-[#161b22] border-[#30363d] text-xs text-slate-100 rounded-lg focus:border-blue-500"
+                    className="h-8 bg-elevated border-line-strong text-xs text-slate-100 rounded-lg focus:border-blue-500"
                     required
                   />
                 </div>
@@ -546,7 +546,7 @@ export function LeavePage() {
                   <select
                     value={holidayOptional ? 'optional' : 'official'}
                     onChange={(e) => setHolidayOptional(e.target.value === 'optional')}
-                    className="w-full h-8 bg-[#161b22] border border-[#30363d] rounded-lg px-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+                    className="w-full h-8 bg-elevated border border-line-strong rounded-lg px-2 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
                   >
                     <option value="official">Official / Gazetted</option>
                     <option value="optional">Optional / Restricted</option>
@@ -563,17 +563,17 @@ export function LeavePage() {
                   value={holidayDesc}
                   onChange={(e) => setHolidayDesc(e.target.value)}
                   rows={2}
-                  className="bg-[#161b22] border-[#30363d] text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
+                  className="bg-elevated border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-lg focus:border-blue-500"
                 />
               </div>
 
-              <DialogFooter className="pt-3 border-t border-[#21262d] flex items-center justify-between sm:justify-between w-full">
+              <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => setHolidayModalOpen(false)}
-                  className="h-8 text-xs border-[#30363d] bg-[#161b22] hover:bg-[#21262d] text-slate-300"
+                  className="h-8 text-xs border-line-strong bg-elevated hover:bg-line text-slate-300"
                 >
                   Cancel
                 </Button>

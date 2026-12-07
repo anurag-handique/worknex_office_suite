@@ -309,17 +309,17 @@ export function TeamPage() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-base font-bold text-white tracking-tight font-mono">
               EMPLOYEE DIRECTORY & ROSTER
             </h1>
-            <span className="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
               {profiles.length} Staff Members
             </span>
             {isSuperAdmin && (
-              <span className="font-mono text-[10px] text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded flex items-center gap-1">
+              <span className="font-mono text-[11px] text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded flex items-center gap-1">
                 <ShieldCheck className="h-3 w-3" /> SUPER ADMIN CONTROL
               </span>
             )}
@@ -335,7 +335,7 @@ export function TeamPage() {
               variant="outline"
               size="sm"
               onClick={() => setDeptModalOpen(true)}
-              className="h-7 text-xs border-[#222837] bg-[#12151e] hover:bg-[#181d28] gap-1.5 font-mono"
+              className="h-7 text-xs border-line-strong bg-elevated hover:bg-line gap-1.5 font-mono"
             >
               <FolderPlus className="h-3.5 w-3.5 text-blue-400" />
               <span>Add Department</span>
@@ -351,7 +351,7 @@ export function TeamPage() {
             </Button>
           </div>
         ) : (
-          <div className="text-[11px] font-mono text-slate-500 bg-[#0c0e15] px-3 py-1 rounded border border-[#1b202c] flex items-center gap-1.5">
+          <div className="text-[12px] font-mono text-slate-500 bg-surface px-3 py-1 rounded border border-line-strong flex items-center gap-1.5">
             <Lock className="h-3.5 w-3.5 text-amber-400" />
             <span>Employee management restricted to Administrators</span>
           </div>
@@ -359,21 +359,21 @@ export function TeamPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 p-2 rounded bg-[#0c0e15] border border-[#1b202c] text-xs">
+      <div className="flex flex-wrap items-center gap-2 p-2 rounded bg-surface border border-line-strong text-xs">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
           <input
             placeholder="Search roster by name, designation, email, role, or location..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-8 w-full rounded-full border border-[#1b202c] bg-[#11141c] pl-9 pr-3 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+            className="h-8 w-full rounded-full border border-line-strong bg-elevated pl-9 pr-3 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
           />
         </div>
 
         <select
           value={selectedDept}
           onChange={(e) => setSelectedDept(e.target.value)}
-          className="h-7 rounded border border-[#1b202c] bg-[#11141c] px-2 text-[11px] text-slate-300 font-mono focus:outline-none"
+          className="h-7 rounded border border-line-strong bg-elevated px-2 text-[12px] text-slate-300 font-mono focus:outline-none"
         >
           <option value="all">ALL DEPARTMENTS ({departments.length})</option>
           {departments.map((d) => (
@@ -398,7 +398,7 @@ export function TeamPage() {
           return (
             <div
               key={member.id}
-              className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between space-y-3 group hover:border-[#2a3449] transition-all"
+              className="desktop-panel rounded-lg p-3.5 flex flex-col justify-between space-y-3 group hover:border-line-strong transition-all"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between">
@@ -411,7 +411,7 @@ export function TeamPage() {
                     />
                     <div>
                       <div className="font-bold text-xs text-white">{member.full_name}</div>
-                      <div className="text-[11px] text-blue-400 font-mono font-medium truncate max-w-[170px]" title={displayDesignation}>
+                      <div className="text-[12px] text-blue-400 font-mono font-medium truncate max-w-[170px]" title={displayDesignation}>
                         {displayDesignation}
                       </div>
                     </div>
@@ -419,7 +419,7 @@ export function TeamPage() {
 
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border ${
+                      className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border ${
                         member.employment_status === 'active'
                           ? 'bg-emerald-950/40 text-emerald-400 border-emerald-900/50'
                           : 'bg-amber-950/40 text-amber-400 border-amber-900/50'
@@ -431,18 +431,18 @@ export function TeamPage() {
                 </div>
 
                 <div className="space-y-1.5 text-xs text-slate-300">
-                  <div className="flex items-center gap-1.5 text-[11px]">
+                  <div className="flex items-center gap-1.5 text-[12px]">
                     <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                     <span className="truncate font-mono text-slate-300">{member.email}</span>
                   </div>
                   {dept && (
-                    <div className="flex items-center gap-1.5 text-[11px]">
+                    <div className="flex items-center gap-1.5 text-[12px]">
                       <Building className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                       <span className="truncate text-slate-300">{dept.name}</span>
                     </div>
                   )}
                   {member.phone && (
-                    <div className="flex items-center gap-1.5 text-[11px]">
+                    <div className="flex items-center gap-1.5 text-[12px]">
                       <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                       <span className="font-mono text-slate-300">{member.phone}</span>
                     </div>
@@ -451,10 +451,10 @@ export function TeamPage() {
               </div>
 
               {/* Card Footer with Location Badge & Super Admin Action Controls */}
-              <div className="pt-2.5 border-t border-[#1b202c] flex items-center justify-between text-[10px] font-mono">
+              <div className="pt-2.5 border-t border-line-strong flex items-center justify-between text-[11px] font-mono">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border ${
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold border ${
                       isHybrid
                         ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
                         : isWFH
@@ -484,7 +484,7 @@ export function TeamPage() {
                       type="button"
                       onClick={() => handleOpenEdit(member)}
                       title="Edit Employee"
-                      className="p-1 rounded bg-[#131722] hover:bg-blue-600/20 hover:text-blue-400 text-slate-400 border border-[#202636] transition-colors flex items-center gap-1 text-[10px] px-1.5"
+                      className="p-1 rounded bg-elevated hover:bg-blue-600/20 hover:text-blue-400 text-slate-400 border border-line-strong transition-colors flex items-center gap-1 text-[11px] px-1.5"
                     >
                       <Edit2 className="h-3 w-3" />
                       <span>Edit</span>
@@ -495,7 +495,7 @@ export function TeamPage() {
                         type="button"
                         onClick={() => handleOpenDelete(member)}
                         title="Remove Employee"
-                        className="p-1 rounded bg-[#131722] hover:bg-rose-600/20 hover:text-rose-400 text-slate-400 border border-[#202636] transition-colors flex items-center gap-1 text-[10px] px-1.5"
+                        className="p-1 rounded bg-elevated hover:bg-rose-600/20 hover:text-rose-400 text-slate-400 border border-line-strong transition-colors flex items-center gap-1 text-[11px] px-1.5"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -512,8 +512,8 @@ export function TeamPage() {
 
       {/* 1. Add Member Modal */}
       <Dialog open={addModalOpen} onOpenChange={setAddModalOpen}>
-        <DialogContent className="max-w-md bg-[#0e1118] border-[#1f2533] p-5 text-xs text-slate-200 shadow-2xl">
-          <DialogHeader className="border-b border-[#1b202c] pb-3">
+        <DialogContent className="max-w-md bg-surface border-line-strong p-5 text-xs text-slate-200 shadow-2xl">
+          <DialogHeader className="border-b border-line-strong pb-3">
             <DialogTitle className="text-base text-white font-mono flex items-center gap-2">
               <Plus className="h-4 w-4 text-blue-400" />
               <span>ONBOARD TEAM MEMBER</span>
@@ -522,34 +522,34 @@ export function TeamPage() {
 
           <form onSubmit={handleAddSubmit} className="space-y-3 pt-2">
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Full Name</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Full Name</label>
               <Input
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Rahul Sharma"
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Work Email (Login ID)</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Work Email (Login ID)</label>
               <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="employee@company.com"
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Designation / Job Title</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Designation / Job Title</label>
               <select
                 value={designationTitle}
                 onChange={(e) => setDesignationTitle(e.target.value)}
-                className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
               >
                 <option value="">Select Designation...</option>
                 {designations.map((d) => (
@@ -563,7 +563,7 @@ export function TeamPage() {
                   value={customDesignation}
                   onChange={(e) => setCustomDesignation(e.target.value)}
                   placeholder="e.g. AI Research Scientist, Mobile Lead..."
-                  className="h-7 mt-1.5 bg-[#0b0e14] border-blue-500/50 text-xs font-mono"
+                  className="h-7 mt-1.5 bg-surface border-blue-500/50 text-xs font-mono"
                   autoFocus
                   required
                 />
@@ -571,14 +571,14 @@ export function TeamPage() {
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Initial Login Password</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Initial Login Password</label>
               <div className="relative mt-1">
                 <Input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 6 characters (e.g. WorkNex@2026)"
-                  className="h-7 bg-[#0b0e14] border-[#1b202c] text-xs font-mono pr-8"
+                  className="h-7 bg-surface border-line-strong text-xs font-mono pr-8"
                   required
                 />
                 <button
@@ -590,18 +590,18 @@ export function TeamPage() {
                   {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 </button>
               </div>
-              <p className="text-[10px] text-slate-500 font-mono mt-0.5">
+              <p className="text-[11px] text-slate-500 font-mono mt-0.5">
                 The employee will use this password to sign in to the WorkNex portal.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Role</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Role</label>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as any)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="employee">Employee</option>
                   <option value="manager">Manager</option>
@@ -612,11 +612,11 @@ export function TeamPage() {
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-mono uppercase text-slate-400">Department</label>
+                  <label className="text-[11px] font-mono uppercase text-slate-400">Department</label>
                   <button
                     type="button"
                     onClick={() => setDeptModalOpen(true)}
-                    className="text-[10px] font-mono text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-0.5"
+                    className="text-[11px] font-mono text-blue-400 hover:text-blue-300 hover:underline flex items-center gap-0.5"
                   >
                     <FolderPlus className="h-3 w-3" />
                     <span>+ New Dept</span>
@@ -625,7 +625,7 @@ export function TeamPage() {
                 <select
                   value={selectedDeptOption}
                   onChange={(e) => setSelectedDeptOption(e.target.value)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="">Select Department...</option>
                   {departments.map((d) => (
@@ -641,7 +641,7 @@ export function TeamPage() {
                     value={customDeptName}
                     onChange={(e) => setCustomDeptName(e.target.value)}
                     placeholder="Type new department name..."
-                    className="h-7 mt-1.5 bg-[#0b0e14] border-blue-500/50 text-xs font-mono"
+                    className="h-7 mt-1.5 bg-surface border-blue-500/50 text-xs font-mono"
                     autoFocus
                     required
                   />
@@ -651,9 +651,9 @@ export function TeamPage() {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Phone</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Phone</label>
                 <div className="relative flex items-center mt-1">
-                  <span className="inline-flex h-7 items-center px-2 bg-[#141822] border border-r-0 border-[#1b202c] text-xs font-mono text-slate-400 select-none">
+                  <span className="inline-flex h-7 items-center px-2 bg-elevated rounded-lg border border-r-0 border-line-strong text-xs font-mono text-slate-400 select-none">
                     +91
                   </span>
                   <Input
@@ -665,17 +665,17 @@ export function TeamPage() {
                     }}
                     placeholder="98765 00000"
                     maxLength={10}
-                    className="h-7 rounded-l-none bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                    className="h-7 rounded-l-none bg-surface border-line-strong text-xs font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Work Location</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Work Location</label>
                 <select
                   value={workLocation}
                   onChange={(e) => setWorkLocation(e.target.value as any)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="Office">Office (Office Premises)</option>
                   <option value="WFH">WFH (Work From Home)</option>
@@ -684,7 +684,7 @@ export function TeamPage() {
               </div>
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#1b202c]">
+            <DialogFooter className="pt-3 border-t border-line-strong">
               <Button
                 type="button"
                 variant="outline"
@@ -717,8 +717,8 @@ export function TeamPage() {
 
       {/* 2. Edit Member Modal */}
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
-        <DialogContent className="max-w-md bg-[#0e1118] border-[#1f2533] p-5 text-xs text-slate-200 shadow-2xl">
-          <DialogHeader className="border-b border-[#1b202c] pb-3">
+        <DialogContent className="max-w-md bg-surface border-line-strong p-5 text-xs text-slate-200 shadow-2xl">
+          <DialogHeader className="border-b border-line-strong pb-3">
             <DialogTitle className="text-base text-white font-mono flex items-center gap-2">
               <Edit2 className="h-4 w-4 text-blue-400" />
               <span>EDIT EMPLOYEE DETAILS</span>
@@ -727,28 +727,28 @@ export function TeamPage() {
 
           <form onSubmit={handleEditSubmit} className="space-y-3 pt-2">
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Full Name</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Full Name</label>
               <Input
                 value={editFullName}
                 onChange={(e) => setEditFullName(e.target.value)}
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Work Email</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Work Email</label>
               <Input
                 type="email"
                 value={editEmail}
                 onChange={(e) => setEditEmail(e.target.value)}
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Designation / Role Title</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Designation / Role Title</label>
               <select
                 value={editDesignationTitle}
                 onChange={(e) => {
@@ -757,7 +757,7 @@ export function TeamPage() {
                     setEditCustomDesignation('');
                   }
                 }}
-                className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 required
               >
                 <option value="">Select Designation...</option>
@@ -780,7 +780,7 @@ export function TeamPage() {
                   value={editCustomDesignation}
                   onChange={(e) => setEditCustomDesignation(e.target.value)}
                   placeholder="e.g. Lead Architect, Senior Developer..."
-                  className="h-7 mt-1.5 bg-[#0b0e14] border-blue-500/50 text-xs font-mono"
+                  className="h-7 mt-1.5 bg-surface border-blue-500/50 text-xs font-mono"
                   autoFocus
                   required
                 />
@@ -789,11 +789,11 @@ export function TeamPage() {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Role</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Role</label>
                 <select
                   value={editRole}
                   onChange={(e) => setEditRole(e.target.value as any)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="employee">Employee</option>
                   <option value="manager">Manager</option>
@@ -803,11 +803,11 @@ export function TeamPage() {
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Department</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Department</label>
                 <select
                   value={editDeptId}
                   onChange={(e) => setEditDeptId(e.target.value)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="">No Department Assigned</option>
                   {departments.map((d) => (
@@ -821,9 +821,9 @@ export function TeamPage() {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Phone</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Phone</label>
                 <div className="relative flex items-center mt-1">
-                  <span className="inline-flex h-7 items-center px-2 bg-[#141822] border border-r-0 border-[#1b202c] text-xs font-mono text-slate-400 select-none">
+                  <span className="inline-flex h-7 items-center px-2 bg-elevated rounded-lg border border-r-0 border-line-strong text-xs font-mono text-slate-400 select-none">
                     +91
                   </span>
                   <Input
@@ -835,17 +835,17 @@ export function TeamPage() {
                     }}
                     placeholder="98765 00000"
                     maxLength={10}
-                    className="h-7 rounded-l-none bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                    className="h-7 rounded-l-none bg-surface border-line-strong text-xs font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400">Work Location</label>
+                <label className="text-[11px] font-mono uppercase text-slate-400">Work Location</label>
                 <select
                   value={editWorkLocation}
                   onChange={(e) => setEditWorkLocation(e.target.value as any)}
-                  className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                  className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
                 >
                   <option value="Office">Office (Office Premises)</option>
                   <option value="WFH">WFH (Work From Home)</option>
@@ -855,11 +855,11 @@ export function TeamPage() {
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Employment Status</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Employment Status</label>
               <select
                 value={editStatus}
                 onChange={(e) => setEditStatus(e.target.value as any)}
-                className="h-7 w-full rounded border border-[#1b202c] bg-[#0b0e14] px-2 text-xs text-white font-mono mt-1"
+                className="h-7 w-full rounded border border-line-strong bg-surface px-2 text-xs text-white font-mono mt-1"
               >
                 <option value="active">Active</option>
                 <option value="probation">Probation</option>
@@ -868,7 +868,7 @@ export function TeamPage() {
               </select>
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#1b202c]">
+            <DialogFooter className="pt-3 border-t border-line-strong">
               <Button
                 type="button"
                 variant="outline"
@@ -901,8 +901,8 @@ export function TeamPage() {
 
       {/* 3. Delete Confirmation Modal */}
       <Dialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
-        <DialogContent className="max-w-sm bg-[#0e1118] border-rose-900/40 p-5 text-xs text-slate-200 shadow-2xl">
-          <DialogHeader className="border-b border-[#1b202c] pb-3">
+        <DialogContent className="max-w-sm bg-surface border-rose-900/40 p-5 text-xs text-slate-200 shadow-2xl">
+          <DialogHeader className="border-b border-line-strong pb-3">
             <DialogTitle className="text-sm text-rose-400 font-mono flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-rose-400" />
               <span>REMOVE EMPLOYEE</span>
@@ -913,12 +913,12 @@ export function TeamPage() {
             <p className="text-slate-300 text-xs">
               Are you sure you want to remove <strong className="text-white">{deletingProfile?.full_name}</strong> ({deletingProfile?.email}) from the company directory?
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[12px] text-slate-400">
               This will remove their profile and access rights from the platform.
             </p>
           </div>
 
-          <DialogFooter className="pt-2 border-t border-[#1b202c]">
+          <DialogFooter className="pt-2 border-t border-line-strong">
             <Button
               type="button"
               variant="outline"
@@ -951,8 +951,8 @@ export function TeamPage() {
 
       {/* 4. Add Department Modal */}
       <Dialog open={deptModalOpen} onOpenChange={setDeptModalOpen}>
-        <DialogContent className="max-w-sm bg-[#0e1118] border-[#1f2533] p-5 text-xs text-slate-200 shadow-2xl">
-          <DialogHeader className="border-b border-[#1b202c] pb-3">
+        <DialogContent className="max-w-sm bg-surface border-line-strong p-5 text-xs text-slate-200 shadow-2xl">
+          <DialogHeader className="border-b border-line-strong pb-3">
             <DialogTitle className="text-sm text-white font-mono flex items-center gap-2">
               <FolderPlus className="h-4 w-4 text-blue-400" />
               <span>CREATE NEW DEPARTMENT</span>
@@ -961,28 +961,28 @@ export function TeamPage() {
 
           <form onSubmit={handleCreateDeptSubmit} className="space-y-3 pt-2">
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Department Name</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Department Name</label>
               <Input
                 value={newDeptName}
                 onChange={(e) => setNewDeptName(e.target.value)}
                 placeholder="e.g. Artificial Intelligence, Marketing"
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
                 autoFocus
                 required
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-mono uppercase text-slate-400">Description (Optional)</label>
+              <label className="text-[11px] font-mono uppercase text-slate-400">Description (Optional)</label>
               <Input
                 value={newDeptDesc}
                 onChange={(e) => setNewDeptDesc(e.target.value)}
                 placeholder="e.g. Core AI development squad"
-                className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
+                className="h-7 mt-1 bg-surface border-line-strong text-xs font-mono"
               />
             </div>
 
-            <DialogFooter className="pt-3 border-t border-[#1b202c]">
+            <DialogFooter className="pt-3 border-t border-line-strong">
               <Button
                 type="button"
                 variant="outline"

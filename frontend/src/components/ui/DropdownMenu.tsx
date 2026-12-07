@@ -26,7 +26,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      'flex cursor-default select-none items-center rounded-none px-2 py-1 text-xs outline-none focus:bg-[#182030] data-[state=open]:bg-[#182030] font-mono',
+      'flex cursor-default select-none items-center rounded-md px-2 py-1 text-xs outline-none focus:bg-line data-[state=open]:bg-line font-mono',
       inset && 'pl-6',
       className
     )}
@@ -45,7 +45,7 @@ const DropdownMenuSubContent = React.forwardRef<
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
-      'z-50 min-w-[8rem] overflow-hidden rounded-none border border-[#1f2637] bg-[#0c1018] p-0.5 text-slate-100 shadow-lg text-xs font-mono',
+      'z-50 min-w-[8rem] overflow-hidden rounded-md border border-line-strong bg-surface p-0.5 text-slate-100 shadow-lg text-xs font-mono',
       className
     )}
     {...props}
@@ -62,7 +62,7 @@ const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        'z-50 min-w-[8rem] overflow-hidden rounded-none border border-[#1f2637] bg-[#0c1018] p-0.5 text-slate-100 shadow-xl text-xs font-mono',
+        'z-50 min-w-[8rem] overflow-hidden rounded-md border border-line-strong bg-surface p-0.5 text-slate-100 shadow-xl text-xs font-mono',
         className
       )}
       {...props}

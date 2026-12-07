@@ -197,17 +197,17 @@ export function StandupsPage() {
   return (
     <div className="space-y-4">
       {/* Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b202c] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-base font-bold text-white tracking-tight font-mono">
               DAILY STANDUP SYNCHRONIZATION
             </h1>
-            <span className="font-mono text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">
+            <span className="font-mono text-[11px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">
               Meet: {activeStandup.meeting_time}
             </span>
             <span
-              className={`font-mono text-[10px] px-2 py-0.5 rounded border ${
+              className={`font-mono text-[11px] px-2 py-0.5 rounded border ${
                 isPastCutoff
                   ? 'bg-rose-500/10 text-rose-300 border-rose-500/30'
                   : 'bg-amber-500/10 text-amber-300 border-amber-500/30'
@@ -234,7 +234,7 @@ export function StandupsPage() {
                 setSessionTitle(activeStandup.title || 'Daily Engineering & Squad Standup');
                 setSettingsModalOpen(true);
               }}
-              className="h-8 text-xs border-[#232c3f] bg-[#121622] hover:bg-[#1a2130] text-slate-200 font-mono gap-1.5"
+              className="h-8 text-xs border-line-strong bg-elevated hover:bg-line text-slate-200 font-mono gap-1.5"
             >
               <Settings className="h-3.5 w-3.5 text-blue-400" />
               <span>Standup Setup</span>
@@ -288,15 +288,15 @@ export function StandupsPage() {
       {/* Standup Meeting Status Card & Cutoff Notice */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Meeting & Cutoff Overview (8 cols) */}
-        <div className="md:col-span-8 p-3.5 rounded-lg bg-[#0a0d14] border border-[#1b2230] flex flex-col justify-between space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b2230] pb-2">
+        <div className="md:col-span-8 p-3.5 rounded-lg bg-app border border-line-strong flex flex-col justify-between space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line-strong pb-2">
             <div className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-blue-400" />
               <span className="font-mono text-xs font-bold text-white uppercase tracking-wide">
                 {activeStandup.title}
               </span>
             </div>
-            <div className="flex items-center gap-2 font-mono text-[11px]">
+            <div className="flex items-center gap-2 font-mono text-[12px]">
               <span className="text-slate-400">Scheduled:</span>
               <span className="text-white font-bold">{activeStandup.meeting_time}</span>
               <span className="text-slate-600">•</span>
@@ -308,7 +308,7 @@ export function StandupsPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="text-slate-300 font-mono text-[11px] leading-relaxed">
+            <div className="text-slate-300 font-mono text-[12px] leading-relaxed">
               {isBeforeStart ? (
                 <span className="flex items-center gap-1.5 text-sky-300">
                   <Clock className="h-3.5 w-3.5 text-sky-400 shrink-0" />
@@ -331,7 +331,7 @@ export function StandupsPage() {
             <Button
               size="sm"
               onClick={handleCopyAllUpdates}
-              className="h-7.5 text-xs bg-[#161c28] hover:bg-[#1e2637] border border-[#263145] text-white font-mono gap-1.5"
+              className="h-7.5 text-xs bg-line hover:bg-line border border-line-strong text-white font-mono gap-1.5"
             >
               {copiedAll ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5 text-blue-400" />}
               <span>{copiedAll ? 'Copied to Clipboard!' : 'Copy All Updates'}</span>
@@ -340,36 +340,36 @@ export function StandupsPage() {
         </div>
 
         {/* Right: Squad Submission Metrics (4 cols) */}
-        <div className="md:col-span-4 p-3.5 rounded-lg bg-[#0a0d14] border border-[#1b2230] flex flex-col justify-between font-mono text-xs">
-          <div className="flex items-center justify-between text-slate-400 text-[10px] uppercase border-b border-[#1b2230] pb-1.5">
+        <div className="md:col-span-4 p-3.5 rounded-lg bg-app border border-line-strong flex flex-col justify-between font-mono text-xs">
+          <div className="flex items-center justify-between text-slate-400 text-[11px] uppercase border-b border-line-strong pb-1.5">
             <span>SQUAD COMPLIANCE</span>
             <span>{responses.length}/{profiles.length} SUBMITTED</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center my-1">
-            <div className="bg-[#11141c] p-2 rounded border border-[#1b202c]">
+            <div className="bg-elevated p-2 rounded border border-line-strong">
               <span className="text-lg font-bold text-emerald-400 block">
                 {responses.filter((r) => r.status === 'submitted').length}
               </span>
-              <span className="text-[9px] text-slate-400 uppercase">Present</span>
+              <span className="text-[10px] text-slate-400 uppercase">Present</span>
             </div>
-            <div className="bg-[#11141c] p-2 rounded border border-[#1b202c]">
+            <div className="bg-elevated p-2 rounded border border-line-strong">
               <span className="text-lg font-bold text-amber-400 block">
                 {isPastCutoff ? 0 : profiles.length - responses.length}
               </span>
-              <span className="text-[9px] text-slate-400 uppercase">Pending</span>
+              <span className="text-[10px] text-slate-400 uppercase">Pending</span>
             </div>
-            <div className="bg-[#11141c] p-2 rounded border border-[#1b202c]">
+            <div className="bg-elevated p-2 rounded border border-line-strong">
               <span className="text-lg font-bold text-rose-400 block">
                 {isPastCutoff
                   ? profiles.length - responses.filter((r) => r.status === 'submitted').length
                   : responses.filter((r) => r.status === 'missed').length}
               </span>
-              <span className="text-[9px] text-slate-400 uppercase">Absent</span>
+              <span className="text-[10px] text-slate-400 uppercase">Absent</span>
             </div>
           </div>
 
-          <span className="text-[10px] text-slate-400 truncate font-mono">
+          <span className="text-[11px] text-slate-400 truncate font-mono">
             Google Meet: {activeStandup.meeting_url || 'Not configured (Set via Standup Setup)'}
           </span>
         </div>
@@ -377,7 +377,7 @@ export function StandupsPage() {
 
       {/* Squad Standup Register & Updates List */}
       <div className="space-y-3 pt-1">
-        <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-[#1b202c] pb-2">
+        <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-line-strong pb-2">
           <span className="font-bold text-slate-200">
             SQUAD STANDUP ROSTER ({displayProfiles.length} MEMBERS)
           </span>
@@ -398,27 +398,27 @@ export function StandupsPage() {
                 key={emp.id}
                 className={`desktop-panel rounded-lg p-3.5 flex flex-col justify-between space-y-3 transition-all border ${
                   isSubmitted
-                    ? 'border-emerald-500/30 bg-[#0d1413]/80'
+                    ? 'border-emerald-500/30 bg-surface/80'
                     : isMissed
-                    ? 'border-rose-500/30 bg-[#140e10]/80'
-                    : 'border-[#1b2230] bg-[#0c0f17]/80'
+                    ? 'border-rose-500/30 bg-surface/80'
+                    : 'border-line-strong bg-surface/80'
                 }`}
               >
                 <div>
                   {/* Top Row: Employee Profile + Attendance Badge + Copy Button */}
-                  <div className="flex items-center justify-between border-b border-[#1b2230] pb-2.5 mb-2.5">
+                  <div className="flex items-center justify-between border-b border-line-strong pb-2.5 mb-2.5">
                     <div className="flex items-center gap-2">
                       <UserAvatar name={emp.full_name} avatarUrl={emp.avatar_url} size="sm" />
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-xs text-white">{emp.full_name}</span>
                           {emp.id === currentUser.id && (
-                            <span className="text-[9px] font-mono bg-blue-500/10 text-blue-300 border border-blue-500/30 px-1 py-0.2 rounded">
+                            <span className="text-[10px] font-mono bg-blue-500/10 text-blue-300 border border-blue-500/30 px-1 py-0.2 rounded">
                               YOU
                             </span>
                           )}
                         </div>
-                        <span className="block text-[10px] text-slate-400 capitalize font-mono">
+                        <span className="block text-[11px] text-slate-400 capitalize font-mono">
                           {emp.designation_title || emp.role.replace('_', ' ')} • {emp.work_location}
                         </span>
                       </div>
@@ -453,7 +453,7 @@ export function StandupsPage() {
                         <button
                           type="button"
                           onClick={() => handleCopySingle(emp.full_name, resp.today_plan, resp.yesterday_work, resp.blockers)}
-                          className="p-1 rounded bg-[#161c28] hover:bg-[#202838] border border-[#242e42] text-slate-300 hover:text-white transition-colors"
+                          className="p-1 rounded bg-line hover:bg-line border border-line-strong text-slate-300 hover:text-white transition-colors"
                           title="Copy update"
                         >
                           {copiedId === emp.full_name ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3 text-slate-400" />}
@@ -467,20 +467,20 @@ export function StandupsPage() {
                     <div className="space-y-2 text-xs">
                       {/* Accomplishments / Pending Works */}
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-slate-400 block mb-0.5">
+                        <span className="text-[11px] font-mono uppercase text-slate-400 block mb-0.5">
                           Previous Pending Works & Accomplished:
                         </span>
-                        <p className="bg-[#0b0e14] p-2.5 rounded border border-[#1b202c] text-slate-200 text-[11px] leading-relaxed whitespace-pre-wrap">
+                        <p className="bg-surface p-2.5 rounded border border-line-strong text-slate-200 text-[12px] leading-relaxed whitespace-pre-wrap">
                           {resp.yesterday_work}
                         </p>
                       </div>
 
                       {/* Planned Today */}
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-slate-400 block mb-0.5">
+                        <span className="text-[11px] font-mono uppercase text-slate-400 block mb-0.5">
                           Today's Planned Tasks & Deliverables:
                         </span>
-                        <p className="bg-[#0b0e14] p-2.5 rounded border border-[#1b202c] text-slate-200 text-[11px] leading-relaxed whitespace-pre-wrap font-medium">
+                        <p className="bg-surface p-2.5 rounded border border-line-strong text-slate-200 text-[12px] leading-relaxed whitespace-pre-wrap font-medium">
                           {resp.today_plan}
                         </p>
                       </div>
@@ -488,22 +488,22 @@ export function StandupsPage() {
                       {/* Blockers */}
                       {hasBlocker ? (
                         <div className="p-2.5 rounded bg-rose-500/10 border border-rose-500/30 space-y-1.5">
-                          <div className="flex items-center justify-between text-rose-400 text-[10px] font-mono">
+                          <div className="flex items-center justify-between text-rose-400 text-[11px] font-mono">
                             <span className="font-bold uppercase flex items-center gap-1">
                               <AlertTriangle className="h-3 w-3" />
                               BLOCKER FLAGGED
                             </span>
                           </div>
-                          <p className="text-rose-200 text-[11px] leading-relaxed">{resp.blockers}</p>
+                          <p className="text-rose-200 text-[12px] leading-relaxed">{resp.blockers}</p>
                           <button
                             onClick={() => handleConvertBlocker(resp.blockers || '', emp.full_name)}
-                            className="w-full text-[10px] font-mono bg-[#161a24] hover:bg-[#1e2430] border border-[#262d3e] text-slate-200 py-1 rounded transition-colors"
+                            className="w-full text-[11px] font-mono bg-elevated hover:bg-line border border-line-strong text-slate-200 py-1 rounded transition-colors"
                           >
                             Convert Blocker to Assigned Task
                           </button>
                         </div>
                       ) : (
-                        <div className="text-[10px] font-mono text-slate-500">
+                        <div className="text-[11px] font-mono text-slate-500">
                           Blockers: None
                         </div>
                       )}
@@ -513,21 +513,21 @@ export function StandupsPage() {
                       {isPastCutoff ? (
                         <>
                           <span className="text-rose-400 font-bold">MISSED STANDUP SUBMISSION</span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[11px] text-slate-500">
                             Cutoff threshold ({activeStandup.cutoff_time}) passed without submission.
                           </span>
                         </>
                       ) : isBeforeStart ? (
                         <>
                           <span className="text-sky-400">UPCOMING STANDUP</span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[11px] text-slate-500">
                             Submission window opens at {activeStandup.meeting_time}.
                           </span>
                         </>
                       ) : (
                         <>
                           <span className="text-amber-400">AWAITING SUBMISSION</span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[11px] text-slate-500">
                             Window active. Submit before threshold {activeStandup.cutoff_time}.
                           </span>
                         </>
@@ -538,7 +538,7 @@ export function StandupsPage() {
 
                 {/* Footer timestamp */}
                 {resp && (
-                  <div className="pt-2 border-t border-[#1b2230] flex items-center justify-between text-[10px] font-mono text-slate-500">
+                  <div className="pt-2 border-t border-line-strong flex items-center justify-between text-[11px] font-mono text-slate-500">
                     <span>Submitted at {formatTime(resp.submitted_at)}</span>
                     {resp.status === 'missed' && (
                       <span className="text-rose-400 font-semibold">Late / Past Cutoff</span>
@@ -554,8 +554,8 @@ export function StandupsPage() {
       {/* Admin Standup Settings Modal */}
       {isManagerOrAdmin && (
         <Dialog open={settingsModalOpen} onOpenChange={setSettingsModalOpen}>
-          <DialogContent className="max-w-md bg-[#0c0f17] border-[#1f2637] p-5 shadow-2xl">
-            <DialogHeader className="border-b border-[#1b2230] pb-2.5 pr-10">
+          <DialogContent className="max-w-md bg-surface border-line-strong p-5 shadow-2xl">
+            <DialogHeader className="border-b border-line-strong pb-2.5 pr-10">
               <div className="flex items-center gap-2">
                 <Settings className="h-4 w-4 text-blue-400" />
                 <DialogTitle className="text-base text-white font-mono font-bold">
@@ -566,41 +566,41 @@ export function StandupsPage() {
 
             <form onSubmit={handleSaveSettings} className="space-y-3 pt-2 text-xs">
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                   Standup Meeting Title
                 </label>
                 <Input
                   value={sessionTitle}
                   onChange={(e) => setSessionTitle(e.target.value)}
                   placeholder="e.g. Daily Engineering & Squad Standup"
-                  className="h-7.5 bg-[#0b0e14] border-[#1b202c]"
+                  className="h-7.5 bg-surface border-line-strong"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                   Google Meet Link (Meeting URL)
                 </label>
                 <Input
                   value={meetUrl}
                   onChange={(e) => setMeetUrl(e.target.value)}
                   placeholder="https://meet.google.com/xyz-abc-def"
-                  className="h-7.5 bg-[#0b0e14] border-[#1b202c] font-mono"
+                  className="h-7.5 bg-surface border-line-strong font-mono"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Daily Cutoff Threshold Time
                   </label>
                   <Input
                     type="time"
                     value={cutoffTime}
                     onChange={(e) => setCutoffTime(e.target.value)}
-                    className="h-7.5 bg-[#0b0e14] border-[#1b202c] font-mono"
+                    className="h-7.5 bg-surface border-line-strong font-mono"
                     required
                   />
                   <span className="text-[9.5px] text-slate-500 font-mono block mt-1">
@@ -609,14 +609,14 @@ export function StandupsPage() {
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
+                  <label className="text-[11px] font-mono uppercase text-slate-400 block mb-1">
                     Meeting Scheduled Time
                   </label>
                   <Input
                     type="time"
                     value={meetingTime}
                     onChange={(e) => setMeetingTime(e.target.value)}
-                    className="h-7.5 bg-[#0b0e14] border-[#1b202c] font-mono"
+                    className="h-7.5 bg-surface border-line-strong font-mono"
                     required
                   />
                   <span className="text-[9.5px] text-slate-500 font-mono block mt-1">
@@ -625,13 +625,13 @@ export function StandupsPage() {
                 </div>
               </div>
 
-              <DialogFooter className="pt-3 border-t border-[#1b202c] flex items-center justify-between sm:justify-between w-full">
+              <DialogFooter className="pt-3 border-t border-line-strong flex items-center justify-between sm:justify-between w-full">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => setSettingsModalOpen(false)}
-                  className="h-8 text-xs border-[#232b3f] bg-[#141824] font-mono text-slate-200"
+                  className="h-8 text-xs border-line-strong bg-elevated font-mono text-slate-200"
                 >
                   Cancel
                 </Button>

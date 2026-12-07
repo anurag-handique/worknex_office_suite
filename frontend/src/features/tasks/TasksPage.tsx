@@ -240,12 +240,12 @@ function KanbanCard({
 
   // Authentic Jira Card Surface & Left Accent
   const cardStyle = isDone
-    ? 'border-l-[4px] border-l-emerald-500 bg-[#0d1514] border-[#182a22] hover:border-emerald-600/50 shadow-sm'
+    ? 'border-l-[4px] border-l-emerald-500 bg-elevated border-line-strong hover:border-emerald-600/50 shadow-sm'
     : task.status === 'in_progress'
-    ? 'border-l-[4px] border-l-blue-500 bg-[#0e1422] border-[#1b263b] hover:border-blue-500/60 shadow-sm'
+    ? 'border-l-[4px] border-l-blue-500 bg-elevated border-line-strong hover:border-blue-500/60 shadow-sm'
     : task.status === 'review'
-    ? 'border-l-[4px] border-l-purple-500 bg-[#121022] border-[#221c3b] hover:border-purple-500/60 shadow-sm'
-    : 'border-l-[4px] border-l-slate-600 bg-[#11141c] border-[#1c2230] hover:border-slate-500/60 shadow-sm';
+    ? 'border-l-[4px] border-l-purple-500 bg-surface border-line-strong hover:border-purple-500/60 shadow-sm'
+    : 'border-l-[4px] border-l-slate-600 bg-elevated border-line-strong hover:border-slate-500/60 shadow-sm';
 
   return (
     <div
@@ -263,7 +263,7 @@ function KanbanCard({
         <div className="flex items-center gap-1.5">
           <IssueTypeBadge type={issueType.type} size="sm" />
           <span
-            className={`font-mono text-[11px] font-bold tracking-tight ${
+            className={`font-mono text-[12px] font-bold tracking-tight ${
               isDone ? 'text-emerald-400 hover:underline' : 'text-blue-400 hover:underline'
             }`}
           >
@@ -274,12 +274,12 @@ function KanbanCard({
         <div className="flex items-center gap-1.5">
           {task.due_date && (
             <span
-              className={`text-[10px] font-mono flex items-center gap-1 px-1.5 py-0.5 rounded border ${
+              className={`text-[11px] font-mono flex items-center gap-1 px-1.5 py-0.5 rounded border ${
                 isDone
                   ? 'text-slate-500 border-slate-800 bg-slate-900/40'
                   : new Date(task.due_date) < new Date()
                   ? 'text-rose-400 border-rose-500/30 bg-rose-500/10 font-semibold'
-                  : 'text-slate-400 border-[#22293a] bg-[#141824]'
+                  : 'text-slate-400 border-line-strong bg-elevated'
               }`}
             >
               <Calendar className="h-2.5 w-2.5" />
@@ -308,13 +308,13 @@ function KanbanCard({
           {task.tags.slice(0, 3).map((t, idx) => (
             <span
               key={idx}
-              className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#161c28] border border-[#242c3d] text-slate-400"
+              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-line border border-line-strong text-slate-400"
             >
               {t}
             </span>
           ))}
           {task.tags.length > 3 && (
-            <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-[#161c28] border border-[#242c3d] text-slate-500">
+            <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-line border border-line-strong text-slate-500">
               +{task.tags.length - 3}
             </span>
           )}
@@ -322,7 +322,7 @@ function KanbanCard({
       )}
 
       {/* Card Footer: Priority, Comments, Estimate, Subtask count & Assignee Avatar */}
-      <div className="flex items-center justify-between border-t border-[#1b2232]/80 pt-2 text-[10px]">
+      <div className="flex items-center justify-between border-t border-line-strong/80 pt-2 text-[11px]">
         {/* Left: Priority Icon + Comments + Subtasks count */}
         <div className="flex items-center gap-2">
           <span className="flex items-center" title={`Priority: ${task.priority}`}>
@@ -330,7 +330,7 @@ function KanbanCard({
           </span>
 
           {task.comments && task.comments.length > 0 && (
-            <span className="flex items-center gap-1 font-mono text-slate-400 text-[10px]">
+            <span className="flex items-center gap-1 font-mono text-slate-400 text-[11px]">
               <MessageSquare className="h-3 w-3" />
               {task.comments.length}
             </span>
@@ -338,7 +338,7 @@ function KanbanCard({
 
           {subtasks.length > 0 && (
             <span
-              className="flex items-center gap-1 font-mono text-slate-400 text-[10px]"
+              className="flex items-center gap-1 font-mono text-slate-400 text-[11px]"
               title={`${completedSubtasks}/${subtasks.length} subtasks completed`}
             >
               <ListChecks className="h-3 w-3 text-blue-400" />
@@ -347,7 +347,7 @@ function KanbanCard({
           )}
 
           {isDone && (
-            <span className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <span className="inline-flex items-center gap-0.5 text-[10px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               <CheckCircle2 className="h-2.5 w-2.5" />
               <span>DONE</span>
             </span>
@@ -359,7 +359,7 @@ function KanbanCard({
           {task.estimated_hours ? (
             <span
               title={`${task.estimated_hours} hours estimated`}
-              className="bg-[#161c28] border border-[#252e42] px-1.5 py-0.5 rounded text-[9.5px] font-mono font-semibold text-slate-300"
+              className="bg-line border border-line-strong px-1.5 py-0.5 rounded text-[9.5px] font-mono font-semibold text-slate-300"
             >
               {task.estimated_hours}h
             </span>
@@ -370,7 +370,7 @@ function KanbanCard({
               name={assigneeName}
               avatarUrl={matchedAssignee?.avatar_url}
               size="sm"
-              className="h-5 w-5 text-[9px] ring-1 ring-[#263145]"
+              className="h-5 w-5 text-[10px] ring-1 ring-line-strong"
             />
           </div>
         </div>
@@ -403,19 +403,19 @@ function KanbanColumn({
       ref={setNodeRef}
       className={`flex flex-col rounded-lg border p-2.5 min-h-[580px] transition-all duration-150 ${
         isOver
-          ? 'border-blue-500 bg-[#0e1424] ring-2 ring-blue-500/30'
-          : 'border-[#1b2230] bg-[#0a0d14]'
+          ? 'border-blue-500 bg-elevated ring-2 ring-blue-500/30'
+          : 'border-line-strong bg-app'
       }`}
     >
       {/* Jira Column Header */}
-      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#1b2230] px-1">
+      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-line-strong px-1">
         <div className="flex items-center gap-2">
           {getStageInfo(col.status).icon}
           <span className="font-mono text-xs font-bold tracking-wider text-slate-200 uppercase">
             {col.title}
           </span>
           <span
-            className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${col.badgeBg}`}
+            className={`text-[12px] font-mono font-bold px-2 py-0.5 rounded-full border ${col.badgeBg}`}
           >
             {colTasks.length}
           </span>
@@ -423,7 +423,7 @@ function KanbanColumn({
 
         <button
           onClick={onOpenCreateModal}
-          className="text-slate-400 hover:text-white p-1 rounded hover:bg-[#161c28] transition-colors"
+          className="text-slate-400 hover:text-white p-1 rounded hover:bg-line transition-colors"
           title={`Create task in ${col.title}`}
         >
           <Plus className="h-4 w-4" />
@@ -444,9 +444,9 @@ function KanbanColumn({
           ))}
 
           {colTasks.length === 0 && (
-            <div className="h-36 flex flex-col items-center justify-center border-2 border-dashed border-[#1a2130] rounded-lg text-xs font-mono text-slate-500 gap-1">
+            <div className="h-36 flex flex-col items-center justify-center border-2 border-dashed border-line-strong rounded-lg text-xs font-mono text-slate-500 gap-1">
               <span className="font-semibold text-slate-400 uppercase tracking-wide">NO ISSUES</span>
-              <span className="text-[10px] text-slate-600">Drag or create tasks here</span>
+              <span className="text-[11px] text-slate-600">Drag or create tasks here</span>
             </div>
           )}
         </div>
@@ -614,7 +614,7 @@ export function TasksPage() {
   return (
     <div className="space-y-3.5">
       {/* Jira Top Board Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1b2230] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line-strong pb-3">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <Layers className="h-5 w-5 text-blue-400" />
@@ -622,13 +622,13 @@ export function TasksPage() {
               SPRINT BACKLOG
             </h1>
           </div>
-          <span className="text-xs font-mono bg-[#141a26] border border-[#232c3f] px-2.5 py-0.5 rounded text-slate-300">
+          <span className="text-xs font-mono bg-elevated border border-line-strong px-2.5 py-0.5 rounded text-slate-300">
             {filteredTasks.length} {filteredTasks.length === 1 ? 'TASK' : 'TASKS'}
           </span>
 
           {/* Jira Progress Bar */}
-          <div className="hidden lg:flex items-center gap-2 pl-3 border-l border-[#1f2637]">
-            <div className="w-32 h-2 rounded-full bg-[#161c28] overflow-hidden flex">
+          <div className="hidden lg:flex items-center gap-2 pl-3 border-l border-line-strong">
+            <div className="w-32 h-2 rounded-full bg-line overflow-hidden flex">
               <div
                 style={{ width: `${(doneCount / (totalCount || 1)) * 100}%` }}
                 className="bg-emerald-500 h-full transition-all"
@@ -640,7 +640,7 @@ export function TasksPage() {
                 title={`${inProgressCount} In Progress`}
               />
             </div>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[12px] font-mono text-slate-400">
               {completionPercentage}% Done
             </span>
           </div>
@@ -648,11 +648,11 @@ export function TasksPage() {
 
         <div className="flex items-center gap-2">
           {/* View Mode Switcher */}
-          <div className="flex items-center rounded-md border border-[#212735] bg-[#0c0e15] p-0.5">
+          <div className="flex items-center rounded-md border border-line-strong bg-surface p-0.5">
             <button
               onClick={() => setViewMode('kanban')}
               className={`flex items-center gap-1.5 px-2.5 py-1 text-xs rounded font-mono font-medium transition-colors ${
-                viewMode === 'kanban' ? 'bg-[#1e2533] text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                viewMode === 'kanban' ? 'bg-line text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               <Kanban className="h-3.5 w-3.5" />
@@ -661,7 +661,7 @@ export function TasksPage() {
             <button
               onClick={() => setViewMode('list')}
               className={`flex items-center gap-1.5 px-2.5 py-1 text-xs rounded font-mono font-medium transition-colors ${
-                viewMode === 'list' ? 'bg-[#1e2533] text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                viewMode === 'list' ? 'bg-line text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -681,7 +681,7 @@ export function TasksPage() {
       </div>
 
       {/* Jira Quick Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-[#0a0d14] border border-[#1b2230] text-xs">
+      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-app border border-line-strong text-xs">
         {/* Search */}
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
@@ -689,7 +689,7 @@ export function TasksPage() {
             placeholder="Search tasks, keys, tags..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-8 w-full rounded-full border border-[#1b2230] bg-[#11141c] pl-9 pr-3.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+            className="h-8 w-full rounded-full border border-line-strong bg-elevated pl-9 pr-3.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
           />
         </div>
 
@@ -697,30 +697,30 @@ export function TasksPage() {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setQuickFilter(quickFilter === 'my_issues' ? 'all' : 'my_issues')}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors border ${
+            className={`px-3 py-1.5 rounded-full text-[12px] font-mono transition-colors border ${
               quickFilter === 'my_issues'
                 ? 'bg-blue-600/20 text-blue-300 border-blue-500/40 font-semibold shadow-sm'
-                : 'bg-[#11141c] text-slate-400 border-[#1b2230] hover:text-slate-200 hover:bg-[#161b26]'
+                : 'bg-elevated text-slate-400 border-line-strong hover:text-slate-200 hover:bg-elevated'
             }`}
           >
             Only My Issues
           </button>
           <button
             onClick={() => setQuickFilter(quickFilter === 'high_priority' ? 'all' : 'high_priority')}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors border ${
+            className={`px-3 py-1.5 rounded-full text-[12px] font-mono transition-colors border ${
               quickFilter === 'high_priority'
                 ? 'bg-rose-600/20 text-rose-300 border-rose-500/40 font-semibold shadow-sm'
-                : 'bg-[#11141c] text-slate-400 border-[#1b2230] hover:text-slate-200 hover:bg-[#161b26]'
+                : 'bg-elevated text-slate-400 border-line-strong hover:text-slate-200 hover:bg-elevated'
             }`}
           >
             High Priority
           </button>
           <button
             onClick={() => setQuickFilter(quickFilter === 'done' ? 'all' : 'done')}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-colors border ${
+            className={`px-3 py-1.5 rounded-full text-[12px] font-mono transition-colors border ${
               quickFilter === 'done'
                 ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40 font-semibold shadow-sm'
-                : 'bg-[#11141c] text-slate-400 border-[#1b2230] hover:text-slate-200 hover:bg-[#161b26]'
+                : 'bg-elevated text-slate-400 border-line-strong hover:text-slate-200 hover:bg-elevated'
             }`}
           >
             Completed
@@ -731,7 +731,7 @@ export function TasksPage() {
         <select
           value={selectedProjectId}
           onChange={(e) => setSelectedProjectId(e.target.value)}
-          className="h-7.5 rounded border border-[#1b2230] bg-[#11141c] px-2 text-[11px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
+          className="h-7.5 rounded border border-line-strong bg-elevated px-2 text-[12px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
         >
           <option value="all">ALL PROJECTS</option>
           {projects.map((p) => (
@@ -744,7 +744,7 @@ export function TasksPage() {
         <select
           value={selectedAssigneeId}
           onChange={(e) => setSelectedAssigneeId(e.target.value)}
-          className="h-7.5 rounded border border-[#1b2230] bg-[#11141c] px-2 text-[11px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
+          className="h-7.5 rounded border border-line-strong bg-elevated px-2 text-[12px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
         >
           <option value="all">ALL ASSIGNEES</option>
           {profiles.map((p) => (
@@ -757,7 +757,7 @@ export function TasksPage() {
         <select
           value={selectedPriority}
           onChange={(e) => setSelectedPriority(e.target.value)}
-          className="h-7.5 rounded border border-[#1b2230] bg-[#11141c] px-2 text-[11px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
+          className="h-7.5 rounded border border-line-strong bg-elevated px-2 text-[12px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
         >
           <option value="all">ALL PRIORITIES</option>
           <option value="urgent">⚡ URGENT</option>
@@ -769,7 +769,7 @@ export function TasksPage() {
         <select
           value={selectedType}
           onChange={(e) => setSelectedType(e.target.value)}
-          className="h-7.5 rounded border border-[#1b2230] bg-[#11141c] px-2 text-[11px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
+          className="h-7.5 rounded border border-line-strong bg-elevated px-2 text-[12px] text-slate-300 font-mono focus:outline-none focus:border-blue-500"
         >
           <option value="all">ALL TYPES</option>
           <option value="task">🟦 TASK</option>
@@ -783,7 +783,7 @@ export function TasksPage() {
         {hasActiveFilters && (
           <button
             onClick={clearAllFilters}
-            className="flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-white px-2 py-1 rounded bg-[#161c28] border border-[#232c3f]"
+            className="flex items-center gap-1 text-[12px] font-mono text-slate-400 hover:text-white px-2 py-1 rounded bg-line border border-line-strong"
           >
             <X className="h-3 w-3" />
             <span>Clear</span>
@@ -814,9 +814,9 @@ export function TasksPage() {
         </DndContext>
       ) : (
         /* Jira Table Mode */
-        <div className="desktop-panel rounded-lg overflow-hidden border border-[#1b2230]">
+        <div className="desktop-panel rounded-lg overflow-hidden border border-line-strong">
           <table className="w-full text-left text-xs">
-            <thead className="desktop-table-header uppercase font-mono text-[10px] text-slate-400 border-b border-[#1b2230]">
+            <thead className="desktop-table-header uppercase font-mono text-[11px] text-slate-400 border-b border-line-strong">
               <tr>
                 <th className="py-2.5 px-3">Type / Key</th>
                 <th className="py-2.5 px-3">Title</th>
@@ -828,7 +828,7 @@ export function TasksPage() {
                 <th className="py-2.5 px-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#171b26]">
+            <tbody className="divide-y divide-line">
               {filteredTasks.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-16 text-center text-xs text-slate-400 font-mono">
@@ -856,11 +856,11 @@ export function TasksPage() {
                       key={task.id}
                       onClick={() => setActiveDetailTask(task)}
                       className={`desktop-table-row cursor-pointer transition-colors ${
-                        isDone ? 'bg-[#0d1413]/40 hover:bg-[#0f1a18]' : 'hover:bg-[#111622]'
+                        isDone ? 'bg-surface/40 hover:bg-elevated' : 'hover:bg-elevated'
                       }`}
                     >
                       <td className="py-2.5 px-3">
-                        <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                        <div className="flex items-center gap-1.5 font-mono text-[12px]">
                           <IssueTypeBadge type={issueType.type} size="sm" />
                           <span
                             className={`font-bold ${
@@ -878,7 +878,7 @@ export function TasksPage() {
                           {task.title}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">
+                      <td className="py-2.5 px-3 font-mono text-[12px] text-slate-400">
                         {proj?.code || '—'}
                       </td>
                       <td className="py-2.5 px-3">
@@ -893,7 +893,7 @@ export function TasksPage() {
                         </div>
                       </td>
                       <td className="py-2.5 px-3">
-                        <div className="flex items-center gap-1 font-mono text-[10px]">
+                        <div className="flex items-center gap-1 font-mono text-[11px]">
                           {getPriorityIcon(task.priority)}
                           <span className="uppercase text-slate-300">{task.priority}</span>
                         </div>
@@ -906,7 +906,7 @@ export function TasksPage() {
                           <span>{task.status.replace('_', ' ')}</span>
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">
+                      <td className="py-2.5 px-3 font-mono text-[12px] text-slate-400">
                         {formatDate(task.due_date)}
                       </td>
                       <td className="py-2.5 px-3 text-right">
@@ -952,12 +952,12 @@ export function TasksPage() {
 
         return (
           <Dialog open={Boolean(activeDetailTask)} onOpenChange={() => setActiveDetailTask(null)}>
-            <DialogContent className="max-w-5xl lg:max-w-6xl w-[96vw] bg-[#0c0f17] border-[#1f2637] p-6 shadow-2xl rounded-2xl max-h-[92vh] flex flex-col" hideCloseButton>
+            <DialogContent className="max-w-5xl lg:max-w-6xl w-[96vw] bg-surface border-line-strong p-6 shadow-2xl rounded-2xl max-h-[92vh] flex flex-col" hideCloseButton>
               {/* Jira Breadcrumbs / Issue Key Header */}
-              <DialogHeader className="border-b border-[#1b2230] pb-3 shrink-0">
+              <DialogHeader className="border-b border-line-strong pb-3 shrink-0">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-mono text-xs">
-                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#161c28] border border-[#232c3f] text-slate-300">
+                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-line border border-line-strong text-slate-300">
                       <IssueTypeBadge type={issueType.type} size="sm" />
                       <span className={issueType.color.split(' ')[0]}>{issueType.type}</span>
                       <span className="text-slate-500">·</span>
@@ -970,14 +970,14 @@ export function TasksPage() {
                   {/* Current Status Pill + Close Button */}
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase rounded-full border font-bold whitespace-nowrap ${getStageInfo(activeDetailTask.status).pillColor}`}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-mono uppercase rounded-full border font-bold whitespace-nowrap ${getStageInfo(activeDetailTask.status).pillColor}`}
                     >
                       {getStageInfo(activeDetailTask.status).smallIcon}
                       <span>{activeDetailTask.status.replace('_', ' ')}</span>
                     </span>
                     <button
                       onClick={() => setActiveDetailTask(null)}
-                      className="ml-1 flex-shrink-0 rounded p-1 text-slate-400 hover:text-white hover:bg-[#161c28] transition-colors"
+                      className="ml-1 flex-shrink-0 rounded p-1 text-slate-400 hover:text-white hover:bg-line transition-colors"
                       title="Close"
                     >
                       <X className="h-4 w-4" />
@@ -1000,10 +1000,10 @@ export function TasksPage() {
                 <div className="lg:col-span-8 space-y-5">
                   {/* Description Section */}
                   <div>
-                    <label className="text-[11px] font-mono uppercase text-slate-400 font-semibold block mb-1.5">
+                    <label className="text-[12px] font-mono uppercase text-slate-400 font-semibold block mb-1.5">
                       Description
                     </label>
-                    <div className="bg-[#0e121c] p-4 rounded-xl border border-[#1b2230] text-xs text-slate-200 leading-relaxed whitespace-pre-wrap min-h-[90px]">
+                    <div className="bg-surface p-4 rounded-xl border border-line-strong text-xs text-slate-200 leading-relaxed whitespace-pre-wrap min-h-[90px]">
                       {activeDetailTask.description || 'No description provided.'}
                     </div>
                   </div>
@@ -1011,14 +1011,14 @@ export function TasksPage() {
                   {/* Tags */}
                   {activeDetailTask.tags && activeDetailTask.tags.length > 0 && (
                     <div>
-                      <label className="text-[11px] font-mono uppercase text-slate-400 font-semibold block mb-1.5">
+                      <label className="text-[12px] font-mono uppercase text-slate-400 font-semibold block mb-1.5">
                         Tags / Labels
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {activeDetailTask.tags.map((tg, idx) => (
                           <span
                             key={idx}
-                            className="text-xs font-mono px-2.5 py-1 rounded bg-[#161c28] border border-[#252e42] text-slate-300"
+                            className="text-xs font-mono px-2.5 py-1 rounded bg-line border border-line-strong text-slate-300"
                           >
                             {tg}
                           </span>
@@ -1028,7 +1028,7 @@ export function TasksPage() {
                   )}
 
                   {/* Subtasks Section - High Capacity for 50+ items */}
-                  <div className="border-t border-[#1b2230] pt-4 space-y-3">
+                  <div className="border-t border-line-strong pt-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-200">
                         <ListChecks className="h-4 w-4 text-blue-400" />
@@ -1036,7 +1036,7 @@ export function TasksPage() {
                       </div>
 
                       {activeDetailTask.subtasks && activeDetailTask.subtasks.length > 0 && (
-                        <span className="text-[11px] font-mono text-slate-300 bg-[#161c28] px-2.5 py-0.5 rounded-full border border-[#232c3f]">
+                        <span className="text-[12px] font-mono text-slate-300 bg-line px-2.5 py-0.5 rounded-full border border-line-strong">
                           {activeDetailTask.subtasks.filter((s) => s.completed).length} of {activeDetailTask.subtasks.length} completed ({Math.round((activeDetailTask.subtasks.filter((s) => s.completed).length / activeDetailTask.subtasks.length) * 100)}%)
                         </span>
                       )}
@@ -1044,7 +1044,7 @@ export function TasksPage() {
 
                     {/* Subtasks Progress Bar */}
                     {activeDetailTask.subtasks && activeDetailTask.subtasks.length > 0 && (
-                      <div className="w-full h-2 rounded-full bg-[#161c28] overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-line overflow-hidden">
                         <div
                           style={{
                             width: `${(activeDetailTask.subtasks.filter((s) => s.completed).length / activeDetailTask.subtasks.length) * 100}%`,
@@ -1059,7 +1059,7 @@ export function TasksPage() {
                       {activeDetailTask.subtasks?.map((subtask) => (
                         <div
                           key={subtask.id}
-                          className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#0e121a] hover:bg-[#131724] border border-[#1b202c] transition-colors group"
+                          className="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-surface hover:bg-elevated border border-line-strong transition-colors group"
                         >
                           <button
                             type="button"
@@ -1103,13 +1103,13 @@ export function TasksPage() {
                               handleAddDetailSubtask();
                             }
                           }}
-                          className="h-9 flex-1 bg-[#0e121a] border border-[#1f2637] text-xs text-slate-100 placeholder:text-slate-500 rounded-xl px-3 focus:outline-none focus:border-blue-500"
+                          className="h-9 flex-1 bg-surface border border-line-strong text-xs text-slate-100 placeholder:text-slate-500 rounded-xl px-3 focus:outline-none focus:border-blue-500"
                         />
                         <Button
                           type="button"
                           size="sm"
                           onClick={handleAddDetailSubtask}
-                          className="h-9 text-xs bg-[#161b22] hover:bg-[#21262d] border border-[#30363d] text-slate-200 rounded-xl px-3.5 shrink-0 font-medium"
+                          className="h-9 text-xs bg-elevated hover:bg-line border border-line-strong text-slate-200 rounded-xl px-3.5 shrink-0 font-medium"
                         >
                           Add
                         </Button>
@@ -1118,16 +1118,16 @@ export function TasksPage() {
                   </div>
 
                   {/* Activity & Comments Thread + Full Audit Trail */}
-                  <div className="border-t border-[#1b2230] pt-4 space-y-3">
+                  <div className="border-t border-line-strong pt-4 space-y-3">
                     <TaskActivityAuditTrail task={activeDetailTask} />
 
-                    <div className="flex gap-2 pt-2 border-t border-[#181e2b]">
+                    <div className="flex gap-2 pt-2 border-t border-line">
                       <input
                         placeholder="Add a comment or activity note..."
                         value={commentText}
                         onChange={(e) => setCommentText(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleAddComment()}
-                        className="h-9 flex-1 rounded-xl border border-[#1b2230] bg-[#0e121c] px-3.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                        className="h-9 flex-1 rounded-xl border border-line-strong bg-surface px-3.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
                       />
                       <Button size="sm" onClick={handleAddComment} className="h-9 px-4 text-xs bg-blue-600 hover:bg-blue-500 rounded-xl font-medium">
                         <Send className="h-3.5 w-3.5 mr-1" />
@@ -1138,14 +1138,14 @@ export function TasksPage() {
                 </div>
 
                 {/* Right 4 Cols: Jira Metadata Sidebar */}
-                <div className="lg:col-span-4 space-y-4 bg-[#0e121c] p-4 rounded-2xl border border-[#1b2230] text-xs h-fit">
-                  <span className="font-mono text-[11px] font-bold text-slate-300 uppercase tracking-wide block border-b border-[#1b2230] pb-2">
+                <div className="lg:col-span-4 space-y-4 bg-surface p-4 rounded-2xl border border-line-strong text-xs h-fit">
+                  <span className="font-mono text-[12px] font-bold text-slate-300 uppercase tracking-wide block border-b border-line-strong pb-2">
                     Issue Details
                   </span>
 
                   {/* Status Workflow Selector */}
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase mb-1.5 font-semibold">Workflow Status</span>
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase mb-1.5 font-semibold">Workflow Status</span>
                     <div className="grid grid-cols-2 gap-1.5">
                       {(['todo', 'in_progress', 'review', 'done'] as TaskStatus[]).map((st) => {
                         const isCurrent = activeDetailTask.status === st;
@@ -1159,10 +1159,10 @@ export function TasksPage() {
                               setActiveDetailTask({ ...activeDetailTask, status: st });
                               toast.success(`Moved to ${stInfo.label}`);
                             }}
-                            className={`flex items-center justify-center gap-1.5 px-2 py-2 text-[10px] font-mono rounded-lg transition-all border text-center whitespace-nowrap overflow-hidden ${
+                            className={`flex items-center justify-center gap-1.5 px-2 py-2 text-[11px] font-mono rounded-lg transition-all border text-center whitespace-nowrap overflow-hidden ${
                               isCurrent
                                 ? `${stInfo.activeBtnBg} shadow-sm ring-1 ring-blue-500/30 font-bold`
-                                : 'bg-[#141824] text-slate-400 border-[#222a3d] hover:text-white hover:bg-[#1a2133]'
+                                : 'bg-elevated text-slate-400 border-line-strong hover:text-white hover:bg-line'
                             }`}
                           >
                             <span className="shrink-0">{stInfo.smallIcon}</span>
@@ -1175,7 +1175,7 @@ export function TasksPage() {
 
                   {/* Assignee */}
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase mb-1">Assignee</span>
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase mb-1">Assignee</span>
                     {isLeadOrManager ? (
                       <select
                         value={activeDetailTask.assignee_id || ''}
@@ -1186,7 +1186,7 @@ export function TasksPage() {
                           const assigneeName = profiles.find((p) => p.id === newAssigneeId)?.full_name;
                           toast.success(`Assigned to ${assigneeName || 'team member'}`);
                         }}
-                        className="w-full bg-[#141824] border border-[#232c3f] text-slate-100 text-xs font-mono px-2 py-1 rounded focus:outline-none focus:border-blue-500"
+                        className="w-full bg-elevated border border-line-strong text-slate-100 text-xs font-mono px-2 py-1 rounded focus:outline-none focus:border-blue-500"
                       >
                         {profiles.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -1199,7 +1199,7 @@ export function TasksPage() {
                         <UserAvatar
                           name={profiles.find((p) => p.id === activeDetailTask.assignee_id)?.full_name || 'Unassigned'}
                           size="sm"
-                          className="h-5 w-5 text-[9px]"
+                          className="h-5 w-5 text-[10px]"
                         />
                         <span className="text-slate-200 font-medium">
                           {profiles.find((p) => p.id === activeDetailTask.assignee_id)?.full_name || 'Unassigned'}
@@ -1210,7 +1210,7 @@ export function TasksPage() {
 
                   {/* Priority */}
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase mb-1">Priority</span>
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase mb-1">Priority</span>
                     {isLeadOrManager ? (
                       <select
                         value={activeDetailTask.priority}
@@ -1220,7 +1220,7 @@ export function TasksPage() {
                           setActiveDetailTask({ ...activeDetailTask, priority: newPrio });
                           toast.success(`Priority set to ${newPrio.toUpperCase()}`);
                         }}
-                        className="w-full bg-[#141824] border border-[#232c3f] text-slate-100 text-xs font-mono px-2 py-1 rounded uppercase focus:outline-none focus:border-blue-500"
+                        className="w-full bg-elevated border border-line-strong text-slate-100 text-xs font-mono px-2 py-1 rounded uppercase focus:outline-none focus:border-blue-500"
                       >
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
@@ -1237,22 +1237,22 @@ export function TasksPage() {
 
                   {/* Due Date */}
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-mono uppercase mb-1">Due Date</span>
+                    <span className="text-slate-400 block text-[11px] font-mono uppercase mb-1">Due Date</span>
                     <span className="text-slate-200 font-mono block">
                       {formatDate(activeDetailTask.due_date)}
                     </span>
                   </div>
 
                   {/* Estimates */}
-                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#1b2230]">
+                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-line-strong">
                     <div>
-                      <span className="text-slate-400 block text-[10px] font-mono uppercase mb-0.5">Estimated</span>
+                      <span className="text-slate-400 block text-[11px] font-mono uppercase mb-0.5">Estimated</span>
                       <span className="text-slate-200 font-mono font-semibold">
                         {activeDetailTask.estimated_hours || 0}h
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[10px] font-mono uppercase mb-0.5">Logged</span>
+                      <span className="text-slate-400 block text-[11px] font-mono uppercase mb-0.5">Logged</span>
                       <span className="text-slate-200 font-mono font-semibold">
                         {activeDetailTask.actual_hours || 0}h
                       </span>
@@ -1262,7 +1262,7 @@ export function TasksPage() {
               </div>
 
               {/* Bottom Footer Actions (Delete on left, Close on right) */}
-              <DialogFooter className="pt-4 border-t border-[#1b2230] flex items-center justify-between sm:justify-between w-full mt-3">
+              <DialogFooter className="pt-4 border-t border-line-strong flex items-center justify-between sm:justify-between w-full mt-3">
                 <div>
                   {isLeadOrManager && (
                     <Button
@@ -1286,7 +1286,7 @@ export function TasksPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setActiveDetailTask(null)}
-                  className="h-8 text-xs border-[#232c3f] bg-[#141824] font-mono text-slate-200 hover:bg-[#1a2130]"
+                  className="h-8 text-xs border-line-strong bg-elevated font-mono text-slate-200 hover:bg-line"
                 >
                   Close
                 </Button>

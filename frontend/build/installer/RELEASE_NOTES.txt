@@ -1,7 +1,30 @@
-WorkNex 2.0.1 — Release Notes
+WorkNex 2.1.0 — Release Notes
 Workforce Management, Simplified.
 Designed and developed by Anurag Handique.
 ==========================================================================
+
+WHAT'S NEW IN 2.1.0
+--------------------------------------------------------------------------
+A fresh new look
+  • Redesigned interface: brand indigo accents, rounded cards, clearer
+    typography and softer, easier-to-read colours throughout.
+  • New sidebar with labels and sections. Collapse it to icons with one
+    click when you need more room.
+  • Personal My Day greeting, cleaner top bar and status bar.
+
+A guided start for everyone
+  • Welcome screen on your first sign-in, tailored to your role.
+  • Choose your own password on first sign-in (replaces the temporary
+    password from your administrator).
+  • One-minute guided tour that highlights each part of the app.
+  • Getting-started checklist on My Day that ticks itself off as you go.
+  • New Help menu: replay the tour, keyboard shortcuts, What's new.
+  • "What's new" summary shown once after each update.
+
+Better sign-in
+  • New sign-in screen with clear labels, show/hide password, Caps Lock
+    warning, and help for first-time users and forgotten passwords.
+
 
 WHAT'S NEW IN 2.0.1
 --------------------------------------------------------------------------

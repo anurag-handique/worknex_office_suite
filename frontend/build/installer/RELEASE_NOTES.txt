@@ -1,0 +1,69 @@
+WorkNex 2.0.1 — Release Notes
+Workforce Management, Simplified.
+Designed and developed by Anurag Handique.
+==========================================================================
+
+WHAT'S NEW IN 2.0.1
+--------------------------------------------------------------------------
+Fixes
+  • Dates now follow your local time zone everywhere. The weekly timesheet
+    no longer highlights tomorrow as today, and punch-ins between midnight
+    and 05:30 (IST) are saved under the correct day.
+  • Saturday working-day overrides in Settings land on the right Saturday.
+
+Security
+  • Only admins can onboard employees, and only a Super Admin can create or
+    promote another Super Admin.
+  • Employees can no longer change their own role or account status.
+
+Notifications
+  • Rebuilt push-notification delivery with signed requests and automatic
+    clean-up of expired devices.
+
+Installer
+  • New setup wizard with license agreement, install location and
+    per-user / all-users choice.
+  • Your data and settings are kept when you uninstall or upgrade.
+
+
+WHAT'S IN WORKNEX 2.0
+--------------------------------------------------------------------------
+  • My Day cockpit: attendance, workload, standups and leave at a glance
+  • Attendance with punch in/out, breaks and optional location capture
+  • Tasks and projects with Kanban boards and comments
+  • Daily standups and meetings with RSVP
+  • Leave requests, balances and company holidays
+  • Team directory with roles: Super Admin, Admin, Manager, Employee
+  • Reports and CSV export
+  • Desktop and push notifications
+
+
+SYSTEM REQUIREMENTS
+--------------------------------------------------------------------------
+  • Windows 10 or 11, 64-bit
+  • Internet connection to reach your organisation's WorkNex workspace
+  • About 500 MB of free disk space
+
+
+GETTING STARTED
+--------------------------------------------------------------------------
+  1. Open WorkNex from the Start menu or desktop shortcut.
+  2. Sign in with the email and password your administrator gave you.
+  3. Allow notifications when asked, so you don't miss tasks and meetings.
+
+
+NOTES FROM THE DEVELOPER
+--------------------------------------------------------------------------
+Thank you for using WorkNex. It is built to make the working day simpler:
+one place to punch in, see your work and stay in sync with your team.
+Feedback and feature ideas are always welcome.
+
+  — Anurag Handique
+
+
+LEGAL
+--------------------------------------------------------------------------
+Copyright © 2026 Anurag Handique. All rights reserved.
+"WorkNex" and the WorkNex logo are trademarks of Anurag Handique.
+Use of WorkNex is governed by the End-User License Agreement (EULA.txt).
+Open-source components are listed in THIRD_PARTY_NOTICES.txt.

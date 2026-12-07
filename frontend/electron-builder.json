@@ -1,10 +1,11 @@
 {
   "appId": "com.anuraghandique.worknex",
   "productName": "WorkNex",
-  "copyright": "Copyright © 2026 Anurag Handique",
+  "copyright": "Copyright © 2026 Anurag Handique. All rights reserved.",
   "publish": null,
   "directories": {
-    "output": "release"
+    "output": "release",
+    "buildResources": "build"
   },
   "files": [
     "dist/**/*",
@@ -16,15 +17,21 @@
     "target": [
       {
         "target": "nsis",
-        "arch": ["x64"]
+        "arch": [
+          "x64"
+        ]
       },
       {
         "target": "portable",
-        "arch": ["x64"]
+        "arch": [
+          "x64"
+        ]
       }
     ],
     "icon": "public/icon.ico",
-    "artifactName": "WorkNex_Setup_${version}.${ext}"
+    "artifactName": "WorkNex_Setup_${version}.${ext}",
+    "legalTrademarks": "WorkNex and the WorkNex logo are trademarks of Anurag Handique.",
+    "requestedExecutionLevel": "asInvoker"
   },
   "portable": {
     "artifactName": "WorkNex_${version}_Portable.${ext}"
@@ -32,18 +39,29 @@
   "nsis": {
     "oneClick": false,
     "perMachine": false,
+    "allowElevation": true,
     "allowToChangeInstallationDirectory": true,
+    "license": "build/installer/license.rtf",
+    "include": "build/installer/installer.nsh",
+    "installerSidebar": "build/installer/installerSidebar.bmp",
+    "uninstallerSidebar": "build/installer/uninstallerSidebar.bmp",
+    "installerHeader": "build/installer/installerHeader.bmp",
+    "installerIcon": "public/icon.ico",
+    "uninstallerIcon": "public/icon.ico",
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
     "shortcutName": "WorkNex",
-    "uninstallDisplayName": "WorkNex ${version}",
-    "deleteAppDataOnUninstall": true,
-    "installerIcon": "public/icon.ico",
-    "uninstallerIcon": "public/icon.ico",
+    "menuCategory": false,
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false,
+    "uninstallDisplayName": "WorkNex",
     "artifactName": "WorkNex_Setup_${version}.${ext}"
   },
   "mac": {
-    "target": ["dmg", "zip"],
+    "target": [
+      "dmg",
+      "zip"
+    ],
     "icon": "public/app-icon.png",
     "category": "public.app-category.productivity",
     "darkModeSupport": true,
@@ -63,5 +81,23 @@
         "path": "/Applications"
       }
     ]
-  }
+  },
+  "extraResources": [
+    {
+      "from": "build/installer/EULA.txt",
+      "to": "EULA.txt"
+    },
+    {
+      "from": "build/installer/THIRD_PARTY_NOTICES.txt",
+      "to": "THIRD_PARTY_NOTICES.txt"
+    },
+    {
+      "from": "build/installer/RELEASE_NOTES.txt",
+      "to": "RELEASE_NOTES.txt"
+    },
+    {
+      "from": "../NOTICE",
+      "to": "NOTICE.txt"
+    }
+  ]
 }

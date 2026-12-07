@@ -28,6 +28,42 @@ import appIcon from '@/assets/app-icon.png';
 // three.js is only downloaded when the sign-in screen is actually shown on a wide screen.
 const LoginScene = React.lazy(() => import('./LoginScene'));
 
+/**
+ * Orbit geometry, in percent of the sign-in screen. The brand panel is 52% wide
+ * and its right edge follows an orbit: an ellipse centred on the screen's left edge.
+ */
+const PANEL_W = 52;
+const ORBIT_RY = 78;
+
+/** Glowing gradient line drawn along the brand panel's curved edge. */
+function OrbitDivider() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
+      <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="wnx-orbit" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="30%" stopColor="#818cf8" />
+            <stop offset="55%" stopColor="#a855f7" />
+            <stop offset="80%" stopColor="#ec4899" />
+            <stop offset="100%" stopColor="#ec4899" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* Soft glow under the main orbit */}
+        <ellipse
+          cx="0" cy="50" rx={PANEL_W} ry={ORBIT_RY}
+          fill="none" stroke="url(#wnx-orbit)" strokeWidth="10" strokeOpacity="0.18"
+          vectorEffect="non-scaling-stroke" style={{ filter: 'blur(6px)' }}
+        />
+        <ellipse
+          cx="0" cy="50" rx={PANEL_W} ry={ORBIT_RY}
+          fill="none" stroke="url(#wnx-orbit)" strokeWidth="1.5" vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </div>
+  );
+}
+
 function useIsWide() {
   const query = '(min-width: 1024px)';
   const [wide, setWide] = React.useState(() => window.matchMedia(query).matches);
@@ -81,8 +117,14 @@ export function LoginModal() {
 
   return (
     <div data-accent="indigo" className="fixed inset-0 z-50 flex select-none overflow-hidden bg-app animate-fade-in">
+      {wide && <OrbitDivider />}
+
       {/* Brand panel */}
-      <aside className="relative hidden w-[52%] flex-col justify-between overflow-hidden border-r border-line p-12 lg:flex">
+      <aside
+        className="relative isolate hidden w-[52%] flex-col justify-between overflow-hidden bg-surface p-12 lg:flex"
+        // Right edge follows an orbit: an ellipse centred on the panel's left edge.
+        style={{ clipPath: `ellipse(100% ${ORBIT_RY}% at 0% 50%)` }}
+      >
         <div className="wnx-mesh absolute inset-0" />
         {wide && (
           <React.Suspense fallback={null}>
@@ -105,7 +147,7 @@ export function LoginModal() {
           </p>
         </div>
 
-        <div className="relative flex items-center justify-between text-xs text-slate-500">
+        <div className="relative flex items-center gap-3 text-xs text-slate-500">
           <span>
             © 2026 WorkNex · Designed &amp; developed by <a
               href="https://anuraghandique.com"
@@ -123,7 +165,7 @@ export function LoginModal() {
       </aside>
 
       {/* Sign-in panel */}
-      <main className="relative flex flex-1 items-center justify-center overflow-y-auto p-6 sm:p-10">
+      <main className="relative z-20 flex flex-1 items-center justify-center overflow-y-auto p-6 sm:p-10">
         <div className="wnx-mesh absolute inset-0 opacity-40 lg:hidden" />
         <div className="relative w-full max-w-[400px] animate-rise-in">
           <div className="mb-8 flex items-center gap-3 lg:hidden">

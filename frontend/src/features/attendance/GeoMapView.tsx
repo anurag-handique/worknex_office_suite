@@ -284,7 +284,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
             {/* Map Telemetry Watermark Labels */}
             <div className="absolute top-3 left-3 text-[9px] font-mono text-slate-500 space-y-0.5 pointer-events-none">
               <div>LAT 28.6139° N • LON 77.2090° E</div>
-              <div>TCY-GEO SAT-18 LIVE LINK</div>
+              <div>WNX-GEO SAT-18 LIVE LINK</div>
               <div className="text-emerald-400 font-bold">RADAR STATUS: ACTIVE</div>
             </div>
 
@@ -299,7 +299,7 @@ export function GeoMapView({ attendance, profiles, todayStr }: GeoMapViewProps) 
                 <Building2 className="h-3 w-3 text-white" />
               </div>
               <span className="text-[9px] font-mono font-bold text-blue-300 bg-[#07090e]/90 px-1.5 py-0.5 rounded border border-blue-500/30 mt-1 shadow">
-                TCY HQ BASE
+                HQ BASE
               </span>
             </div>
 

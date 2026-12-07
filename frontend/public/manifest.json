@@ -1,15 +1,23 @@
 {
-  "name": "TCY One — Enterprise Workspace",
-  "short_name": "TCY One",
-  "description": "Unified enterprise desktop workspace for workforce, attendance, standup sync, tasks, projects, and meetings.",
+  "name": "WorkNex — Workforce Management",
+  "short_name": "WorkNex",
+  "description": "WorkNex — Workforce Management, Simplified. Attendance, standups, tasks, projects and meetings in one workspace.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0B0D13",
   "theme_color": "#0B0D13",
-  "categories": ["productivity", "business", "utilities"],
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/icon.png",
@@ -18,53 +26,72 @@
       "purpose": "any"
     },
     {
-      "src": "/app-icon.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/app-icon.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     },
     {
       "src": "/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "64x64 48x48 32x32 16x16",
       "type": "image/x-icon",
       "purpose": "any"
     }
   ],
-
   "shortcuts": [
     {
       "name": "My Day",
       "short_name": "My Day",
       "description": "Open your personal dashboard and today's schedule",
       "url": "/",
-      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Tasks & Kanban",
       "short_name": "Tasks",
       "description": "View and manage active squad tasks",
       "url": "/tasks",
-      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Attendance Terminal",
       "short_name": "Attendance",
       "description": "Punch in / punch out and log shift hours",
       "url": "/attendance",
-      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Daily Standup",
       "short_name": "Standup",
       "description": "Submit yesterday/today/blocker updates",
       "url": "/standup",
-      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

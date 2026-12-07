@@ -1,12 +1,12 @@
 {
-  "name": "tcy-one",
-  "productName": "TCY One",
-  "version": "1.0.2",
-  "description": "TCY One — Unified Enterprise Workspace & Operations Suite",
-  "author": "The Code Yogi <info@thecodeyogi.com>",
+  "name": "worknex",
+  "productName": "WorkNex",
+  "version": "2.0.0",
+  "description": "WorkNex — Workforce Management, Simplified.",
+  "author": "Anurag Handique",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anurag-handique/tcy_one.git"
+    "url": "https://github.com/anurag-handique/worknex_office_suite_v1.git"
   },
   "private": true,
   "type": "module",

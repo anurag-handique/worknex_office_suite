@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { toast } from 'sonner';
-import logoBlack from '@/assets/logo_black_without_bg.png';
+import wordmark from '@/assets/worknex-wordmark.png';
 import appIcon from '@/assets/app-icon.png';
 
 export function LoginModal() {
@@ -37,7 +37,7 @@ export function LoginModal() {
     setSubmitting(false);
 
     if (result.success) {
-      toast.success('Welcome to TCY One');
+      toast.success('Welcome to WorkNex');
       fetchSupabaseData();
     } else {
       setError(result.error || 'Invalid credentials. Please verify your email and password.');
@@ -60,11 +60,11 @@ export function LoginModal() {
         {/* Top spacer / header balance */}
         <div className="hidden md:block h-6" />
 
-        {/* Center: Authentic TCY Logo */}
+        {/* Center: Authentic WorkNex Logo */}
         <div className="flex-1 flex items-center justify-center py-8">
           <img
-            src={logoBlack}
-            alt="TCY Logo"
+            src={wordmark}
+            alt="WorkNex Logo"
             className="w-48 sm:w-72 md:w-80 lg:w-[460px] max-w-[500px] object-contain pointer-events-none select-none"
           />
         </div>
@@ -72,23 +72,16 @@ export function LoginModal() {
         {/* Bottom of Left Section: Company Details & Neumorphic Version Capsule */}
         <div className="w-full flex flex-col items-center justify-center gap-2 text-center text-[11px] font-mono text-slate-600 pt-4">
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span>© 2026 TCY One</span>
+            <span>© 2026 WorkNex</span>
             <span>•</span>
-            <span>Developed by TCY Consulting Private Limited</span>
-            <span>•</span>
-            <a
-              href="https://thecodeyogi.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-slate-800 font-semibold hover:text-blue-600 hover:underline transition-colors"
-            >
-              thecodeyogi.com
-            </a>
+            <span>
+              Developed by <span className="text-slate-800 font-semibold">Anurag Handique</span>
+            </span>
           </div>
 
           {/* Neumorphic Capsule Badge */}
           <div className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#f3f4f6] text-[10px] font-mono font-medium text-slate-700 shadow-[2px_2px_4px_#d1d5db,-2px_-2px_4px_#ffffff] border border-slate-200/60 tracking-wider">
-            v1.0.4
+            v{__APP_VERSION__}
           </div>
         </div>
 
@@ -109,21 +102,21 @@ export function LoginModal() {
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none bg-[#f3f5f9] border border-slate-200 p-1.5 shadow-[inset_1px_1px_2px_#d1d5db,inset_-1px_-1px_2px_#ffffff]">
                 <img
                   src={appIcon}
-                  alt="TCY Logo"
+                  alt="WorkNex Logo"
                   className="h-full w-full object-contain"
                 />
               </div>
               <div className="space-y-0.5">
-                <div className="flex items-center gap-2 font-mono text-xl tracking-tight leading-none">
+                <div className="flex items-center font-mono text-xl tracking-tight leading-none">
                   <span className="font-extrabold text-slate-900 tracking-wider">
-                    TCY
+                    WORK
                   </span>
-                  <span className="font-black bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-500 bg-clip-text text-transparent animate-text-shimmer tracking-widest">
-                    ONE
+                  <span className="font-black bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500 bg-clip-text text-transparent animate-text-shimmer tracking-widest">
+                    NEX
                   </span>
                 </div>
                 <p className="text-[10.5px] text-slate-500 font-mono tracking-tight font-medium">
-                  Unified Enterprise Work Platform
+                  Workforce Management, Simplified.
                 </p>
               </div>
             </div>
@@ -148,7 +141,7 @@ export function LoginModal() {
                     setEmail(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="name@thecodeyogi.com"
+                  placeholder="name@company.com"
                   autoFocus
                   required
                   autoComplete="email"

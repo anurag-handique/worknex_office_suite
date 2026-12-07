@@ -240,7 +240,7 @@ export function TopBar() {
         {/* Download Desktop App Button */}
         <button
           onClick={() => navigate('/download')}
-          title="Download TCY One Desktop App (Windows / macOS)"
+          title="Download WorkNex Desktop App (Windows / macOS)"
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141822] hover:bg-[#1c2230] text-slate-300 hover:text-white border border-[#272f42] hover:border-slate-600 text-[10px] font-mono transition-all shadow-sm"
         >
           <Laptop className="h-3 w-3 text-sky-400" />
@@ -251,7 +251,7 @@ export function TopBar() {
         {isInstallable && (
           <button
             onClick={installApp}
-            title="Install TCY One Desktop App (Windows / macOS)"
+            title="Install WorkNex Desktop App (Windows / macOS)"
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/15 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 text-[10px] font-semibold transition-all shadow-sm animate-pulse"
           >
             <Download className="h-3 w-3" />

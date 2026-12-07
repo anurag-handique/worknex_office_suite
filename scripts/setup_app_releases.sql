@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TCY WORKHUB: DESKTOP APP RELEASES & INSTALLER STORAGE SETUP
+-- WORKNEX: DESKTOP APP RELEASES & INSTALLER STORAGE SETUP
 -- Creates:
 -- 1. `app_releases` table to store metadata for latest Windows & macOS installers
 -- 2. `app-releases` public storage bucket in Supabase Storage

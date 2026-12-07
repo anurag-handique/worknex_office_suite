@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TCY One: Fix Row Level Security (RLS) Policies for Departments & Designations
+-- WorkNex: Fix Row Level Security (RLS) Policies for Departments & Designations
 -- ==============================================================================
 -- Run this in your Supabase SQL Editor to resolve RLS 42501 (403 Forbidden) errors.
 

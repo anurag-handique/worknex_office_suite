@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY WorkHub — Production Bootstrap Seed (No Dummy Data)
+-- WorkNex — Production Bootstrap Seed (No Dummy Data)
 -- =====================================================================
 
 -- 1. Standard HR Leave Types

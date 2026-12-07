@@ -59,10 +59,12 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        tcy: {
-          blue: '#1e40af',
-          indigo: '#4f46e5',
+        wnx: {
+          blue: '#0a6cff',
+          indigo: '#3b3fe6',
           cyan: '#06b6d4',
+          violet: '#7b3cf0',
+          navy: '#0a1633',
           emerald: '#10b981',
           amber: '#f59e0b',
           rose: '#f43f5e',

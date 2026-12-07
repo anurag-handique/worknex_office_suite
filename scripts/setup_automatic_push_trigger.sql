@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TCY WORKHUB: AUTOMATED DATABASE TRIGGER FOR SERVER-SIDE PUSH NOTIFICATIONS
+-- WORKNEX: AUTOMATED DATABASE TRIGGER FOR SERVER-SIDE PUSH NOTIFICATIONS
 -- ==============================================================================
 -- This trigger automatically calls the `send-push` Edge Function whenever a new
 -- record is inserted into the `notifications` table, ensuring Windows & macOS
@@ -21,7 +21,7 @@ begin
     'title', new.title,
     'body', new.message,
     'url', coalesce(new.action_url, '/'),
-    'tag', coalesce(new.id::text, 'tcy-notif')
+    'tag', coalesce(new.id::text, 'worknex-notif')
   );
 
   -- Perform async HTTP POST to Edge Function

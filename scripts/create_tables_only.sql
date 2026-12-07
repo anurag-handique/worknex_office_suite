@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY One — CREATE TABLES ONLY (Clean Schema Setup)
+-- WorkNex — CREATE TABLES ONLY (Clean Schema Setup)
 -- Run this in your Supabase SQL Editor (Dashboard -> SQL Editor -> New query)
 -- =====================================================================
 

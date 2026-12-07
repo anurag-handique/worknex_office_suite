@@ -2,9 +2,10 @@ name: Build Windows Desktop App
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
+  # Automatic builds on version tags are paused for now; run manually from the Actions tab.
+  # push:
+  #   tags:
+  #     - 'v*'
 
 jobs:
   build-windows:
@@ -46,13 +47,13 @@ jobs:
           R2_ACCOUNT_ID: f09e497c88cd9552e02dd2e779c8e513
           R2_ACCESS_KEY_ID: 2a98e763bb06ee4675881cdf0caa1324
           R2_SECRET_ACCESS_KEY: caf91b26814c7c505a0447e02b4c127fbaf5c3509ef9686544ae04ba6b11d4e4
-          R2_BUCKET_NAME: tcy-one-releases
+          R2_BUCKET_NAME: tcy-one-releases  # existing bucket; rename once a worknex-releases bucket exists
           R2_PUBLIC_DOMAIN: https://pub-75125c1dec6e471f88324befd8b64812.r2.dev
 
       - name: Upload Windows Artifacts to GitHub Actions
         uses: actions/upload-artifact@v4
         with:
-          name: tcy-one-windows-installers
+          name: worknex-windows-installers
           path: |
             frontend/release/*.exe
             frontend/release/*.blockmap

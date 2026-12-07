@@ -210,7 +210,7 @@ export function CommandPalette() {
               <span><kbd className="rounded-none bg-[#141824] px-1 py-0.2 border border-[#222837] text-slate-400">Enter</kbd></span>
             </div>
             <div className="flex items-center gap-1">
-              <span className="text-white font-bold">TCY</span> <span className="text-blue-400">Actions</span>
+              <span className="text-white font-bold">WorkNex</span> <span className="text-blue-400">Actions</span>
             </div>
           </div>
         </Command>

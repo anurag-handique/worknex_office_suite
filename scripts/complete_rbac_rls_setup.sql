@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY One — COMPLETE RBAC & RLS PRODUCTION DATABASE SETUP SCRIPT
+-- WorkNex — COMPLETE RBAC & RLS PRODUCTION DATABASE SETUP SCRIPT
 -- Idempotent, High-Performance, Secure Row-Level Security Configuration
 -- Run this in your Supabase SQL Editor (Dashboard -> SQL Editor -> New Query)
 -- =====================================================================
@@ -1102,10 +1102,10 @@ begin
   select id into v_cto_desig_id from public.designations where title = 'Chief Technology Officer & Founder' limit 1;
 
   -- 1. Clean previous admin records
-  delete from auth.identities where user_id = admin_uid or identity_data->>'email' = 'info@thecodeyogi.com';
-  delete from auth.users where email = 'info@thecodeyogi.com' or id = admin_uid;
+  delete from auth.identities where user_id = admin_uid or identity_data->>'email' = 'admin@worknex.app';
+  delete from auth.users where email = 'admin@worknex.app' or id = admin_uid;
 
-  -- 2. Insert into auth.users (password: TCY@2026)
+  -- 2. Insert into auth.users (password: WorkNex@2026)
   insert into auth.users (
     instance_id,
     id,
@@ -1129,12 +1129,12 @@ begin
     admin_uid,
     'authenticated',
     'authenticated',
-    'info@thecodeyogi.com',
-    extensions.crypt('TCY@2026', extensions.gen_salt('bf')),
+    'admin@worknex.app',
+    extensions.crypt('WorkNex@2026', extensions.gen_salt('bf')),
     now(),
     now(),
     '{"provider":"email","providers":["email"]}'::jsonb,
-    '{"full_name":"The Code Yogi (Super Admin)","role":"super_admin","designation_title":"Chief Technology Officer & Founder"}'::jsonb,
+    '{"full_name":"WorkNex Super Admin","role":"super_admin","designation_title":"Chief Technology Officer & Founder"}'::jsonb,
     true,
     now(),
     now(),
@@ -1157,7 +1157,7 @@ begin
   ) values (
     gen_random_uuid(),
     admin_uid,
-    format('{"sub":"%s","email":"%s"}', admin_uid, 'info@thecodeyogi.com')::jsonb,
+    format('{"sub":"%s","email":"%s"}', admin_uid, 'admin@worknex.app')::jsonb,
     'email',
     admin_uid::text,
     now(),
@@ -1183,8 +1183,8 @@ begin
   ) values (
     admin_uid,
     admin_uid,
-    'info@thecodeyogi.com',
-    'The Code Yogi (Super Admin)',
+    'admin@worknex.app',
+    'WorkNex Super Admin',
     'super_admin',
     v_eng_dept_id,
     v_cto_desig_id,

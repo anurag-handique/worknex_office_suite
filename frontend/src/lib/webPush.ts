@@ -1,5 +1,5 @@
 // ==============================================================================
-// TCY WORKHUB: W3C WEB PUSH & OS DESKTOP NOTIFICATION MANAGER
+// WORKNEX: W3C WEB PUSH & OS DESKTOP NOTIFICATION MANAGER
 // ==============================================================================
 
 import { supabase } from './supabase';

@@ -1,6 +1,6 @@
 -- =====================================================================
--- TCY One — AUTO-GENERATED ID SUPER ADMIN PROVISIONING
--- Email: info@thecodeyogi.com | Password: TCY@2026
+-- WorkNex — AUTO-GENERATED ID SUPER ADMIN PROVISIONING
+-- Email: admin@worknex.app | Password: WorkNex@2026
 -- Run this in your Supabase SQL Editor (Dashboard -> SQL Editor -> New query)
 -- =====================================================================
 
@@ -29,12 +29,12 @@ begin
     returning id into v_desig_id;
   end if;
 
-  -- 3. Clean any previous conflicting records for info@thecodeyogi.com
-  delete from auth.identities where identity_data->>'email' = 'info@thecodeyogi.com';
-  delete from auth.users where email = 'info@thecodeyogi.com';
-  delete from public.profiles where email = 'info@thecodeyogi.com';
+  -- 3. Clean any previous conflicting records for admin@worknex.app
+  delete from auth.identities where identity_data->>'email' = 'admin@worknex.app';
+  delete from auth.users where email = 'admin@worknex.app';
+  delete from public.profiles where email = 'admin@worknex.app';
 
-  -- 4. Create User in Supabase Auth (Password: TCY@2026) with Auto-Generated UUID
+  -- 4. Create User in Supabase Auth (Password: WorkNex@2026) with Auto-Generated UUID
   insert into auth.users (
     instance_id,
     id,
@@ -58,12 +58,12 @@ begin
     v_admin_uid,
     'authenticated',
     'authenticated',
-    'info@thecodeyogi.com',
-    extensions.crypt('TCY@2026', extensions.gen_salt('bf')),
+    'admin@worknex.app',
+    extensions.crypt('WorkNex@2026', extensions.gen_salt('bf')),
     now(),
     now(),
     '{"provider":"email","providers":["email"]}'::jsonb,
-    '{"full_name":"The Code Yogi (Super Admin)","role":"super_admin","designation_title":"Chief Technology Officer & Founder"}'::jsonb,
+    '{"full_name":"WorkNex Super Admin","role":"super_admin","designation_title":"Chief Technology Officer & Founder"}'::jsonb,
     true,
     now(),
     now(),
@@ -86,7 +86,7 @@ begin
   ) values (
     gen_random_uuid(),
     v_admin_uid,
-    format('{"sub":"%s","email":"%s"}', v_admin_uid, 'info@thecodeyogi.com')::jsonb,
+    format('{"sub":"%s","email":"%s"}', v_admin_uid, 'admin@worknex.app')::jsonb,
     'email',
     v_admin_uid::text,
     now(),
@@ -112,8 +112,8 @@ begin
   ) values (
     v_admin_uid,
     v_admin_uid,
-    'info@thecodeyogi.com',
-    'The Code Yogi (Super Admin)',
+    'admin@worknex.app',
+    'WorkNex Super Admin',
     'super_admin',
     v_dept_id,
     v_desig_id,

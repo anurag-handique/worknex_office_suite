@@ -30,12 +30,6 @@ export function App() {
   const { initAuth } = useAuthStore();
 
   React.useEffect(() => {
-    // Purge legacy mock storage
-    try {
-      localStorage.removeItem('tcy_data_storage');
-      localStorage.removeItem('tcy_auth_storage');
-    } catch (e) {}
-
     initAuth();
     if (isSupabaseConfigured) {
       fetchSupabaseData();

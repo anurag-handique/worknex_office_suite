@@ -89,8 +89,8 @@ export async function sendNativeNotification(
     try {
       const sent = await (window as any).electronAPI.sendNotification({
         title,
-        body: options?.body || 'TCY One Workspace Update',
-        subtitle: 'TCY One Enterprise',
+        body: options?.body || 'WorkNex Workspace Update',
+        subtitle: 'WorkNex',
       });
       if (sent) return true;
     } catch (e) {
@@ -120,10 +120,10 @@ export async function sendNativeNotification(
       const reg = await navigator.serviceWorker.ready;
       if (reg && typeof reg.showNotification === 'function') {
         await reg.showNotification(title, {
-          body: options?.body || 'TCY One Workspace Update',
+          body: options?.body || 'WorkNex Workspace Update',
           icon: options?.icon || window.location.origin + '/favicon.ico',
           badge: options?.badge || window.location.origin + '/favicon.ico',
-          tag: options?.tag || `tcy-notif-${Date.now()}`,
+          tag: options?.tag || `worknex-notif-${Date.now()}`,
           data: {
             url: options?.onClickUrl || '/',
             ...options?.data,
@@ -141,9 +141,9 @@ export async function sendNativeNotification(
   // 2. Fallback: Classic Window Notification object
   try {
     const notif = new Notification(title, {
-      body: options?.body || 'TCY One Workspace Update',
+      body: options?.body || 'WorkNex Workspace Update',
       icon: options?.icon || '/favicon.ico',
-      tag: options?.tag || `tcy-notif-${Date.now()}`,
+      tag: options?.tag || `worknex-notif-${Date.now()}`,
       data: options?.data,
       silent: options?.silent,
       requireInteraction: options?.requireInteraction ?? false,

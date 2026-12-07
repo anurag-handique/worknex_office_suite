@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY One — Employee Account Provisioning & Department Creation Function
+-- WorkNex — Employee Account Provisioning & Department Creation Function
 -- Allows Super Admin to onboard employees with password and custom department
 -- Run this in Supabase SQL Editor (Dashboard -> SQL Editor -> New query)
 -- =====================================================================

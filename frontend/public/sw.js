@@ -1,5 +1,5 @@
 // ==============================================================================
-// TCY WORKHUB — W3C SERVICE WORKER & NATIVE DESKTOP PUSH DISPATCHER
+// WORKNEX — W3C SERVICE WORKER & NATIVE DESKTOP PUSH DISPATCHER
 // ==============================================================================
 // Supports:
 // - Windows 10/11 Action Center & Toast alerts
@@ -7,7 +7,7 @@
 // - Native actions (Open Workspace, View Task, Dismiss)
 // ==============================================================================
 
-const CACHE_NAME = 'tcy-one-pwa-v2';
+const CACHE_NAME = 'worknex-pwa-v1';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -77,12 +77,12 @@ self.addEventListener('fetch', (event) => {
 // 1. PUSH EVENT: Receive encrypted VAPID payload from Supabase Edge Function
 self.addEventListener('push', (event) => {
   let data = {
-    title: 'TCY WorkHub Notification',
+    title: 'WorkNex Notification',
     body: 'You have a new workspace update.',
     url: '/',
     icon: '/favicon.ico',
     badge: '/favicon.ico',
-    tag: `tcy-push-${Date.now()}`,
+    tag: `worknex-push-${Date.now()}`,
     data: {},
   };
 
@@ -100,7 +100,7 @@ self.addEventListener('push', (event) => {
     body: data.body,
     icon: data.icon || '/favicon.ico',
     badge: data.badge || '/favicon.ico',
-    tag: data.tag || `tcy-notif-${Date.now()}`,
+    tag: data.tag || `worknex-notif-${Date.now()}`,
     renotify: true,
     data: {
       url: data.url || '/',

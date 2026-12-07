@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TCY WORKHUB: DATABASE SCHEMA MIGRATION FIX
+-- WORKNEX: DATABASE SCHEMA MIGRATION FIX
 -- 1. Add break_start and break_minutes columns to public.attendance table
 -- 2. Update notifications_type_check constraint to permit 'attendance' & 'sprint'
 -- ==============================================================================

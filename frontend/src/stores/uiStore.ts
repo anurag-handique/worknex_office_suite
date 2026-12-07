@@ -80,7 +80,7 @@ export const useUIStore = create<UIState>()(
       setPunchModalOpen: (open, mode = 'in') => set({ activePunchModalOpen: open, punchModalMode: mode }),
     }),
     {
-      name: 'tcy_ui_storage',
+      name: 'worknex_ui_storage',
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
         densityMode: state.densityMode,

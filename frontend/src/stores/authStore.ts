@@ -7,7 +7,7 @@ import appIcon from '../assets/app-icon.png';
 export const DEFAULT_USER: Profile = {
   id: 'usr-default',
   user_id: 'usr-default',
-  email: 'info@thecodeyogi.com',
+  email: 'admin@worknex.app',
   full_name: 'Super Admin',
   role: 'super_admin',
   designation_title: 'Chief Technology Officer & Founder',
@@ -227,7 +227,7 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
     {
-      name: 'tcy_auth_store',
+      name: 'worknex_auth_store',
       partialize: (state) => ({
         currentUser: state.currentUser,
         isAuthenticated: state.isAuthenticated,

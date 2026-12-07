@@ -53,7 +53,7 @@ export function DownloadPage() {
 
   const handleDownload = (platform: DesktopPlatform) => {
     const release = platform === 'macos' ? macRelease : windowsRelease;
-    const defaultFilename = platform === 'macos' ? 'TCY_One_1.0.2.dmg' : 'TCY_One_Setup_1.0.2.exe';
+    const defaultFilename = platform === 'macos' ? 'WorkNex_2.0.0.dmg' : 'WorkNex_Setup_2.0.0.exe';
     const defaultR2Url = `https://pub-75125c1dec6e471f88324befd8b64812.r2.dev/releases/${defaultFilename}`;
     const targetUrl = release?.file_url && release.file_url !== '#' && release.file_url !== '' ? release.file_url : defaultR2Url;
 
@@ -83,7 +83,7 @@ export function DownloadPage() {
             className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors py-1.5 px-3 rounded-lg hover:bg-slate-800/60 border border-slate-800/60"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{isAuthenticated ? 'Back to Workspace' : 'Sign In to TCY One'}</span>
+            <span>{isAuthenticated ? 'Back to Workspace' : 'Sign In to WorkNex'}</span>
           </button>
         </div>
 
@@ -93,7 +93,7 @@ export function DownloadPage() {
             <div className="relative p-2.5 rounded-2xl bg-gradient-to-b from-[#161c2c] to-[#0d121c] border border-slate-700/60 shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(59,130,246,0.2)]">
               <img
                 src={appIcon}
-                alt="TCY ONE Desktop App Icon"
+                alt="WorkNex Desktop App Icon"
                 className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl object-contain filter drop-shadow-md"
               />
             </div>
@@ -101,7 +101,7 @@ export function DownloadPage() {
 
           <div className="space-y-2">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-mono">
-              TCY ONE for Desktop
+              WorkNex for Desktop
             </h1>
             <p className="text-sm text-slate-400 font-mono max-w-md mx-auto leading-relaxed">
               Fast, focused workspace with offline resilience, native notifications, and seamless attendance punch.
@@ -152,10 +152,10 @@ export function DownloadPage() {
                   <WindowsLogo className="h-5 w-5 text-sky-400 fill-current" />
                 )}
                 <span className="text-base font-bold text-white font-mono">
-                  {selectedOS === 'macos' ? 'TCY One for macOS' : 'TCY One for Windows'}
+                  {selectedOS === 'macos' ? 'WorkNex for macOS' : 'WorkNex for Windows'}
                 </span>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                  {activeRelease?.version ? `v${activeRelease.version}` : 'v1.0.2'}
+                  {activeRelease?.version ? `v${activeRelease.version}` : `v${__APP_VERSION__}`}
                 </span>
               </div>
 
@@ -307,7 +307,7 @@ export function DownloadPage() {
 
         {/* Minimal Footer */}
         <div className="text-center text-[11px] font-mono text-slate-400 pt-2 pb-6">
-          © {new Date().getFullYear()} The Code Yogi. All rights reserved.
+          © {new Date().getFullYear()} WorkNex · Developed by Anurag Handique. All rights reserved.
         </div>
 
       </div>

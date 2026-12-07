@@ -57,7 +57,7 @@ export function useAttendanceReminder() {
 
         // 2. Cross-platform Native OS Desktop Alert
         sendDesktopNotification('🔔 Evening Punch-Out Reminder', {
-          body: `It is past ${endTimeStr}. Remember to punch out of TCY One if your shift has completed!`,
+          body: `It is past ${endTimeStr}. Remember to punch out of WorkNex if your shift has completed!`,
           tag: `punch-out-reminder-${todayStr}`,
           onClick: () => {
             window.focus();

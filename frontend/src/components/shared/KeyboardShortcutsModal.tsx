@@ -117,7 +117,7 @@ export function KeyboardShortcutsModal() {
 
         <div className="p-3 bg-[#090c12] border-t border-[#1c2333] flex items-center justify-between text-[10px] font-mono text-slate-500">
           <span>Press <kbd className="px-1 bg-[#141926] border border-[#252f44] text-slate-300">Esc</kbd> to close</span>
-          <span>TCY One Universal Shortcuts</span>
+          <span>WorkNex Universal Shortcuts</span>
         </div>
       </DialogContent>
     </Dialog>

@@ -6,10 +6,10 @@ export interface R2Config {
   accessKeyId: string;
   secretAccessKey: string;
   bucketName: string;
-  publicDomain: string; // e.g. https://download.thecodeyogi.com or https://pub-xxxx.r2.dev
+  publicDomain: string; // e.g. https://downloads.example.com or https://pub-xxxx.r2.dev
 }
 
-const STORAGE_KEY = 'tcy_cloudflare_r2_config';
+const STORAGE_KEY = 'worknex_cloudflare_r2_config';
 
 export function getStoredR2Config(): R2Config {
   try {

@@ -57,12 +57,12 @@ export function ReportsPage() {
   });
 
   const handleExportCSV = () => {
-    exportAttendanceCSV(attendance, profiles, `TCY_ONE_Attendance_Report_${new Date().toISOString().split('T')[0]}.csv`);
+    exportAttendanceCSV(attendance, profiles, `WorkNex_Attendance_Report_${new Date().toISOString().split('T')[0]}.csv`);
     toast.success('Downloaded Full Attendance & Timesheet CSV');
   };
 
   const handlePrintTimesheet = () => {
-    printTimesheetDocument('TCY ONE — Organization-Wide Timesheet Report', attendance, profiles);
+    printTimesheetDocument('WorkNex — Organization-Wide Timesheet Report', attendance, profiles);
   };
 
   return (

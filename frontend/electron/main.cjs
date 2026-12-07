@@ -1,5 +1,5 @@
 // ==============================================================================
-// TCY WORKHUB — ELECTRON MAIN PROCESS (WINDOWS & MACOS DESKTOP PACKAGING)
+// WORKNEX — ELECTRON MAIN PROCESS (WINDOWS & MACOS DESKTOP PACKAGING)
 // ==============================================================================
 
 const { app, BrowserWindow, ipcMain, shell, Notification } = require('electron');
@@ -9,6 +9,11 @@ const path = require('path');
 const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   app.quit();
+}
+
+// Stable identity for Windows taskbar grouping and Action Center notifications
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.anuraghandique.worknex');
 }
 
 let mainWindow = null;
@@ -25,7 +30,7 @@ function createMainWindow() {
     backgroundColor: '#0B0D13',
     icon: iconPath,
     autoHideMenuBar: true,
-    title: 'TCY One — Enterprise Workspace',
+    title: 'WorkNex — Workforce Management',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     frame: true, // Native window frame & controls
     webPreferences: {
@@ -83,7 +88,7 @@ ipcMain.handle('is-maximized', () => {
 ipcMain.handle('show-native-notification', (event, { title, body, subtitle }) => {
   if (Notification.isSupported()) {
     const notif = new Notification({
-      title: title || 'TCY One Notification',
+      title: title || 'WorkNex Notification',
       body: body || '',
       subtitle: subtitle || '',
       icon: path.join(__dirname, '../public/app-icon.png'),

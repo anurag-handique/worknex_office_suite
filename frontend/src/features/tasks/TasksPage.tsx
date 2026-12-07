@@ -218,7 +218,7 @@ function KanbanCard({
     profiles.find((p) => p.id === task.assignee_id || p.user_id === task.assignee_id);
   const assigneeName = matchedAssignee?.full_name || 'Unassigned';
   const proj = projects.find((p) => p.id === task.project_id);
-  const taskKey = proj?.code ? `${proj.code}-${task.id.slice(-4).toUpperCase()}` : `TCY-${task.id.slice(-4).toUpperCase()}`;
+  const taskKey = proj?.code ? `${proj.code}-${task.id.slice(-4).toUpperCase()}` : `WNX-${task.id.slice(-4).toUpperCase()}`;
 
   const subtasks = task.subtasks || [];
   const completedSubtasks = subtasks.filter((s) => s.completed).length;
@@ -837,7 +837,7 @@ export function TasksPage() {
                   const isDone = task.status === 'done';
                   const taskKey = proj?.code
                     ? `${proj.code}-${task.id.slice(-4).toUpperCase()}`
-                    : `TCY-${task.id.slice(-4).toUpperCase()}`;
+                    : `WNX-${task.id.slice(-4).toUpperCase()}`;
 
                   const assignee =
                     task.assignee ||
@@ -939,7 +939,7 @@ export function TasksPage() {
         const issueType = getIssueType(activeDetailTask);
         const taskKey = currentTaskProject?.code
           ? `${currentTaskProject.code}-${activeDetailTask.id.slice(-4).toUpperCase()}`
-          : `TCY-${activeDetailTask.id.slice(-4).toUpperCase()}`;
+          : `WNX-${activeDetailTask.id.slice(-4).toUpperCase()}`;
 
         const isDone = activeDetailTask.status === 'done';
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY One — COMPLETE DATABASE DROP & CLEANUP SCRIPT
+-- WorkNex — COMPLETE DATABASE DROP & CLEANUP SCRIPT
 -- WARNING: This will drop all tables, triggers, and functions in public schema
 -- Run this in your Supabase SQL Editor (Dashboard -> SQL Editor -> New query)
 -- =====================================================================

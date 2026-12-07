@@ -17,7 +17,7 @@ const corsHeaders = {
 // Configure VAPID Keys from Environment Secrets
 const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY') || '';
 const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY') || '';
-const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') || 'mailto:info@thecodeyogi.com';
+const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') || 'mailto:admin@worknex.app';
 
 
 if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
@@ -62,10 +62,10 @@ serve(async (req) => {
 
     // 2. Prepare standardized JSON payload for Service Worker
     const payload = JSON.stringify({
-      title: title || 'TCY WorkHub Notification',
+      title: title || 'WorkNex Notification',
       body: body || 'You have an update in your workspace.',
       url: url || '/',
-      tag: tag || `tcy-${Date.now()}`,
+      tag: tag || `worknex-${Date.now()}`,
       data: data || {},
     });
 

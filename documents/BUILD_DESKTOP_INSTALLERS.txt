@@ -1,5 +1,5 @@
 ==============================================================================
-TCY ONE — PRODUCTION DESKTOP APPLICATION BUILD GUIDE (v1.0.2)
+WORKNEX — PRODUCTION DESKTOP APPLICATION BUILD GUIDE (v2.0.0)
 ==============================================================================
 
 [IMPORTANT: ALWAYS RUN THESE COMMANDS FROM THE `frontend` DIRECTORY]
@@ -15,15 +15,15 @@ Command:
 
 What this produces:
   • Standard NSIS Setup Wizard Installer: 
-    frontend\release\TCY_One_Setup_1.0.2.exe
+    frontend\release\WorkNex_Setup_2.0.0.exe
     (Production ready installer with custom branding, desktop & Start Menu shortcuts)
   
   • Standalone Portable Executable: 
-    frontend\release\TCY_One_1.0.2_Portable.exe
+    frontend\release\WorkNex_2.0.0_Portable.exe
     (Self-contained single binary, double-click and run immediately)
   
   • Unpacked Binary Folder: 
-    frontend\release\win-unpacked\TCY One.exe
+    frontend\release\win-unpacked\WorkNex.exe
 
 
 ==============================================================================
@@ -31,13 +31,13 @@ What this produces:
 ==============================================================================
 Option A: Cloud Build via GitHub Actions (Recommended if you are on Windows!)
   1. Open your GitHub Repository in your browser:
-     https://github.com/anurag-handique/tcy_one/actions
+     https://github.com/anurag-handique/worknex_office_suite_v1/actions
   2. Click on "Build macOS Desktop App" in the left sidebar.
   3. Click "Run workflow" -> select branch "main" -> click "Run workflow".
-  4. In ~2-3 minutes, download `tcy-one-macos-installers` artifact from the completed run.
+  4. In ~2-3 minutes, download `worknex-macos-installers` artifact from the completed run.
   5. It contains:
-     • frontend/release/TCY_One_1.0.2.dmg (Universal: Intel & Apple Silicon M1/M2/M3/M4)
-     • frontend/release/TCY_One_1.0.2.zip
+     • frontend/release/WorkNex_2.0.0.dmg (Universal: Intel & Apple Silicon M1/M2/M3/M4)
+     • frontend/release/WorkNex_2.0.0.zip
 
 Option B: On a Physical Mac Machine:
   Command:
@@ -46,13 +46,13 @@ Option B: On a Physical Mac Machine:
 
   What this produces:
     • Standard macOS Drag-and-Drop Disk Image: 
-      frontend/release/TCY_One_1.0.2.dmg
+      frontend/release/WorkNex_2.0.0.dmg
     
     • macOS Standalone Archive: 
-      frontend/release/TCY_One_1.0.2.zip
+      frontend/release/WorkNex_2.0.0.zip
     
     • macOS Unpacked App Bundle: 
-      frontend/release/mac/TCY One.app
+      frontend/release/mac/WorkNex.app
 
 
 ==============================================================================

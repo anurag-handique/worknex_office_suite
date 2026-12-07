@@ -1,5 +1,5 @@
 // ==============================================================================
-// TCY WORKHUB — ELECTRON PRELOAD SCRIPT
+// WORKNEX — ELECTRON PRELOAD SCRIPT
 // ==============================================================================
 
 const { contextBridge, ipcRenderer } = require('electron');

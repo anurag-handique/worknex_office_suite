@@ -1,19 +1,19 @@
-# TCY WorkHub — High-Density Enterprise Desktop Application & Supabase Technical Documentation
+# WorkNex — High-Density Enterprise Desktop Application & Supabase Technical Documentation
 
-> **Product**: TCY WorkHub (Native Desktop Workspace)  
-> **Company**: TCY Consulting Private Limited  
-> **Version**: 1.0.4-prod (Lean MVP Desktop Packaging)  
+> **Product**: WorkNex (Native Desktop Workspace)  
+> **Developer**: Anurag Handique  
+> **Version**: 2.0.0 (Lean MVP Desktop Packaging)  
 > **Desktop System Architecture**: Obsidian Dark Slate (`#0B0D13`), Linear-Style Split Workspaces, Monospace Tabular Metrics, Drag-and-Drop Kanban, Real-Time Supabase PostgreSQL & RLS
 
 ---
 
 ## 1. Desktop UI Design Language & System Architecture
 
-TCY WorkHub is architected specifically as an **internal desktop workspace** (Tauri 2 / Windows Desktop .exe design) with high information density, tabular typography, and native desktop window controls:
+WorkNex is architected specifically as an **internal desktop workspace** (Tauri 2 / Windows Desktop .exe design) with high information density, tabular typography, and native desktop window controls:
 
 1. **Native Desktop Window Titlebar**:
    - Integrated draggable titlebar with custom minimize, maximize/restore, and close buttons.
-   - Connected workspace context (`TCY Consulting Private Limited — Internal Workspace`) and live system status indicator.
+   - Connected workspace context (`WorkNex — Internal Workspace`) and live system status indicator.
 2. **Desktop Navigation Architecture**:
    - Linear/Raycast-grade compact sidebar with grouped workspace categories:
      - **CORE**: My Day Cockpit, Tasks & Kanban, Attendance Terminal
@@ -30,8 +30,8 @@ TCY WorkHub is architected specifically as an **internal desktop workspace** (Ta
 
 ### Step 1: Execute SQL DDL
 Open your Supabase Project's **SQL Editor** and run:
-- [scripts/supabase_schema.sql](file:///e:/tcy_one/scripts/supabase_schema.sql): Creates all 18 PostgreSQL tables, foreign keys, updated_at triggers, and Row-Level Security (RLS) policies.
-- [scripts/seed_data.sql](file:///e:/tcy_one/scripts/seed_data.sql): Populates realistic initial team roster, active projects, tasks, attendance history, and holidays.
+- [scripts/supabase_schema.sql](../scripts/supabase_schema.sql): Creates all 18 PostgreSQL tables, foreign keys, updated_at triggers, and Row-Level Security (RLS) policies.
+- [scripts/seed_data.sql](../scripts/seed_data.sql): Populates realistic initial team roster, active projects, tasks, attendance history, and holidays.
 
 ### Step 2: Configure Environment Variables
 Set your credentials in `frontend/.env`:

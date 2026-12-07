@@ -6,7 +6,7 @@
 
 -- 1. Ensure required columns exist on standups
 ALTER TABLE IF EXISTS public.standups 
-  ADD COLUMN IF NOT EXISTS meeting_url text DEFAULT 'https://meet.google.com/tcy-daily-sync',
+  ADD COLUMN IF NOT EXISTS meeting_url text DEFAULT 'https://meet.google.com/worknex-daily-sync',
   ADD COLUMN IF NOT EXISTS cutoff_time text DEFAULT '10:30',
   ADD COLUMN IF NOT EXISTS meeting_time text DEFAULT '11:00';
 

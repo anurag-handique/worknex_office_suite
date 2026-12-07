@@ -38,8 +38,7 @@ export function TeamPage() {
   // Permission checks: Super Admin and Admin can create, edit & manage employees & departments
   const isSuperAdmin =
     activeRole === 'super_admin' ||
-    currentUser?.role === 'super_admin' ||
-    currentUser?.email === 'info@thecodeyogi.com';
+    currentUser?.role === 'super_admin';
 
   const canManageTeam =
     isSuperAdmin ||
@@ -190,8 +189,8 @@ export function TeamPage() {
       toast.error('Unauthorized: Only Admin or Super Admin can remove employees');
       return;
     }
-    if (profile.email === 'info@thecodeyogi.com' || profile.id === currentUser.id) {
-      toast.error('Primary Super Admin account cannot be removed.');
+    if (profile.role === 'super_admin' || profile.id === currentUser.id) {
+      toast.error('Super Admin accounts cannot be removed.');
       return;
     }
     setDeletingProfile(profile);
@@ -484,7 +483,7 @@ export function TeamPage() {
                       <span>Edit</span>
                     </button>
 
-                    {member.email !== 'info@thecodeyogi.com' && member.id !== currentUser.id && (
+                    {member.role !== 'super_admin' && member.id !== currentUser.id && (
                       <button
                         type="button"
                         onClick={() => handleOpenDelete(member)}
@@ -532,7 +531,7 @@ export function TeamPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="employee@thecodeyogi.com"
+                placeholder="employee@company.com"
                 className="h-7 mt-1 bg-[#0b0e14] border-[#1b202c] text-xs font-mono"
                 required
               />
@@ -571,7 +570,7 @@ export function TeamPage() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min 6 characters (e.g. TCY@2026)"
+                  placeholder="Min 6 characters (e.g. WorkNex@2026)"
                   className="h-7 bg-[#0b0e14] border-[#1b202c] text-xs font-mono pr-8"
                   required
                 />
@@ -585,7 +584,7 @@ export function TeamPage() {
                 </button>
               </div>
               <p className="text-[10px] text-slate-500 font-mono mt-0.5">
-                The employee will use this password to sign in to the TCY One portal.
+                The employee will use this password to sign in to the WorkNex portal.
               </p>
             </div>
 

@@ -109,7 +109,7 @@ export function SettingsPage() {
   // Desktop Release Upload State
   const [uploadMode, setUploadMode] = React.useState<'r2_direct' | 'url' | 'file'>('r2_direct');
   const [uploadPlatform, setUploadPlatform] = React.useState<DesktopPlatform>('windows');
-  const [uploadVersion, setUploadVersion] = React.useState('1.0.2');
+  const [uploadVersion, setUploadVersion] = React.useState('2.0.0');
   const [uploadFile, setUploadFile] = React.useState<File | null>(null);
   const [uploadDirectUrl, setUploadDirectUrl] = React.useState('');
   const [uploadNotes, setUploadNotes] = React.useState('');
@@ -340,8 +340,8 @@ export function SettingsPage() {
 
   const handleSetR2ObjectAsActiveRelease = async (item: R2ObjectItem, platform: DesktopPlatform) => {
     try {
-      const version = uploadVersion.trim() || '1.0.2';
-      const cleanFileName = platform === 'macos' ? `TCY_One_${version}.dmg` : `TCY_One_Setup_${version}.exe`;
+      const version = uploadVersion.trim() || '2.0.0';
+      const cleanFileName = platform === 'macos' ? `WorkNex_${version}.dmg` : `WorkNex_Setup_${version}.exe`;
       const result = await registerAppReleaseUrl({
         platform,
         version,
@@ -365,7 +365,7 @@ export function SettingsPage() {
   const handleUploadReleaseSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!uploadVersion.trim()) {
-      toast.error('Please specify a version number (e.g. 1.0.2).');
+      toast.error('Please specify a version number (e.g. 2.0.0).');
       return;
     }
 
@@ -387,7 +387,7 @@ export function SettingsPage() {
         toast.info(`Uploading ${uploadFile.name} (${(uploadFile.size / (1024 * 1024)).toFixed(1)} MB) to Cloudflare R2...`);
 
         const cleanVersion = uploadVersion.trim();
-        const cleanFileName = uploadPlatform === 'macos' ? `TCY_One_${cleanVersion}.dmg` : `TCY_One_Setup_${cleanVersion}.exe`;
+        const cleanFileName = uploadPlatform === 'macos' ? `WorkNex_${cleanVersion}.dmg` : `WorkNex_Setup_${cleanVersion}.exe`;
         const r2Key = `${uploadPlatform}/${Date.now()}_${cleanFileName}`;
 
         const r2Result = await uploadToR2({
@@ -440,7 +440,7 @@ export function SettingsPage() {
         const result = await registerAppReleaseUrl({
           platform: uploadPlatform,
           version: uploadVersion.trim(),
-          fileName: uploadPlatform === 'macos' ? `TCY_One_${uploadVersion.trim()}.dmg` : `TCY_One_Setup_${uploadVersion.trim()}.exe`,
+          fileName: uploadPlatform === 'macos' ? `WorkNex_${uploadVersion.trim()}.dmg` : `WorkNex_Setup_${uploadVersion.trim()}.exe`,
           fileUrl: uploadDirectUrl.trim(),
           releaseNotes: uploadNotes.trim(),
           uploadedBy: currentUser?.id,
@@ -995,7 +995,7 @@ export function SettingsPage() {
                   <Volume2 className="h-3.5 w-3.5 text-blue-400" />
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Allows TCY One to send real-time alerts to the Windows Action Center or macOS Notification Center even when your browser tab is minimized.
+                  Allows WorkNex to send real-time alerts to the Windows Action Center or macOS Notification Center even when your browser tab is minimized.
                 </p>
                 <div className="pt-1 flex items-center gap-2">
                   <Button
@@ -1016,7 +1016,7 @@ export function SettingsPage() {
                     size="sm"
                     variant="outline"
                     onClick={async () => {
-                      const res = await sendNativeNotification('🔔 TCY One Desktop Alert', {
+                      const res = await sendNativeNotification('🔔 WorkNex Desktop Alert', {
                         body: 'Testing Windows Action Center & macOS banner delivery.',
                         onClickUrl: '/settings',
                         requireInteraction: true,
@@ -1137,7 +1137,7 @@ export function SettingsPage() {
                     Progressive Web App (PWA) Desktop Client
                   </span>
                   <span className="text-[10px] text-slate-400 font-mono">
-                    Install TCY One as a native standalone desktop app on Windows 10/11 or macOS Dock
+                    Install WorkNex as a native standalone desktop app on Windows 10/11 or macOS Dock
                   </span>
                 </div>
               </div>
@@ -1173,7 +1173,7 @@ export function SettingsPage() {
                     onClick={installApp}
                     className="h-7 text-xs font-mono font-medium px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-none whitespace-nowrap"
                   >
-                    Install TCY One App
+                    Install WorkNex App
                   </Button>
                 )}
               </div>
@@ -1921,7 +1921,7 @@ export function SettingsPage() {
                         type="text"
                         value={r2Config.bucketName}
                         onChange={(e) => setR2Config({ ...r2Config, bucketName: e.target.value.trim() })}
-                        placeholder="e.g. tcy-releases"
+                        placeholder="e.g. worknex-releases"
                         className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
                         required
                       />
@@ -1972,7 +1972,7 @@ export function SettingsPage() {
                         type="url"
                         value={r2Config.publicDomain}
                         onChange={(e) => setR2Config({ ...r2Config, publicDomain: e.target.value.trim() })}
-                        placeholder="https://pub-xxxx.r2.dev or https://download.thecodeyogi.com"
+                        placeholder="https://pub-xxxx.r2.dev or https://downloads.example.com"
                         className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
                       />
                       <span className="text-[10px] font-mono text-slate-400">
@@ -2088,7 +2088,7 @@ export function SettingsPage() {
                       type="text"
                       value={uploadVersion}
                       onChange={(e) => setUploadVersion(e.target.value)}
-                      placeholder="e.g. 1.0.2"
+                      placeholder="e.g. 2.0.0"
                       className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none"
                       required
                     />
@@ -2106,7 +2106,7 @@ export function SettingsPage() {
                       type="url"
                       value={uploadDirectUrl}
                       onChange={(e) => setUploadDirectUrl(e.target.value)}
-                      placeholder="https://pub-xxxx.r2.dev/TCY_One_Setup_1.0.2.exe or https://download.thecodeyogi.com/TCY_One_Setup_1.0.2.exe"
+                      placeholder="https://pub-xxxx.r2.dev/WorkNex_Setup_2.0.0.exe or https://downloads.example.com/WorkNex_Setup_2.0.0.exe"
                       className="h-8 bg-[#080b11] border-[#1b202c] text-xs font-mono rounded-none text-white"
                       required={uploadMode === 'url'}
                     />
@@ -2409,7 +2409,7 @@ export function SettingsPage() {
             <div className="flex items-center justify-between border-b border-[#18202d] pb-2">
               <div className="flex items-center gap-2">
                 <Building2 className="h-3.5 w-3.5 text-blue-400" />
-                <span className="text-xs font-bold font-mono uppercase text-white">TCY Consulting Private Limited — Departments & Roles</span>
+                <span className="text-xs font-bold font-mono uppercase text-white">WorkNex — Departments & Roles</span>
               </div>
 
               <Button

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TCY WORKHUB: WEB PUSH NOTIFICATIONS & DEVICE SUBSCRIPTION DATABASE SETUP
+-- WORKNEX: WEB PUSH NOTIFICATIONS & DEVICE SUBSCRIPTION DATABASE SETUP
 -- ==============================================================================
 -- Purpose:
 --   Supports W3C Web Push & native desktop notification delivery on Windows 10/11

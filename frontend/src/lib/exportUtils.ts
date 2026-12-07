@@ -106,7 +106,7 @@ export function printTimesheetDocument(title: string, records: Attendance[], pro
       <body>
         <div class="header">
           <div>
-            <div class="logo">TCY ONE — ENTERPRISE HRMS</div>
+            <div class="logo">WorkNex — ENTERPRISE HRMS</div>
             <div style="font-size: 14px; font-weight: 600; margin-top: 4px;">${title}</div>
           </div>
           <div class="meta">

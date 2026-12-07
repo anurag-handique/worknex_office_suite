@@ -69,7 +69,7 @@ export function Sidebar() {
       <div className="flex h-12 items-center justify-center border-b theme-border">
         <img
           src={appIcon}
-          alt="TCY Logo"
+          alt="WorkNex Logo"
           className="h-6 w-6 object-contain"
         />
       </div>

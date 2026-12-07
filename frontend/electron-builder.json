@@ -1,6 +1,7 @@
 {
-  "appId": "com.thecodeyogi.tcyone",
-  "productName": "TCY One",
+  "appId": "com.anuraghandique.worknex",
+  "productName": "WorkNex",
+  "copyright": "Copyright © 2026 Anurag Handique",
   "publish": null,
   "directories": {
     "output": "release"
@@ -22,11 +23,11 @@
         "arch": ["x64"]
       }
     ],
-    "icon": "public/app-icon.png",
-    "artifactName": "TCY_One_Setup_${version}.${ext}"
+    "icon": "public/icon.ico",
+    "artifactName": "WorkNex_Setup_${version}.${ext}"
   },
   "portable": {
-    "artifactName": "TCY_One_${version}_Portable.${ext}"
+    "artifactName": "WorkNex_${version}_Portable.${ext}"
   },
   "nsis": {
     "oneClick": false,
@@ -34,20 +35,22 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "TCY One",
-    "uninstallDisplayName": "TCY One ${version}",
+    "shortcutName": "WorkNex",
+    "uninstallDisplayName": "WorkNex ${version}",
     "deleteAppDataOnUninstall": true,
-    "artifactName": "TCY_One_Setup_${version}.${ext}"
+    "installerIcon": "public/icon.ico",
+    "uninstallerIcon": "public/icon.ico",
+    "artifactName": "WorkNex_Setup_${version}.${ext}"
   },
   "mac": {
     "target": ["dmg", "zip"],
     "icon": "public/app-icon.png",
     "category": "public.app-category.productivity",
     "darkModeSupport": true,
-    "artifactName": "TCY_One_${version}.${ext}"
+    "artifactName": "WorkNex_${version}.${ext}"
   },
   "dmg": {
-    "title": "TCY One Installer",
+    "title": "WorkNex Installer",
     "contents": [
       {
         "x": 130,

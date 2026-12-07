@@ -1,5 +1,5 @@
 -- =====================================================================
--- TCY WorkHub — Complete Supabase PostgreSQL Schema & Security Policies
+-- WorkNex — Complete Supabase PostgreSQL Schema & Security Policies
 -- Lean MVP | October 2026
 -- =====================================================================
 
@@ -301,7 +301,7 @@ language sql stable
 as $$
   select exists (
     select 1 from public.profiles
-    where user_id = auth.uid() and (role = 'super_admin' or email = 'info@thecodeyogi.com')
+    where user_id = auth.uid() and (role = 'super_admin' or email = 'admin@worknex.app')
   );
 $$;
 
@@ -510,7 +510,7 @@ insert into public.leave_types (name, code, default_days, is_paid, description) 
 on conflict (code) do nothing;
 
 -- =====================================================================
--- AUTO-PROVISION SUPER ADMIN USER (info@thecodeyogi.com / TCY@2026)
+-- AUTO-PROVISION SUPER ADMIN USER (admin@worknex.app / WorkNex@2026)
 -- =====================================================================
 create extension if not exists pgcrypto with schema extensions;
 
@@ -519,8 +519,8 @@ declare
   admin_uid uuid := 'a0000000-0000-0000-0000-000000000001';
 begin
   -- 1. Remove any partial/broken auth records
-  delete from auth.identities where user_id = admin_uid or identity_data->>'email' = 'info@thecodeyogi.com';
-  delete from auth.users where email = 'info@thecodeyogi.com' or id = admin_uid;
+  delete from auth.identities where user_id = admin_uid or identity_data->>'email' = 'admin@worknex.app';
+  delete from auth.users where email = 'admin@worknex.app' or id = admin_uid;
 
   -- 2. Insert into auth.users with complete GoTrue parameters
   insert into auth.users (
@@ -546,13 +546,13 @@ begin
     admin_uid,
     'authenticated',
     'authenticated',
-    'info@thecodeyogi.com',
-    extensions.crypt('TCY@2026', extensions.gen_salt('bf')),
+    'admin@worknex.app',
+    extensions.crypt('WorkNex@2026', extensions.gen_salt('bf')),
     now(),
     null,
     now(),
     '{"provider":"email","providers":["email"]}'::jsonb,
-    '{"full_name":"The Code Yogi (Super Admin)","role":"super_admin"}'::jsonb,
+    '{"full_name":"WorkNex Super Admin","role":"super_admin"}'::jsonb,
     now(),
     now(),
     '',
@@ -574,7 +574,7 @@ begin
   ) values (
     gen_random_uuid(),
     admin_uid,
-    format('{"sub":"%s","email":"%s"}', admin_uid, 'info@thecodeyogi.com')::jsonb,
+    format('{"sub":"%s","email":"%s"}', admin_uid, 'admin@worknex.app')::jsonb,
     'email',
     admin_uid::text,
     now(),
@@ -595,8 +595,8 @@ begin
   ) values (
     admin_uid,
     admin_uid,
-    'info@thecodeyogi.com',
-    'The Code Yogi (Super Admin)',
+    'admin@worknex.app',
+    'WorkNex Super Admin',
     'super_admin',
     'active',
     current_date,
@@ -605,7 +605,7 @@ begin
   on conflict (email) do update
   set user_id = admin_uid,
       role = 'super_admin',
-      full_name = 'The Code Yogi (Super Admin)';
+      full_name = 'WorkNex Super Admin';
 end $$;
 
 

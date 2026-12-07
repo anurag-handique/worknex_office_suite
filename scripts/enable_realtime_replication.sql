@@ -1,4 +1,4 @@
--- Migration: Enable Supabase Realtime Replication for TCY One
+-- Migration: Enable Supabase Realtime Replication for WorkNex
 -- Run this in your Supabase SQL Editor if realtime events are not enabled by default.
 
 -- 1. Add tables to supabase_realtime publication

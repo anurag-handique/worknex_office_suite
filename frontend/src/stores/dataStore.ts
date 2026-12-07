@@ -48,23 +48,23 @@ export const INITIAL_APP_RELEASES: AppRelease[] = [
   {
     id: 'rel-win-1',
     platform: 'windows',
-    version: '1.0.2',
-    file_name: 'TCY_One_Setup_1.0.2.exe',
+    version: '2.0.0',
+    file_name: 'WorkNex_Setup_2.0.0.exe',
     file_size: 124110620,
     file_url: '#',
-    storage_path: 'windows/TCY_One_Setup_1.0.2.exe',
-    release_notes: 'TCY One v1.0.2 production release with native Windows Action Center notifications, offline punch resilience, and high-performance dark workspace UI.',
+    storage_path: 'windows/WorkNex_Setup_2.0.0.exe',
+    release_notes: 'WorkNex v2.0.0 production release with native Windows Action Center notifications, offline punch resilience, and high-performance dark workspace UI.',
     uploaded_at: new Date().toISOString(),
   },
   {
     id: 'rel-mac-1',
     platform: 'macos',
-    version: '1.0.2',
-    file_name: 'TCY_One_1.0.2.dmg',
+    version: '2.0.0',
+    file_name: 'WorkNex_2.0.0.dmg',
     file_size: 94200000,
     file_url: '#',
-    storage_path: 'macos/TCY_One_1.0.2.dmg',
-    release_notes: 'TCY One v1.0.2 Apple Silicon (M1/M2/M3) & Intel universal build with dock badges and native menu integration.',
+    storage_path: 'macos/WorkNex_2.0.0.dmg',
+    release_notes: 'WorkNex v2.0.0 Apple Silicon (M1/M2/M3) & Intel universal build with dock badges and native menu integration.',
     uploaded_at: new Date().toISOString(),
   },
 ];
@@ -87,7 +87,7 @@ const DEFAULT_ATTENDANCE_POLICY: AttendancePolicy = {
 
 const getInitialAttendancePolicy = (): AttendancePolicy => {
   try {
-    const saved = localStorage.getItem('tcy_attendance_policy');
+    const saved = localStorage.getItem('worknex_attendance_policy');
     if (saved) {
       return { ...DEFAULT_ATTENDANCE_POLICY, ...JSON.parse(saved) };
     }
@@ -388,7 +388,7 @@ export const useDataStore = create<DataState>()(
     const current = get().attendancePolicy;
     const updated = { ...current, ...updates };
     try {
-      localStorage.setItem('tcy_attendance_policy', JSON.stringify(updated));
+      localStorage.setItem('worknex_attendance_policy', JSON.stringify(updated));
     } catch (e) {}
     set({ attendancePolicy: updated });
   },
@@ -406,7 +406,7 @@ export const useDataStore = create<DataState>()(
     };
 
     try {
-      localStorage.setItem('tcy_attendance_policy', JSON.stringify(updated));
+      localStorage.setItem('worknex_attendance_policy', JSON.stringify(updated));
     } catch (e) {}
     set({ attendancePolicy: updated });
   },
@@ -2320,7 +2320,7 @@ export const useDataStore = create<DataState>()(
                 // Trigger Windows / macOS Notification Center banner
                 sendNativeNotification(newNotif.title, {
                   body: newNotif.message,
-                  tag: `tcy-notif-${newNotif.id || newNotif.title}`,
+                  tag: `worknex-notif-${newNotif.id || newNotif.title}`,
                   onClickUrl: newNotif.action_url,
                   requireInteraction: false,
                 }).catch(() => {});
@@ -2390,7 +2390,7 @@ export const useDataStore = create<DataState>()(
 
       uploadAppRelease: async ({ file, platform, version, releaseNotes, uploadedBy, onProgress }) => {
         const cleanPlatform = platform;
-        const cleanVersion = version.trim() || '1.0.2';
+        const cleanVersion = version.trim() || '2.0.0';
         const cleanFileName = file.name;
         const fileSize = file.size;
         const storagePath = `${cleanPlatform}/${Date.now()}_${cleanFileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
@@ -2440,7 +2440,7 @@ export const useDataStore = create<DataState>()(
               file_size: fileSize,
               file_url: publicUrl,
               storage_path: storagePath,
-              release_notes: releaseNotes?.trim() || `TCY One ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
+              release_notes: releaseNotes?.trim() || `WorkNex ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
               uploaded_by: uploadedBy || null,
               uploaded_at: new Date().toISOString(),
             };
@@ -2479,7 +2479,7 @@ export const useDataStore = create<DataState>()(
             file_size: fileSize,
             file_url: URL.createObjectURL(file),
             storage_path: storagePath,
-            release_notes: releaseNotes?.trim() || `TCY One ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
+            release_notes: releaseNotes?.trim() || `WorkNex ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
             uploaded_by: uploadedBy,
             uploaded_at: new Date().toISOString(),
           };
@@ -2497,8 +2497,8 @@ export const useDataStore = create<DataState>()(
 
       registerAppReleaseUrl: async ({ platform, version, fileName, fileUrl, fileSize, releaseNotes, uploadedBy }) => {
         const cleanPlatform = platform;
-        const cleanVersion = version.trim() || '1.0.2';
-        const cleanFileName = fileName.trim() || (cleanPlatform === 'macos' ? `TCY_One_${cleanVersion}.dmg` : `TCY_One_Setup_${cleanVersion}.exe`);
+        const cleanVersion = version.trim() || '2.0.0';
+        const cleanFileName = fileName.trim() || (cleanPlatform === 'macos' ? `WorkNex_${cleanVersion}.dmg` : `WorkNex_Setup_${cleanVersion}.exe`);
         const cleanUrl = fileUrl.trim();
         const estimatedSize = fileSize || (cleanPlatform === 'macos' ? 94200000 : 89400000);
 
@@ -2513,7 +2513,7 @@ export const useDataStore = create<DataState>()(
           file_size: estimatedSize,
           file_url: cleanUrl,
           storage_path: 'external_url',
-          release_notes: releaseNotes?.trim() || `TCY One ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
+          release_notes: releaseNotes?.trim() || `WorkNex ${cleanPlatform.toUpperCase()} Release v${cleanVersion}`,
           uploaded_by: uploadedBy || null,
           uploaded_at: new Date().toISOString(),
         };
@@ -2595,7 +2595,7 @@ export const useDataStore = create<DataState>()(
       },
     }),
     {
-      name: 'tcy_data_store',
+      name: 'worknex_data_store',
     }
   )
 );

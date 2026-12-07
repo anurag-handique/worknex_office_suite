@@ -314,7 +314,16 @@ export function DownloadPage() {
 
         {/* Minimal Footer */}
         <div className="text-center text-[12px] font-mono text-slate-400 pt-2 pb-6">
-          © {new Date().getFullYear()} WorkNex · Developed by Anurag Handique. All rights reserved.
+          © {new Date().getFullYear()} WorkNex · Developed by{' '}
+          <a
+            href="https://anuraghandique.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-slate-300 underline-offset-4 transition hover:text-white hover:underline"
+          >
+            Anurag Handique
+          </a>
+          . All rights reserved.
         </div>
 
       </div>

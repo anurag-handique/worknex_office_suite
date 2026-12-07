@@ -49,7 +49,7 @@ import { useDataStore } from '@/stores/dataStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useUIStore } from '@/stores/uiStore';
 import { Project, PriorityLevel, ProjectStatus, TaskStatus, Task, IssueType, Subtask } from '@/types';
-import { formatDate, formatRupees, getPriorityColor, getStatusColor } from '@/lib/utils';
+import { formatDate, formatRupees, getPriorityColor, getStatusColor, toDateKey } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Progress } from '@/components/ui/Progress';
 import { UserAvatar } from '@/components/ui/Avatar';
@@ -124,8 +124,8 @@ export function ProjectsPage() {
   const [clientName, setClientName] = React.useState('');
   const [priority, setPriority] = React.useState<PriorityLevel>('medium');
   const [status, setStatus] = React.useState<ProjectStatus>('active');
-  const [startDate, setStartDate] = React.useState(new Date().toISOString().split('T')[0]);
-  const [dueDate, setDueDate] = React.useState(new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString().split('T')[0]);
+  const [startDate, setStartDate] = React.useState(toDateKey());
+  const [dueDate, setDueDate] = React.useState(toDateKey(new Date(Date.now() + 60 * 24 * 3600 * 1000)));
   const [budget, setBudget] = React.useState('');
   const [managerId, setManagerId] = React.useState(currentUser.id);
 

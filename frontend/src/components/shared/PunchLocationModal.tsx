@@ -25,7 +25,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
 import { WorkMode } from '@/types';
-import { formatDate, formatWorkingDuration } from '@/lib/utils';
+import { formatDate, formatWorkingDuration, toDateKey } from '@/lib/utils';
 import { Dialog, DialogContent } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
 import { toast } from 'sonner';
@@ -93,7 +93,7 @@ export function PunchLocationModal() {
     : Boolean(isLocationTrackingEnabled && attendancePolicy?.require_punch_out_location);
   const allowManualOverride = attendancePolicy?.allow_manual_location_override ?? true;
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = toDateKey();
   const todayAtt = attendance.find(
     (a) =>
       (a.employee_id === currentUser.id ||

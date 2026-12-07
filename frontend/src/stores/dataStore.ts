@@ -34,6 +34,7 @@ import {
 } from '../types';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sendNativeNotification } from '../lib/desktopNotification';
+import { toDateKey } from '@/lib/utils';
 import {
   INITIAL_PROFILES,
   INITIAL_DEPARTMENTS,
@@ -420,7 +421,7 @@ export const useDataStore = create<DataState>()(
 
   // Clock In
   clockIn: (employeeId: string, workMode: WorkMode, notes?: string, location?: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = toDateKey();
     const now = new Date();
     const currentHours = now.getHours();
     const currentMins = now.getMinutes();
@@ -527,7 +528,7 @@ export const useDataStore = create<DataState>()(
 
   // Clock Out
   clockOut: (employeeId: string, location?: string, notes?: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = toDateKey();
     const current = get().attendance.find((a) => a.employee_id === employeeId && a.date === today);
     if (!current) return null;
 
@@ -631,7 +632,7 @@ export const useDataStore = create<DataState>()(
 
   // Start Break (Lunch / Tea break)
   startBreak: (employeeId: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = toDateKey();
     const current = get().attendance.find((a) => a.employee_id === employeeId && a.date === today);
     if (!current || current.clock_out || current.break_start) return;
 
@@ -658,7 +659,7 @@ export const useDataStore = create<DataState>()(
 
   // End Break
   endBreak: (employeeId: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = toDateKey();
     const current = get().attendance.find((a) => a.employee_id === employeeId && a.date === today);
     if (!current || !current.break_start) return;
 
@@ -1188,7 +1189,7 @@ export const useDataStore = create<DataState>()(
           const current = get().standups.find((s) => s.id === id) || ({} as Partial<Standup>);
           const payload: any = {
             title: updates.title !== undefined ? updates.title : current.title || 'Daily Engineering & Squad Standup',
-            date: updates.date !== undefined ? updates.date : current.date || new Date().toISOString().split('T')[0],
+            date: updates.date !== undefined ? updates.date : current.date || toDateKey(),
             meeting_url: updates.meeting_url !== undefined ? updates.meeting_url : current.meeting_url || '',
             cutoff_time: updates.cutoff_time !== undefined ? updates.cutoff_time : current.cutoff_time || '09:30',
             meeting_time: updates.meeting_time !== undefined ? updates.meeting_time : current.meeting_time || '09:00',
@@ -1954,7 +1955,7 @@ export const useDataStore = create<DataState>()(
                 phone: payload.phone?.trim() || '',
                 work_location: payload.workLocation?.trim() || 'Office',
                 employment_status: 'active',
-                joining_date: new Date().toISOString().split('T')[0],
+                joining_date: toDateKey(),
                 created_at: new Date().toISOString(),
                 updated_at: new Date().toISOString(),
               };
@@ -1994,7 +1995,7 @@ export const useDataStore = create<DataState>()(
             department_id: undefined,
             phone: payload.phone || '',
             work_location: payload.workLocation || 'Office',
-            joining_date: new Date().toISOString().split('T')[0],
+            joining_date: toDateKey(),
             employment_status: 'active',
           });
           return { success: true };

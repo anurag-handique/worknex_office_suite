@@ -64,7 +64,7 @@ import {
   listR2Objects,
   deleteFromR2,
 } from '@/lib/cloudflareR2';
-import { formatDate, isSaturdayOffDay, cn } from '@/lib/utils';
+import { formatDate, isSaturdayOffDay, cn, toDateKey } from '@/lib/utils';
 import { DesktopPlatform } from '@/types';
 import {
   getDesktopNotificationPermission,
@@ -281,7 +281,7 @@ export function SettingsPage() {
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       if (d.getDay() === 6) {
         list.push({
-          dateStr: d.toISOString().split('T')[0],
+          dateStr: toDateKey(d),
           dateObj: new Date(d),
         });
       }

@@ -11,6 +11,7 @@ import { useUIStore } from '@/stores/uiStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 export function useKeyboardShortcuts() {
   const navigate = useNavigate();
@@ -72,7 +73,7 @@ export function useKeyboardShortcuts() {
         switch (e.key.toLowerCase()) {
           case 'p': { // Punch In / Punch Out
             e.preventDefault();
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = toDateKey();
             const todayAtt = attendance.find(
               (a) =>
                 (a.employee_id === currentUser.id ||

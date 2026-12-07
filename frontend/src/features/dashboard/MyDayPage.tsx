@@ -32,7 +32,7 @@ import {
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
-import { formatTime, formatDate, formatWorkingDuration, getPriorityColor, getStatusColor } from '@/lib/utils';
+import { formatTime, formatDate, formatWorkingDuration, getPriorityColor, getStatusColor, toDateKey } from '@/lib/utils';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -68,7 +68,7 @@ export function MyDayPage() {
 
   const isManagerOrAdmin = activeRole === 'manager' || activeRole === 'admin' || activeRole === 'super_admin';
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = toDateKey();
   const todayAttendance = attendance.find(
     (a) => a.employee_id === currentUser.id && a.date === todayStr
   );
@@ -119,7 +119,7 @@ export function MyDayPage() {
       reporter_id: currentUser.id,
       priority: 'urgent',
       status: 'todo',
-      due_date: new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0],
+      due_date: toDateKey(new Date(Date.now() + 24 * 3600 * 1000)),
       estimated_hours: 2,
       actual_hours: 0,
       tags: ['Blocker', 'StandupAction'],

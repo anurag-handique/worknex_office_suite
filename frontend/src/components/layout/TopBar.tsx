@@ -35,7 +35,7 @@ import { useUIStore } from '@/stores/uiStore';
 import { useDataStore } from '@/stores/dataStore';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { formatWorkingDuration, formatRelativeTime } from '@/lib/utils';
+import { formatWorkingDuration, formatRelativeTime, toDateKey } from '@/lib/utils';
 import {
   getDesktopNotificationPermission,
   requestDesktopNotificationPermission,
@@ -73,7 +73,7 @@ export function TopBar() {
     }
   };
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = toDateKey();
   const todayAttendance = attendance.find(
     (a) => a.employee_id === currentUser.id && a.date === todayStr
   );

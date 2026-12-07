@@ -23,7 +23,7 @@ import {
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
-import { formatDate, getStatusColor } from '@/lib/utils';
+import { formatDate, getStatusColor, toDateKey } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -76,7 +76,7 @@ export function LeavePage() {
   const openAddHolidayModal = () => {
     setEditingHoliday(null);
     setHolidayName('');
-    setHolidayDate(new Date().toISOString().split('T')[0]);
+    setHolidayDate(toDateKey());
     setHolidayDesc('');
     setHolidayOptional(false);
     setHolidayModalOpen(true);

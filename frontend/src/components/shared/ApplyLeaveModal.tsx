@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 const leaveSchema = z.object({
   leave_type_id: z.string().min(1, 'Please select a leave category'),
@@ -33,7 +34,7 @@ export function ApplyLeaveModal() {
   const { leaveTypes, applyLeave } = useDataStore();
   const { currentUser } = useAuthStore();
 
-  const tomorrowStr = new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0];
+  const tomorrowStr = toDateKey(new Date(Date.now() + 24 * 3600 * 1000));
 
   const {
     register,

@@ -23,6 +23,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 const standupSchema = z.object({
   yesterday_work: z.string().min(5, 'Please specify what you completed yesterday'),
@@ -98,7 +99,7 @@ export function SubmitStandupModal() {
     if (!standupId) {
       const newStandup = createStandup({
         title: 'Daily Engineering & Squad Standup',
-        date: new Date().toISOString().split('T')[0],
+        date: toDateKey(),
         meeting_url: '',
         cutoff_time: '09:30',
         meeting_time: '09:00',

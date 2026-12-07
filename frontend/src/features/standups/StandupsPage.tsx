@@ -28,7 +28,7 @@ import {
 import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
-import { formatDate, formatTime } from '@/lib/utils';
+import { formatDate, formatTime, toDateKey } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { UserAvatar } from '@/components/ui/Avatar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/Dialog';
@@ -50,7 +50,7 @@ export function StandupsPage() {
   const activeStandup = standups[0] || {
     id: 'e0000000-0000-0000-0000-000000000001',
     title: 'Daily Engineering & Squad Standup',
-    date: new Date().toISOString().split('T')[0],
+    date: toDateKey(),
     meeting_url: '',
     cutoff_time: '09:30',
     meeting_time: '09:00',
@@ -125,7 +125,7 @@ export function StandupsPage() {
     } else {
       createStandup({
         title: sessionTitle.trim(),
-        date: new Date().toISOString().split('T')[0],
+        date: toDateKey(),
         meeting_url: meetUrl.trim(),
         cutoff_time: cutoffTime.trim(),
         meeting_time: meetingTime.trim(),
@@ -144,7 +144,7 @@ export function StandupsPage() {
       reporter_id: currentUser.id,
       priority: 'urgent',
       status: 'todo',
-      due_date: new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0],
+      due_date: toDateKey(new Date(Date.now() + 24 * 3600 * 1000)),
       estimated_hours: 2,
       actual_hours: 0,
       tags: ['Blocker', 'StandupAction'],

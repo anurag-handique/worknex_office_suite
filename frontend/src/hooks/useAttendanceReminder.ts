@@ -11,6 +11,7 @@ import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
 import { sendDesktopNotification } from '@/lib/desktopNotification';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 /**
  * Enterprise Evening Auto-Reminder Hook
@@ -26,7 +27,7 @@ export function useAttendanceReminder() {
 
     const checkEveningReminder = () => {
       const now = new Date();
-      const todayStr = now.toISOString().split('T')[0];
+      const todayStr = toDateKey(now);
       const reminderKey = `evening_punch_reminder_${todayStr}_${currentUser.id}`;
 
       // Check if already reminded today

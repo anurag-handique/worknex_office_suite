@@ -9,6 +9,7 @@ import * as React from 'react';
 import { useDataStore } from '@/stores/dataStore';
 import { useAuthStore } from '@/stores/authStore';
 import { Clock, Calendar, CheckCircle2, Coffee, TrendingUp, Sparkles } from 'lucide-react';
+import { toDateKey } from '@/lib/utils';
 
 interface WeeklyTimesheetBarProps {
   employeeId?: string;
@@ -39,8 +40,8 @@ export function WeeklyTimesheetBar({
   const weekDays = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
-    const dateStr = d.toISOString().split('T')[0];
-    const isToday = dateStr === today.toISOString().split('T')[0];
+    const dateStr = toDateKey(d);
+    const isToday = dateStr === toDateKey(today);
     const isFuture = d > today && !isToday;
     const dayLabel = d.toLocaleDateString('en-US', { weekday: 'short' });
     const dayNum = d.getDate();

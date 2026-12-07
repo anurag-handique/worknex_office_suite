@@ -23,7 +23,7 @@ import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { useAttendanceReminder } from '@/hooks/useAttendanceReminder';
-import { formatWorkingDuration } from '@/lib/utils';
+import { formatWorkingDuration, toDateKey } from '@/lib/utils';
 import { Clock } from 'lucide-react';
 
 export function AppLayout() {
@@ -54,7 +54,7 @@ export function AppLayout() {
     };
   }, [currentUser.id, subscribeToRealtimeNotifications]);
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = toDateKey();
   const todayAtt = attendance.find(
     (a) => a.employee_id === currentUser.id && a.date === todayStr
   );

@@ -13,6 +13,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Calendar date in the user's local time zone as yyyy-MM-dd.
+ * Use this instead of toISOString(), which gives the UTC date and is a day
+ * off for part of the day outside UTC (e.g. 00:00-05:30 in India).
+ */
+export function toDateKey(date: Date = new Date()): string {
+  return format(date, 'yyyy-MM-dd');
+}
+
 export function formatDate(dateString?: string | Date | null, formatStr: string = 'dd MMM yyyy'): string {
   if (!dateString) return '—';
   try {
@@ -119,7 +128,7 @@ export function getInitials(name: string): string {
  * Calculates which occurrence of Saturday in the month this is (1st, 2nd, 3rd, 4th, 5th)
  */
 export function getSaturdayOccurrence(dateInput: Date | string): number {
-  const d = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+  const d = typeof dateInput === 'string' ? parseISO(dateInput) : dateInput;
   const dayOfMonth = d.getDate();
   return Math.ceil(dayOfMonth / 7);
 }
@@ -131,8 +140,8 @@ export function isSaturdayOffDay(
   dateInput: Date | string,
   policy?: { saturday_off_rule?: string; working_saturdays_override?: string[] }
 ): { isOff: boolean; isOverrideWorking: boolean; occurrence: number; label: string } {
-  const d = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
-  const dateStr = d.toISOString().split('T')[0];
+  const d = typeof dateInput === 'string' ? parseISO(dateInput) : dateInput;
+  const dateStr = toDateKey(d);
   const dayOfWeek = d.getDay(); // 6 is Saturday
 
   if (dayOfWeek !== 6) {

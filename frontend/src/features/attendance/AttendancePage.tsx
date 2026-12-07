@@ -28,7 +28,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useDataStore } from '@/stores/dataStore';
 import { useUIStore } from '@/stores/uiStore';
 import { Attendance, WorkMode } from '@/types';
-import { formatDate, formatTime, formatWorkingDuration, getStatusColor } from '@/lib/utils';
+import { formatDate, formatTime, formatWorkingDuration, getStatusColor, toDateKey } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/Tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/Dialog';
@@ -58,7 +58,7 @@ export function AttendancePage() {
 
   const isManagerOrAdmin = activeRole === 'manager' || activeRole === 'admin' || activeRole === 'super_admin';
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = toDateKey();
   const matchesCurrentEmployee = (attEmployeeId: string) => {
     return (
       attEmployeeId === currentUser.id ||

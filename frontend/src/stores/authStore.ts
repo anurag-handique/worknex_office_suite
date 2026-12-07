@@ -10,6 +10,7 @@ import { persist } from 'zustand/middleware';
 import { Profile, UserRole } from '../types';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import appIcon from '../assets/app-icon.png';
+import { toDateKey } from '@/lib/utils';
 
 export const DEFAULT_USER: Profile = {
   id: 'usr-default',
@@ -154,7 +155,7 @@ export const useAuthStore = create<AuthState>()(
                 role: (data.user.user_metadata?.role as UserRole) || 'employee',
                 designation_title: data.user.user_metadata?.designation_title || 'Software Engineer',
                 employment_status: 'active',
-                joining_date: new Date().toISOString().split('T')[0],
+                joining_date: toDateKey(),
                 avatar_url: appIcon,
                 work_location: 'Headquarters',
                 created_at: data.user.created_at || new Date().toISOString(),

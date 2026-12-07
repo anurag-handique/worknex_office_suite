@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 // ── Issue Type config ─────────────────────────────────────────────────────────
 const ISSUE_TYPES = [
@@ -121,7 +122,7 @@ export function CreateTaskModal() {
       assignee_id: currentUser.id,
       priority: 'medium',
       status: 'todo',
-      due_date: new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString().split('T')[0],
+      due_date: toDateKey(new Date(Date.now() + 3 * 24 * 3600 * 1000)),
       estimated_hours: 4,
       tags: 'Task, Sprint',
     },

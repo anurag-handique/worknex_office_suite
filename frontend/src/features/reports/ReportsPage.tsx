@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/Button';
 import { TeamCapacityHeatmap } from '@/components/shared/TeamCapacityHeatmap';
 import { exportAttendanceCSV, printTimesheetDocument } from '@/lib/exportUtils';
 import { toast } from 'sonner';
+import { toDateKey } from '@/lib/utils';
 
 export function ReportsPage() {
   const { profiles, attendance, tasks, projects, leaveRequests } = useDataStore();
@@ -64,7 +65,7 @@ export function ReportsPage() {
   });
 
   const handleExportCSV = () => {
-    exportAttendanceCSV(attendance, profiles, `WorkNex_Attendance_Report_${new Date().toISOString().split('T')[0]}.csv`);
+    exportAttendanceCSV(attendance, profiles, `WorkNex_Attendance_Report_${toDateKey()}.csv`);
     toast.success('Downloaded Full Attendance & Timesheet CSV');
   };
 

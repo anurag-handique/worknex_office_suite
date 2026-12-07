@@ -322,7 +322,8 @@ set search_path = public, auth
 as $$
   select coalesce(
     (select role from public.profiles where user_id = auth.uid() or id = auth.uid() limit 1),
-    coalesce(auth.jwt()->'user_metadata'->>'role', 'employee')
+    -- Never trust user_metadata: any signed-in user can edit it.
+    'employee'
   );
 $$;
 
@@ -635,7 +636,6 @@ create policy "Standups insertable by manager or admin"
     public.is_manager() 
     or public.is_admin() 
     or public.is_super_admin()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
     or created_by = public.current_profile_id()
   );
 
@@ -646,14 +646,12 @@ create policy "Standups updateable by manager or admin"
     public.is_manager() 
     or public.is_admin() 
     or public.is_super_admin()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
     or created_by = public.current_profile_id()
   )
   with check (
     public.is_manager() 
     or public.is_admin() 
     or public.is_super_admin()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
     or created_by = public.current_profile_id()
   );
 
@@ -664,7 +662,6 @@ create policy "Standups deletable by manager or admin"
     public.is_manager() 
     or public.is_admin() 
     or public.is_super_admin()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
   );
 
 drop policy if exists "Standup responses viewable by authenticated" on public.standup_responses;
@@ -680,7 +677,6 @@ create policy "Standup responses insertable by employee"
   with check (
     employee_id = public.current_profile_id()
     or public.is_manager()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
   );
 
 drop policy if exists "Standup responses updateable by employee or manager" on public.standup_responses;
@@ -690,12 +686,10 @@ create policy "Standup responses updateable by employee or manager"
   using (
     employee_id = public.current_profile_id()
     or public.is_manager()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
   )
   with check (
     employee_id = public.current_profile_id()
     or public.is_manager()
-    or (auth.jwt()->'user_metadata'->>'role') in ('manager', 'admin', 'super_admin')
   );
 
 -- 12. Meetings & Participants
@@ -874,6 +868,18 @@ declare
   v_dept_code text;
   v_desig_id uuid;
 begin
+  -- Authorization: only admins may onboard, and only a Super Admin may
+  -- create another Super Admin.
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'Only admins can create employee accounts' using errcode = '42501';
+  end if;
+  if p_role is null or p_role not in ('employee', 'manager', 'admin', 'super_admin') then
+    raise exception 'Invalid role: %', p_role;
+  end if;
+  if p_role = 'super_admin' and not public.is_super_admin() then
+    raise exception 'Only a Super Admin can create Super Admin accounts' using errcode = '42501';
+  end if;
+
   -- Input Validation
   if p_email is null or trim(p_email) = '' then
     raise exception 'Email is required';
@@ -1052,8 +1058,75 @@ begin
 end;
 $$;
 
+revoke all on function public.create_employee_account(text, text, text, text, text, text, text, text) from public, anon;
 grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to authenticated;
-grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to anon;
+
+-- @security:role-guard-begin
+-- Block privilege escalation through direct writes to public.profiles.
+-- Signed-in users who are not admins cannot change role, user_id or
+-- employment_status, and cannot create a profile with a role above
+-- 'employee'. Only a Super Admin can grant or remove the super_admin role.
+-- Writes with no signed-in user (SQL Editor, service role) are not checked.
+create or replace function public.guard_profile_privileges()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_is_admin boolean;
+  v_is_super boolean;
+begin
+  if auth.uid() is null then
+    return new;
+  end if;
+
+  v_is_admin := public.is_admin();
+  v_is_super := public.is_super_admin();
+
+  if tg_op = 'INSERT' then
+    -- An upsert of an existing row also fires this; allow it when the role
+    -- matches what is already stored.
+    if exists (select 1 from public.profiles p where p.id = new.id and p.role = new.role) then
+      return new;
+    end if;
+    if new.role <> 'employee' and not v_is_admin then
+      raise exception 'Not allowed to create a profile with role %', new.role using errcode = '42501';
+    end if;
+    if new.role = 'super_admin' and not v_is_super then
+      raise exception 'Only a Super Admin can create Super Admin accounts' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+
+  -- UPDATE
+  if new.role is distinct from old.role then
+    if not v_is_admin then
+      raise exception 'Only admins can change roles' using errcode = '42501';
+    end if;
+    if (new.role = 'super_admin' or old.role = 'super_admin') and not v_is_super then
+      raise exception 'Only a Super Admin can grant or remove the Super Admin role' using errcode = '42501';
+    end if;
+  end if;
+
+  if not v_is_admin and (
+       new.user_id is distinct from old.user_id
+    or new.employment_status is distinct from old.employment_status
+  ) then
+    raise exception 'Not allowed to change account status or login link' using errcode = '42501';
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function public.guard_profile_privileges() from public, anon, authenticated;
+
+drop trigger if exists guard_profile_privileges on public.profiles;
+create trigger guard_profile_privileges
+  before insert or update on public.profiles
+  for each row execute function public.guard_profile_privileges();
+-- @security:role-guard-end
 
 -- ---------------------------------------------------------------------
 -- STEP 8: SEED DEPARTMENTS, DESIGNATIONS, LEAVE TYPES & SUPER ADMIN

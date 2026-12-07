@@ -35,6 +35,18 @@ declare
   v_dept_code text;
   v_desig_id uuid;
 begin
+  -- Authorization: only admins may onboard, and only a Super Admin may
+  -- create another Super Admin.
+  if auth.uid() is null or not public.is_admin() then
+    raise exception 'Only admins can create employee accounts' using errcode = '42501';
+  end if;
+  if p_role is null or p_role not in ('employee', 'manager', 'admin', 'super_admin') then
+    raise exception 'Invalid role: %', p_role;
+  end if;
+  if p_role = 'super_admin' and not public.is_super_admin() then
+    raise exception 'Only a Super Admin can create Super Admin accounts' using errcode = '42501';
+  end if;
+
   -- 1. Input Validation
   if p_email is null or trim(p_email) = '' then
     raise exception 'Email is required';
@@ -218,9 +230,9 @@ begin
 end;
 $$;
 
--- Grant execution permission to authenticated and anon users (specifying exact parameter types)
+-- Signed-in users only; the function itself checks that the caller is an admin.
+revoke all on function public.create_employee_account(text, text, text, text, text, text, text, text) from public, anon;
 grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to authenticated;
-grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to anon;
 grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to service_role;
 grant execute on function public.create_employee_account(text, text, text, text, text, text, text, text) to postgres;
 

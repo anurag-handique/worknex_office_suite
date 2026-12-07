@@ -186,19 +186,13 @@ VITE_SUPABASE_ANON_KEY=your-anon-public-api-key-here
 
 ### 3. Set up the database
 
-In the Supabase dashboard, go to **SQL Editor → New query** and run the scripts from [`scripts/`](scripts):
+One script creates everything on an empty Supabase project: all 20 tables, Row-Level Security policies, the employee-onboarding function, seed data, the installer storage bucket, Web Push tables, Realtime, and your Super Admin login.
 
-| Step | Script | Purpose |
-|---|---|---|
-| 1 | [`fresh_database_setup.sql`](scripts/fresh_database_setup.sql) | Full schema, RLS policies and the first Super Admin |
-| 2 | [`seed_data.sql`](scripts/seed_data.sql) | Leave types and other bootstrap data (no dummy records) |
-| 3 | [`complete_rbac_rls_setup.sql`](scripts/complete_rbac_rls_setup.sql) | Complete role-based access policies |
-| 4 | [`create_employee_account.sql`](scripts/create_employee_account.sql) | Function that lets admins onboard employees |
-| 5 | [`setup_app_releases.sql`](scripts/setup_app_releases.sql) | Release metadata for the download page |
-| 6 | [`setup_web_push_notifications.sql`](scripts/setup_web_push_notifications.sql) + [`setup_automatic_push_trigger.sql`](scripts/setup_automatic_push_trigger.sql) | Web Push subscriptions and the trigger that sends them |
-| 7 | [`enable_realtime_replication.sql`](scripts/enable_realtime_replication.sql) | Live updates over Supabase Realtime |
+1. Open [`scripts/worknex_complete_setup.sql`](scripts/worknex_complete_setup.sql) and edit the **CONFIG** block at the top with your Super Admin email, password and name. The script refuses to run with the placeholder password.
+2. In Supabase, go to **SQL Editor → New query**, paste the whole file and click **Run**.
+3. Run [`scripts/setup_automatic_push_trigger.sql`](scripts/setup_automatic_push_trigger.sql) with your project ref and webhook secret filled in.
 
-The default Super Admin login is defined in [`create_super_admin.sql`](scripts/create_super_admin.sql). **Change that password immediately after your first sign-in.**
+The script is safe to run again. Tables are only created if they're missing, and policies and functions are replaced. It's generated from the individual scripts in `scripts/` by `node scripts/tools/build-complete-setup.mjs`.
 
 ### 4. Deploy the push function *(optional)*
 

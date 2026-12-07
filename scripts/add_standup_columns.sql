@@ -45,7 +45,6 @@ CREATE POLICY "Standups insertable by manager or admin"
     public.is_manager() 
     OR public.is_admin() 
     OR public.is_super_admin()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
     OR created_by = public.current_profile_id()
   );
 
@@ -57,14 +56,12 @@ CREATE POLICY "Standups updateable by manager or admin"
     public.is_manager() 
     OR public.is_admin() 
     OR public.is_super_admin()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
     OR created_by = public.current_profile_id()
   )
   WITH CHECK (
     public.is_manager() 
     OR public.is_admin() 
     OR public.is_super_admin()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
     OR created_by = public.current_profile_id()
   );
 
@@ -76,7 +73,6 @@ CREATE POLICY "Standups deletable by manager or admin"
     public.is_manager() 
     OR public.is_admin() 
     OR public.is_super_admin()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
   );
 
 -- 6. STANDUP RESPONSES POLICIES:
@@ -98,7 +94,6 @@ CREATE POLICY "Standup responses insertable by employee"
   WITH CHECK (
     employee_id = public.current_profile_id() 
     OR public.is_manager()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
   );
 
 CREATE POLICY "Standup responses updateable by employee or manager"
@@ -107,12 +102,10 @@ CREATE POLICY "Standup responses updateable by employee or manager"
   USING (
     employee_id = public.current_profile_id()
     OR public.is_manager()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
   )
   WITH CHECK (
     employee_id = public.current_profile_id()
     OR public.is_manager()
-    OR (auth.jwt()->'user_metadata'->>'role') IN ('manager', 'admin', 'super_admin')
   );
 
 -- 7. Notify PostgREST to reload schema cache

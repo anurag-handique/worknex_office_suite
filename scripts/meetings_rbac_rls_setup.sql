@@ -38,7 +38,7 @@ set search_path = public, auth
 as $$
   select coalesce(
     (select role from public.profiles where user_id = auth.uid() or id = auth.uid() limit 1),
-    coalesce(auth.jwt()->'user_metadata'->>'role', 'employee')
+    'employee'
   ) in ('manager', 'admin', 'super_admin');
 $$;
 

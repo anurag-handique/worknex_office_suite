@@ -6,70 +6,89 @@
  */
 
 // ==============================================================================
-// SUPABASE EDGE FUNCTION: DISPATCH WEB PUSH NOTIFICATIONS
+// SUPABASE EDGE FUNCTION: send-push
 // ==============================================================================
-// Dispatches encrypted W3C Web Push payloads using VAPID authentication
-// to APNs (macOS Safari), FCM (Windows/Mac Chrome & Edge), and Mozilla push services.
+// Sends encrypted Web Push notifications (VAPID) to every device an employee
+// has registered in `push_subscriptions`. Called by the database trigger in
+// scripts/setup_automatic_push_trigger.sql whenever a notification row is
+// inserted.
+//
+// Required secrets (Dashboard → Edge Functions → Secrets):
+//   VAPID_PUBLIC_KEY      public key (same value as VITE_VAPID_PUBLIC_KEY in the app)
+//   VAPID_PRIVATE_KEY     private key (never put this in the app)
+//   VAPID_SUBJECT         mailto: address, e.g. mailto:you@example.com
+//   PUSH_WEBHOOK_SECRET   shared secret; the trigger sends it in x-webhook-secret
+// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase automatically.
+//
+// Deploy with "Verify JWT" turned OFF: the webhook secret protects the function.
 // ==============================================================================
 
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import webpush from 'npm:web-push@3.6.7';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-webhook-secret',
 };
 
-// Configure VAPID Keys from Environment Secrets
-const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY') || '';
-const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY') || '';
-const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') || 'mailto:admin@worknex.app';
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
 
+const VAPID_PUBLIC_KEY = Deno.env.get('VAPID_PUBLIC_KEY') ?? '';
+const VAPID_PRIVATE_KEY = Deno.env.get('VAPID_PRIVATE_KEY') ?? '';
+const VAPID_SUBJECT = Deno.env.get('VAPID_SUBJECT') ?? 'mailto:admin@worknex.app';
+const PUSH_WEBHOOK_SECRET = Deno.env.get('PUSH_WEBHOOK_SECRET') ?? '';
 
 if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 }
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
+  }
+  if (req.method !== 'POST') {
+    return json({ error: 'Method not allowed' }, 405);
+  }
+
+  // Only the database trigger (which knows the shared secret) may send pushes.
+  if (!PUSH_WEBHOOK_SECRET || req.headers.get('x-webhook-secret') !== PUSH_WEBHOOK_SECRET) {
+    return json({ error: 'Unauthorized' }, 401);
+  }
+  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
+    return json({ error: 'VAPID keys are not configured on this function' }, 500);
   }
 
   try {
     const { employee_id, title, body, url, tag, data } = await req.json();
 
     if (!employee_id || !title) {
-      return new Response(
-        JSON.stringify({ error: 'Missing required parameters: employee_id, title' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return json({ error: 'Missing required parameters: employee_id, title' }, 400);
     }
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    );
 
-    // 1. Fetch all registered desktop & mobile push subscriptions for this employee
+    // 1. Every registered desktop / browser subscription for this employee
     const { data: subscriptions, error: fetchError } = await supabase
       .from('push_subscriptions')
-      .select('*')
+      .select('endpoint, p256dh, auth')
       .eq('employee_id', employee_id);
 
-    if (fetchError) {
-      throw fetchError;
-    }
+    if (fetchError) throw fetchError;
 
     if (!subscriptions || subscriptions.length === 0) {
-      return new Response(
-        JSON.stringify({ success: true, message: 'No registered push subscriptions for this employee.', dispatchedCount: 0 }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return json({ success: true, message: 'No registered push subscriptions for this employee.', dispatchedCount: 0 });
     }
 
-    // 2. Prepare standardized JSON payload for Service Worker
+    // 2. Payload read by the service worker (public/sw.js)
     const payload = JSON.stringify({
-      title: title || 'WorkNex Notification',
+      title,
       body: body || 'You have an update in your workspace.',
       url: url || '/',
       tag: tag || `worknex-${Date.now()}`,
@@ -77,47 +96,40 @@ serve(async (req) => {
     });
 
     const expiredEndpoints: string[] = [];
-    const dispatchResults = await Promise.allSettled(
+    const results = await Promise.allSettled(
       subscriptions.map(async (sub) => {
         try {
-          const pushSubscription = {
-            endpoint: sub.endpoint,
-            keys: {
-              p256dh: sub.p256dh,
-              auth: sub.auth,
-            },
-          };
-          return await webpush.sendNotification(pushSubscription, payload);
+          return await webpush.sendNotification(
+            { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+            payload,
+          );
         } catch (err: any) {
-          // If subscription expired / unsubscribed (HTTP 404 or 410 Gone), collect for cleanup
-          if (err?.statusCode === 410 || err?.statusCode === 404) {
+          // 404 / 410: the browser dropped this subscription, so remove it
+          if (err?.statusCode === 404 || err?.statusCode === 410) {
             expiredEndpoints.push(sub.endpoint);
           }
           throw err;
         }
-      })
+      }),
     );
 
-    // 3. Clean up any expired endpoints from PostgreSQL
+    // 3. Clean up expired subscriptions
     if (expiredEndpoints.length > 0) {
       await supabase.from('push_subscriptions').delete().in('endpoint', expiredEndpoints);
     }
 
-    const successful = dispatchResults.filter((r) => r.status === 'fulfilled').length;
+    const failures = results
+      .filter((r): r is PromiseRejectedResult => r.status === 'rejected')
+      .map((r) => r.reason?.body || r.reason?.message || String(r.reason));
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        dispatchedCount: successful,
-        totalEndpoints: subscriptions.length,
-        cleanedUpExpiredCount: expiredEndpoints.length,
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json({
+      success: true,
+      dispatchedCount: results.length - failures.length,
+      totalEndpoints: subscriptions.length,
+      cleanedUpExpiredCount: expiredEndpoints.length,
+      failures,
+    });
   } catch (err: any) {
-    return new Response(
-      JSON.stringify({ error: err.message || 'Internal Server Error' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json({ error: err?.message || 'Internal Server Error' }, 500);
   }
 });

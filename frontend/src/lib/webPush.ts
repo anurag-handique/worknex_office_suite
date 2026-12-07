@@ -15,7 +15,7 @@ import { playNotificationSound } from './desktopNotification';
 // Default VAPID Public Key (Overridable via VITE_VAPID_PUBLIC_KEY in .env)
 export const DEFAULT_VAPID_PUBLIC_KEY =
   (import.meta as any).env?.VITE_VAPID_PUBLIC_KEY ||
-  'BH4U7EH40GwUUoUP0gpLdIdQrIy6pXPRtQwJ6xNZha23jdeYEVFWgkdkJ052NfP63N6cdYFcu8l8O8sFAsFqbvc';
+  'BCfzYqyksbUVcob1THKxikfI8xRYCy_ri3Q7ADGk1cGWGvqErbyMkgQ9ZgAnnzRxSgj8FNRP1tqaZpXILESyR9I';
 
 
 /**

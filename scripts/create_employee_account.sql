@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — Employee Account Provisioning & Department Creation Function
 -- Allows Super Admin to onboard employees with password and custom department

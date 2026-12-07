@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — COMPLETE DATABASE DROP & CLEANUP SCRIPT
 -- WARNING: This will drop all tables, triggers, and functions in public schema

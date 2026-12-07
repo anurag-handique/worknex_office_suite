@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- Migration: Enable Supabase Realtime Replication for WorkNex
 -- Run this in your Supabase SQL Editor if realtime events are not enabled by default.
 

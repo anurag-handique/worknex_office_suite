@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="WorkNex architecture: desktop and web clients talk to Supabase; installers are stored on Cloudflare R2">
+<title>WorkNex architecture</title>
+<defs><linearGradient id="T1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f86ff"/><stop offset="1" stop-color="#1453d6"/></linearGradient>
+<linearGradient id="L1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1453d6"/><stop offset="1" stop-color="#0a2a7a"/></linearGradient>
+<linearGradient id="R1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a7a"/><stop offset="1" stop-color="#070823"/></linearGradient><linearGradient id="T2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c79a"/><stop offset="1" stop-color="#108a6a"/></linearGradient>
+<linearGradient id="L2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#108a6a"/><stop offset="1" stop-color="#06402f"/></linearGradient>
+<linearGradient id="R2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06402f"/><stop offset="1" stop-color="#070823"/></linearGradient><linearGradient id="T3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#7a2fd0"/></linearGradient>
+<linearGradient id="L3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2fd0"/><stop offset="1" stop-color="#3c1170"/></linearGradient>
+<linearGradient id="R3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c1170"/><stop offset="1" stop-color="#070823"/></linearGradient>
+ <radialGradient id="bg" cx="50%" cy="0%" r="110%"><stop offset="0" stop-color="#141c5c"/><stop offset=".6" stop-color="#080c2c"/><stop offset="1" stop-color="#04061a"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+ <clipPath id="frame"><rect width="1200" height="400" rx="24"/></clipPath>
+ <style>
+  text{font-family:'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif}
+  .flow{stroke-dasharray:10 10;animation:dash 1.4s linear infinite}
+  .flow.rev{animation-direction:reverse}
+  .b1{animation:float 6s ease-in-out infinite}.b2{animation:float 6s ease-in-out infinite;animation-delay:-2s}.b3{animation:float 6s ease-in-out infinite;animation-delay:-4s}
+  @keyframes dash{to{stroke-dashoffset:-40}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+ </style>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="1200" height="400" fill="url(#bg)"/>
+ <text x="600" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#e6ecff" letter-spacing="1">How WorkNex fits together</text>
+ <!-- connectors -->
+ <g fill="none" stroke-width="3" stroke-linecap="round">
+  <path class="flow" d="M334 150 L476 150" stroke="#5ab0ff"/>
+  <path class="flow rev" d="M334 168 L476 168" stroke="#4be3b4"/>
+  <path class="flow" d="M724 159 L866 159" stroke="#c48bff"/>
+ </g>
+ <g font-size="12" fill="#9fb0ea" text-anchor="middle">
+  <text x="405" y="138">API · auth · realtime</text><text x="405" y="190">push · live updates</text>
+  <text x="795" y="147">installer uploads</text><text x="795" y="181">download URLs</text>
+ </g>
+ 
+ <ellipse cx="210" cy="238" rx="120" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+ <g transform="translate(210 72)"><g class="b1">
+  <polygon points="-112.58,65 0,130 0,172 -112.58,107" fill="url(#L1)"/>
+  <polygon points="0,130 112.58,65 112.58,107 0,172" fill="url(#R1)"/>
+  <polygon points="0,0 112.58,65 0,130 -112.58,65" fill="url(#T1)" stroke="#4aa3ff" stroke-width="1.5"/>
+  <g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="16" y="16" width="118" height="118" rx="14" fill="#0b1238" fill-opacity=".5"/>
+ <rect x="30" y="34" width="90" height="58" rx="6" fill="none" stroke="#bfe0ff" stroke-width="5"/><rect x="62" y="96" width="26" height="10" fill="#bfe0ff"/><rect x="48" y="106" width="54" height="6" rx="3" fill="#bfe0ff"/></g></g></g>
+ <text x="210" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Desktop &amp; Web clients</text>
+ <text x="210" y="316" text-anchor="middle" font-size="14" fill="#a9b6e8">Electron · Windows / macOS</text><text x="210" y="337" text-anchor="middle" font-size="14" fill="#a9b6e8">React 19 · Vite · PWA</text><text x="210" y="358" text-anchor="middle" font-size="14" fill="#a9b6e8">Zustand · React Query</text>
+ <ellipse cx="600" cy="238" rx="120" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+ <g transform="translate(600 72)"><g class="b2">
+  <polygon points="-112.58,65 0,130 0,172 -112.58,107" fill="url(#L2)"/>
+  <polygon points="0,130 112.58,65 112.58,107 0,172" fill="url(#R2)"/>
+  <polygon points="0,0 112.58,65 0,130 -112.58,65" fill="url(#T2)" stroke="#5ff0c1" stroke-width="1.5"/>
+  <g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="16" y="16" width="118" height="118" rx="14" fill="#06281f" fill-opacity=".45"/>
+ <ellipse cx="75" cy="42" rx="38" ry="12" fill="none" stroke="#c9ffe9" stroke-width="5"/><path d="M37 42 V102 A38 12 0 0 0 113 102 V42" fill="none" stroke="#c9ffe9" stroke-width="5"/><path d="M37 72 A38 12 0 0 0 113 72" fill="none" stroke="#c9ffe9" stroke-width="5"/></g></g></g>
+ <text x="600" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Supabase</text>
+ <text x="600" y="316" text-anchor="middle" font-size="14" fill="#a9b6e8">Postgres + Row-Level Security</text><text x="600" y="337" text-anchor="middle" font-size="14" fill="#a9b6e8">Auth · Realtime channels</text><text x="600" y="358" text-anchor="middle" font-size="14" fill="#a9b6e8">Edge Function: send-push</text>
+ <ellipse cx="990" cy="238" rx="120" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+ <g transform="translate(990 72)"><g class="b3">
+  <polygon points="-112.58,65 0,130 0,172 -112.58,107" fill="url(#L3)"/>
+  <polygon points="0,130 112.58,65 112.58,107 0,172" fill="url(#R3)"/>
+  <polygon points="0,0 112.58,65 0,130 -112.58,65" fill="url(#T3)" stroke="#d7a6ff" stroke-width="1.5"/>
+  <g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="16" y="16" width="118" height="118" rx="14" fill="#2a0f3d" fill-opacity=".45"/>
+ <path d="M44 96 a22 22 0 0 1 4 -43 a30 30 0 0 1 56 6 a20 20 0 0 1 2 37z" fill="none" stroke="#f3dcff" stroke-width="5" stroke-linejoin="round"/><path d="M75 66 v34 m-12 -12 l12 12 l12 -12" fill="none" stroke="#f3dcff" stroke-width="5" stroke-linecap="round"/></g></g></g>
+ <text x="990" y="290" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Cloudflare R2</text>
+ <text x="990" y="316" text-anchor="middle" font-size="14" fill="#a9b6e8">Installer storage</text><text x="990" y="337" text-anchor="middle" font-size="14" fill="#a9b6e8">Versioned .exe / .dmg</text><text x="990" y="358" text-anchor="middle" font-size="14" fill="#a9b6e8">Public download links</text>
+</g></svg>

@@ -1,3 +1,10 @@
+/*!
+ * WorkNex — Workforce Management, Simplified.
+ * Copyright (c) 2026 Anurag Handique. All rights reserved.
+ * Proprietary and confidential. Unauthorized copying, rebranding or
+ * redistribution of this file is strictly prohibited. See LICENSE.
+ */
+
 export type UserRole = 'employee' | 'manager' | 'admin' | 'super_admin';
 export type EmploymentStatus = 'active' | 'on_leave' | 'probation' | 'terminated';
 export type AttendanceStatus = 'present' | 'late' | 'half_day' | 'absent' | 'on_leave';

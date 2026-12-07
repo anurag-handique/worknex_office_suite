@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- COMPLETE RLS POLICIES FOR MEETINGS & MEETING PARTICIPANTS
 -- Allows:

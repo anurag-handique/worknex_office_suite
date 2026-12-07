@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- ==============================================================================
 -- WORKNEX: DATABASE SCHEMA MIGRATION FIX
 -- 1. Add break_start and break_minutes columns to public.attendance table

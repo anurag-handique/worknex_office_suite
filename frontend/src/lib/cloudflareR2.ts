@@ -1,3 +1,10 @@
+/*!
+ * WorkNex — Workforce Management, Simplified.
+ * Copyright (c) 2026 Anurag Handique. All rights reserved.
+ * Proprietary and confidential. Unauthorized copying, rebranding or
+ * redistribution of this file is strictly prohibited. See LICENSE.
+ */
+
 import { S3Client, ListObjectsV2Command, DeleteObjectCommand, HeadBucketCommand } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
 

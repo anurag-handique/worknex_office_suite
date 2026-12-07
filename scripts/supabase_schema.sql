@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — Complete Supabase PostgreSQL Schema & Security Policies
 -- Lean MVP | October 2026

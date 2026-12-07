@@ -2,8 +2,9 @@
   "name": "worknex",
   "productName": "WorkNex",
   "version": "2.0.0",
-  "description": "WorkNex — Workforce Management, Simplified.",
+  "license": "UNLICENSED",
   "author": "Anurag Handique",
+  "description": "WorkNex — Workforce Management, Simplified.",
   "repository": {
     "type": "git",
     "url": "https://github.com/anurag-handique/worknex_office_suite_v1.git"

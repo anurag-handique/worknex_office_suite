@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- ================================================================
 -- MIGRATION: Standup Schema & RBAC / RLS Policies for Managers & Super Admins
 -- Run this in Supabase SQL Editor to enable Super Admins, Admins, & Managers

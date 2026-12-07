@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- ==============================================================================
 -- OFFICIAL 2026 COMPANY HOLIDAYS SETUP & RLS PERMISSIONS
 -- ==============================================================================

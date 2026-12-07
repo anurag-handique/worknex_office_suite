@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — COMPLETE RBAC & RLS PRODUCTION DATABASE SETUP SCRIPT
 -- Idempotent, High-Performance, Secure Row-Level Security Configuration

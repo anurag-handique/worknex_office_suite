@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — AUTO-GENERATED ID SUPER ADMIN PROVISIONING
 -- Email: admin@worknex.app | Password: WorkNex@2026

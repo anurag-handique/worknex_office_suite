@@ -1,3 +1,6 @@
+-- WorkNex — Copyright (c) 2026 Anurag Handique. All rights reserved.
+-- Proprietary and confidential. Unauthorized copying, rebranding or
+-- redistribution is strictly prohibited. See LICENSE.
 -- =====================================================================
 -- WorkNex — CREATE TABLES ONLY (Clean Schema Setup)
 -- Run this in your Supabase SQL Editor (Dashboard -> SQL Editor -> New query)

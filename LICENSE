@@ -1,0 +1,61 @@
+WorkNex — Proprietary Software License
+
+Copyright (c) 2026 Anurag Handique. All rights reserved.
+
+This repository and everything in it — including the source code, database
+scripts, build configuration, documentation, the "WorkNex" name, the WorkNex
+logo, icons, artwork and user-interface designs (together, the "Software") —
+is the exclusive property of Anurag Handique (the "Author") and is protected
+by copyright and trademark law and by international treaties.
+
+The Software is NOT open source. No licence or right is granted to you except
+what is written below.
+
+1. PERMITTED USE
+   You may view the Software on the hosting platform where the Author
+   publishes it. You may install and use official WorkNex builds that the
+   Author distributes, for their intended purpose.
+
+2. PROHIBITED USE
+   Without the Author's prior written permission, you may not:
+   a) copy, clone, download, mirror or fork the Software, in whole or in part,
+      for any purpose other than viewing it;
+   b) modify, adapt, translate or create derivative works of the Software;
+   c) remove, alter or obscure any copyright notice, author credit
+      ("Developed by Anurag Handique"), licence text, product name, logo or
+      other branding in the Software or in any build of it;
+   d) rebrand, white-label, rename or present the Software, or any part or
+      derivative of it, as your own work or as the work of anyone other than
+      the Author;
+   e) distribute, publish, sublicense, sell, rent, lease, host or otherwise
+      make the Software available to any third party, including as a service;
+   f) reverse engineer, decompile or disassemble official builds, except to
+      the extent that applicable law expressly permits this despite this
+      limitation;
+   g) use the "WorkNex" name or logo, or any confusingly similar name or mark,
+      for any product, service or business.
+
+3. NO IMPLIED RIGHTS
+   Public visibility of this repository does not place the Software in the
+   public domain and does not grant any licence. All rights not expressly
+   granted are reserved by the Author.
+
+4. TERMINATION
+   Any use outside these terms ends every permission you had under this
+   licence immediately. On termination you must stop using the Software and
+   destroy every copy in your possession.
+
+5. ENFORCEMENT
+   Unauthorised copying, rebranding or distribution infringes the Author's
+   rights. The Author may seek every remedy available under applicable law,
+   including injunctions, damages, and takedown notices such as DMCA notices
+   to hosting providers.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   ITS USE.
+
+For licensing, partnership or permission requests, contact Anurag Handique
+through the GitHub profile https://github.com/anurag-handique.
